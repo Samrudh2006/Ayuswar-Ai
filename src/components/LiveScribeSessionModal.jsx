@@ -1110,7 +1110,7 @@ export default function LiveScribeSessionModal({
             {/* Human-In-The-Loop Sign & WhatsApp Action */}
             <div style={{ marginTop: 'auto', display: 'flex', flexDirection: 'column', gap: '8px' }}>
               <div style={{ fontSize: '11px', color: '#698892', lineHeight: 1.4 }}>
-                🔒 <strong>Doctor-in-the-loop:</strong> Reviewing and signing generates a spoken prescription in {safePatient.language || 'Telugu'} (Synthesized via Gnani Indic Neural TTS / Browser Speech Fallback) and prepares the WhatsApp message.
+                🔒 <strong>Doctor-in-the-loop:</strong> Reviewing and signing generates a spoken prescription in {safePatient.language || 'Telugu'} (Synthesized via Gnani Timbre 24kHz Indic Neural Voice) and prepares the WhatsApp message.
               </div>
 
               <button

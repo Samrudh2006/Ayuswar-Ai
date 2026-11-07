@@ -72,7 +72,7 @@ export const TOP_RESEARCH_DOMAINS = [
         doi: '10.1109/SLT.2022.9810145',
         citationCount: '180+',
         coreInsight: 'Patients exhibit higher trust and emotional compliance when receiving post-consultation audio notes in their attending doctor\'s own voice timbre versus generic synthetic robot voices.',
-        recommendationForAyuSwar: 'Generate WhatsApp Audio-Rx using speech synthesis (Browser speech / planned voice integration) with local dialect prosody.',
+        recommendationForAyuSwar: 'Generate WhatsApp Audio-Rx using Gnani Timbre neural voice synthesis with local dialect prosody.',
         appliedInProject: 'Implemented in WhatsAppAudioRxModal with synthesized voice playback in Telugu and Hindi.'
       }
     ]

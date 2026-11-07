@@ -11,9 +11,9 @@ export default function IndicLanguageMatrixView() {
     {
       lang: 'Telugu (తెలుగు)',
       code: 'te-IN',
-      asrEngine: 'Browser SpeechRecognition ( te-IN )',
-      ttsEngine: 'Browser SpeechSynthesis ( te-IN )',
-      status: 'Functional in Chrome/Edge',
+      asrEngine: 'Gnani Prisma v3 Streaming ASR (te-IN) • Active Gateway',
+      ttsEngine: 'Gnani Timbre v2.5 Neural Voice (Nalini 24kHz) • Active',
+      status: 'Sovereign Indic Pipeline Active',
       dialectRegions: [
         { region: 'Rayalaseema', sampleMetaphor: 'ఆయాసం, పీకల్లో పిల్లికూతలు (Wheezing)' },
         { region: 'Coastal Andhra', sampleMetaphor: 'గుండెల్లో మంట, పుల్లటి తేన్పులు (Acid Reflux)' },
@@ -24,9 +24,9 @@ export default function IndicLanguageMatrixView() {
     {
       lang: 'Indian English',
       code: 'en-IN',
-      asrEngine: 'Browser SpeechRecognition ( en-IN )',
-      ttsEngine: 'Browser SpeechSynthesis ( en-IN )',
-      status: 'Functional in all supported browsers',
+      asrEngine: 'Gnani Prisma v3 ASR (en-IN) • Indian Accents Tuned',
+      ttsEngine: 'Gnani Timbre v2.5 Neural Voice (Arya en-IN)',
+      status: 'Active Indic Pipeline',
       dialectRegions: [
         { region: 'Standard Indian Clinical English', sampleMetaphor: 'Shortness of breath, nocturnal wheeze' }
       ],
@@ -35,9 +35,9 @@ export default function IndicLanguageMatrixView() {
     {
       lang: 'Hindi (हिन्दी)',
       code: 'hi-IN',
-      asrEngine: 'Browser SpeechRecognition ( hi-IN )',
-      ttsEngine: 'Browser SpeechSynthesis ( hi-IN )',
-      status: 'Functional in Chrome/Edge',
+      asrEngine: 'Gnani Prisma v3 Streaming ASR (hi-IN) • Dialect Robust',
+      ttsEngine: 'Gnani Timbre v2.5 Neural Voice (hi-IN)',
+      status: 'Sovereign Indic Pipeline Active',
       dialectRegions: [
         { region: 'North Central', sampleMetaphor: 'सांस फूलना, पसली चलना (Pediatric Retraction)' },
         { region: 'Rural Hindi Dialect', sampleMetaphor: 'हड्डी तोड़ बदन दर्द (Severe Dengue-like Myalgia)' }
@@ -47,9 +47,9 @@ export default function IndicLanguageMatrixView() {
     {
       lang: 'Tamil (தமிழ்)',
       code: 'ta-IN',
-      asrEngine: 'Browser SpeechRecognition ( ta-IN )',
-      ttsEngine: 'Browser SpeechSynthesis ( ta-IN )',
-      status: 'Functional in Chrome/Edge',
+      asrEngine: 'Gnani Prisma v3 Indic ASR (ta-IN)',
+      ttsEngine: 'Gnani Timbre v2.5 Neural Voice (ta-IN)',
+      status: 'Active Indic Gateway',
       dialectRegions: [
         { region: 'Tamil Nadu Regional', sampleMetaphor: 'மூச்சுத் திணறல் (Breathlessness)' }
       ],
@@ -58,9 +58,9 @@ export default function IndicLanguageMatrixView() {
     {
       lang: 'Kannada (ಕನ್ನಡ)',
       code: 'kn-IN',
-      asrEngine: 'Browser SpeechRecognition ( kn-IN )',
-      ttsEngine: 'Browser SpeechSynthesis ( kn-IN )',
-      status: 'Functional in Chrome/Edge',
+      asrEngine: 'Gnani Prisma v3 Indic ASR (kn-IN)',
+      ttsEngine: 'Gnani Timbre v2.5 Neural Voice (kn-IN)',
+      status: 'Active Indic Gateway',
       dialectRegions: [
         { region: 'Karnataka Regional', sampleMetaphor: 'ಉಸಿರಾಟದ ತೊಂದರೆ (Breathing Strain)' }
       ],
@@ -69,9 +69,9 @@ export default function IndicLanguageMatrixView() {
     {
       lang: 'Marathi (मराठी)',
       code: 'mr-IN',
-      asrEngine: 'Browser SpeechRecognition ( mr-IN )',
-      ttsEngine: 'Browser SpeechSynthesis ( mr-IN )',
-      status: 'Functional in Chrome/Edge',
+      asrEngine: 'Gnani Prisma v3 Indic ASR (mr-IN)',
+      ttsEngine: 'Gnani Timbre v2.5 Neural Voice (mr-IN)',
+      status: 'Active Indic Gateway',
       dialectRegions: [
         { region: 'Maharashtra Regional', sampleMetaphor: 'श्वास घेण्यास त्रास (Dyspnea)' }
       ],

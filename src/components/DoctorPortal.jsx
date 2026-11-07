@@ -5266,8 +5266,8 @@ export default function DoctorPortal({
                 </div>
                 <div style={{ display: 'flex', flexDirection: 'column', gap: '12px' }}>
                   {[
-                    { id: 1, patient: 'Narayana Rao', vernacular: 'నారాయణ రావు', phone: '+91 98490 12345', abhaId: 'DEMO-4521-8932-1049', lang: 'te', med: 'Pantoprazole 40mg + Metformin 500mg', schedule: 'Morning (08:30 AM) + Post-dinner (08:30 PM)', status: 'Active • Telugu Audio-Rx (Browser speech)' },
-                    { id: 2, patient: 'Aarav Kumar', vernacular: 'आरव कुमार', phone: '+91 99887 65432', abhaId: 'DEMO-8821-4432-9012', lang: 'hi', med: 'Budesonide Nebulization (0.5mg) + Salbutamol', schedule: 'BD (Morning 08:30 AM & Night 08:30 PM)', status: 'Active • Hindi Audio-Rx (Browser speech)' },
+                    { id: 1, patient: 'Narayana Rao', vernacular: 'నారాయణ రావు', phone: '+91 98490 12345', abhaId: 'DEMO-4521-8932-1049', lang: 'te', med: 'Pantoprazole 40mg + Metformin 500mg', schedule: 'Morning (08:30 AM) + Post-dinner (08:30 PM)', status: 'Active • Telugu Audio-Rx (Gnani Timbre 24kHz)' },
+                    { id: 2, patient: 'Aarav Kumar', vernacular: 'आरव कुमार', phone: '+91 99887 65432', abhaId: 'DEMO-8821-4432-9012', lang: 'hi', med: 'Budesonide Nebulization (0.5mg) + Salbutamol', schedule: 'BD (Morning 08:30 AM & Night 08:30 PM)', status: 'Active • Hindi Audio-Rx (Gnani Timbre 24kHz)' },
                     { id: 3, patient: 'Ananya Rao', vernacular: 'అనన్య రావు', phone: '+91 98480 22334', abhaId: 'DEMO-4521-8932-1049', lang: 'te', med: 'Montelukast 10mg + Levocetirizine', schedule: 'Night at bedtime (09:30 PM)', status: 'Active • Verified' }
                   ].map(rx => (
                     <div
@@ -6383,7 +6383,7 @@ export default function DoctorPortal({
               </button>
 
               <button 
-                onClick={() => showPlannedNotice('Start New Clinical Encounter')}
+                onClick={() => { const pat = selectedPatientModal; setSelectedPatientModal(null); setActiveScribeSessionPatient(pat); }}
                 style={{
                   padding: '10px 16px',
                   borderRadius: '10px',
@@ -6398,8 +6398,8 @@ export default function DoctorPortal({
                   gap: '6px'
                 }}
               >
-                <span>Start New Encounter</span>
-                <span style={{ fontSize: '9px', background: '#D0DFE2', color: '#486770', padding: '2px 6px', borderRadius: '8px', fontWeight: 800 }}>PLANNED</span>
+                <span>Start Encounter</span>
+                <span style={{ fontSize: '9px', background: '#D1FAE5', color: '#047857', padding: '2px 6px', borderRadius: '8px', fontWeight: 800 }}>ACTIVE</span>
               </button>
 
               <button 

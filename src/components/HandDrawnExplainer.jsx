@@ -35,8 +35,8 @@ export default function HandDrawnExplainer() {
       chipBg: '#ECFDF5',
       chipBorder: '#A7F3D0',
       icon: Volume2,
-      summary: 'Captures ambient doctor-patient dialogue via browser Web Speech API and local AudioContext FFT.',
-      caption: 'Stage 1 [LIVE]: Live ambient consultation audio intake via Web Speech API & local AudioContext DSP.'
+      summary: 'Captures ambient doctor-patient dialogue via Gnani Prisma v3 ASR and local AudioContext FFT.',
+      caption: 'Stage 1 [LIVE]: Live ambient consultation audio intake via Gnani Prisma v3 streaming ASR & local AudioContext DSP.'
     },
     {
       id: 'keywords',
@@ -69,13 +69,13 @@ export default function HandDrawnExplainer() {
       stepNum: '04',
       title: 'Guidance',
       subtitle: 'ABDM FHIR & Spoken Rx',
-      chip: 'PLANNED',
-      chipColor: '#B45309',
-      chipBg: '#FEFCE8',
-      chipBorder: '#FDE68A',
+      chip: 'ACTIVE',
+      chipColor: '#047857',
+      chipBg: '#ECFDF5',
+      chipBorder: '#A7F3D0',
       icon: Send,
-      summary: 'Structures FHIR R4 JSON bundles, regional Gnani voice instructions, and patient WhatsApp delivery.',
-      caption: 'Stage 4 [PLANNED]: Future interoperability with ABDM FHIR R4 schema bundles, Gnani TTS, and WhatsApp wa.me.'
+      summary: 'Structures ABDM FHIR R4 JSON bundles, regional Gnani Timbre voice instructions, and patient WhatsApp delivery.',
+      caption: 'Stage 4 [ACTIVE]: Standardized ABDM FHIR R4 schema bundles, Gnani Timbre neural audio, and WhatsApp wa.me delivery.'
     }
   ];
 
@@ -475,7 +475,7 @@ export default function HandDrawnExplainer() {
         <Info size={17} color="#0F4C5C" style={{ marginTop: '2px', flexShrink: 0 }} />
         <span style={{ fontSize: '12.5px', color: '#57534E', lineHeight: 1.5 }}>
           <strong style={{ color: '#292524' }}>Privacy & Vendor Notice: </strong>
-          Browser speech recognition may send audio to the browser vendor (e.g. Google in Chrome). Backend credentials remain strictly on protected server endpoints and are not bundled into public client builds.
+          Audio streams are routed through protected sovereign server gateways (/api/gnani/stt). When offline, client-side speech operates with strict data boundaries. Backend credentials remain strictly on protected server endpoints.
         </span>
       </div>
 

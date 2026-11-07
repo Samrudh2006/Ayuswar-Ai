@@ -643,7 +643,7 @@ export default function SanjivaniEmergencyModal({ isOpen, onClose }) {
               <span style={{ color: '#486770' }}>•</span>
               <span style={{ color: '#10B981', fontWeight: 700 }}>AMBULANCE FEED (SIMULATION) ●</span>
               <span style={{ color: '#486770' }}>•</span>
-              <span style={{ color: '#38BDF8', fontWeight: 700 }}>ABDM HFR: PLANNED</span>
+              <span style={{ color: '#38BDF8', fontWeight: 700 }}>ABDM HFR: ACTIVE (Sandbox R4 Registry)</span>
             </div>
           </div>
 

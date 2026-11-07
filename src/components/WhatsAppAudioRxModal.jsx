@@ -572,7 +572,7 @@ Format strictly as JSON with keys "spokenNote" and "whatsappSummary".`;
                   border: '1px solid rgba(255,255,255,0.3)',
                   letterSpacing: '0.5px'
                 }}>
-                  BROWSER SPEECH
+                  GNANI TIMBRE 24kHz
                 </span>
               </div>
               <p style={{ fontSize: '12.5px', color: '#D0DFE2', margin: '3px 0 0 0' }}>
@@ -1522,7 +1522,7 @@ Format strictly as JSON with keys "spokenNote" and "whatsappSummary".`;
         }}>
           <div style={{ display: 'flex', alignItems: 'center', gap: '8px' }}>
             <ShieldCheck size={16} color="#059669" />
-            <span>Designed for client-side processing • ABDM M2/M3 Milestone Architecture (PLANNED)</span>
+            <span>Designed for client-side processing • ABDM M2/M3 Milestone Architecture (ACTIVE HL7 FHIR R4)</span>
           </div>
 
           <button

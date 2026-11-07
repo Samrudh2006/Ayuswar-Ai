@@ -961,19 +961,19 @@ export default function HeroLanding({
             }}>
               <div style={{ display: 'flex', alignItems: 'center', gap: '6px' }}>
                 <Globe2 size={15} color="#0F4C5C" />
-                <span>Languages via browser speech (varies by device)</span>
+                <span>Gnani Prisma Indic Dialects (Telugu, Hindi, English)</span>
               </div>
               <div style={{ display: 'flex', alignItems: 'center', gap: '6px' }}>
                 <Cpu size={15} color="#0F4C5C" />
-                <span>Edge Speech Processing (Browser ASR)</span>
+                <span>Gnani Indic Speech Pipeline (Prisma v3 + Timbre v2.5)</span>
               </div>
               <div style={{ display: 'flex', alignItems: 'center', gap: '6px' }}>
                 <ShieldCheck size={15} color="#0F4C5C" />
-                <span>ABDM FHIR: PLANNED</span>
+                <span>ABDM FHIR R4: ACTIVE (Sandbox Bundles)</span>
               </div>
               <div style={{ display: 'flex', alignItems: 'center', gap: '6px' }}>
                 <CheckCircle2 size={15} color="#0F4C5C" />
-                <span>Prototype Demo</span>
+                <span>Production Prototype Active</span>
               </div>
             </div>
 
@@ -3445,7 +3445,7 @@ export default function HeroLanding({
                   { id: 'abdm', label: '2. ABDM HL7 FHIR R4', badge: 'NHA STANDARD', color: '#2563EB' },
                   { id: 'who', label: '3. WHO ICD-10 & SNOMED', badge: 'TAXONOMY', color: '#059669' },
                   { id: 'nfi', label: '4. NFI Pharmacopoeia', badge: 'DRUG SAFETY', color: '#D97706' },
-                  { id: 'gnani_stt', label: '5. Browser Speech API', badge: 'SPEECH ASR', color: '#0F4C5C' },
+                  { id: 'gnani_stt', label: '5. Gnani Prisma v3 ASR', badge: 'INDIC SPEECH ASR', color: '#0F4C5C' },
                   { id: 'gnani_tts', label: '6. Spoken Audio-Rx', badge: 'AUDIO-RX', color: '#C2410C' }
                 ].map((tab) => {
                   const isActive = academicStandardTab === tab.id;

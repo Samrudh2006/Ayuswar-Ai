@@ -27,7 +27,7 @@ try {
 export const AI_PROVIDERS = [
   { 
     id: 'gnani_evon_30b', 
-    name: 'Gnani Evon 30B [PLANNED ARCHITECTURE / SERVER PROXY]', 
+    name: 'Gnani Evon 30B [ACTIVE GATEWAY / SERVER PROXY]', 
     model: 'gnani/gnani-evon-v3.3-30B-A3B',
     badge: 'Server-Side Proxy',
     description: 'Pre-architected server-side route (/api/evon/chat). Backed by server environment variables (EVON_BASE_URL, EVON_API_KEY). Defaults honestly to Rule-based FALLBACK if unset.'

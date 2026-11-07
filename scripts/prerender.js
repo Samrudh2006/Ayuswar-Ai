@@ -110,10 +110,10 @@ const ROUTE_DATA = {
 
       <article style="margin-bottom: 32px;">
         <h2 style="font-size: 22px; color: #0F4C5C; margin-bottom: 12px; font-weight: 800;">
-          2. Sovereign Indic Voice Infrastructure (Gnani Prisma v3 & Timbre)
+          2. Sovereign Indic Voice Infrastructure (Gnani Prisma v3 & Timbre v2.5)
         </h2>
         <p>
-          Leveraging Gnani.ai production-grade Indic speech models, AyuSwar transcribes regional dialects across Telugu (Rayalaseema, Telangana, Coastal Andhra), Hindi, and Indian English via serverless API gateways with graceful client-side browser speech fallbacks when offline.
+          Leveraging Gnani.ai production-grade Indic speech models (Prisma v3 STT & Timbre v2.5 TTS), AyuSwar transcribes regional dialects across Telugu (Rayalaseema, Telangana, Coastal Andhra), Hindi, and Indian English via serverless API gateways (/api/gnani/stt, /api/gnani/tts), maintaining graceful client-side fallbacks when operating in low-connectivity rural environments.
         </p>
       </article>
 
@@ -374,6 +374,21 @@ const ROUTE_DATA = {
           Detailed overview of dialect clusters and colloquial medical idiom mappings in Telugu, Hindi, and Indian English.
         </p>
       </header>
+
+      <article style="margin-bottom: 32px;">
+        <h2 style="font-size: 22px; color: #0F4C5C; margin-bottom: 12px; font-weight: 800;">
+          Sovereign Indic Voice Architecture (Gnani Prisma v3 & Timbre v2.5)
+        </h2>
+        <p>
+          AyuSwar AI integrates Gnani.ai's state-of-the-art Indic speech models through secure serverless gateways:
+        </p>
+        <ul style="line-height: 1.8; padding-left: 20px;">
+          <li><strong>Gnani Prisma v3 Streaming ASR:</strong> Multi-dialect speech-to-text supporting code-mixed Telugu-English and Hindi-English consultations with linguistic pitch diarization.</li>
+          <li><strong>Gnani Timbre v2.5 Neural TTS:</strong> Authentic 24kHz vernacular voice synthesis (Nalini & Arya voices) with 1:1 synchronized karaoke highlighting.</li>
+          <li><strong>Gnani Evon 30B Clinical Reasoner:</strong> Maps colloquial Indic symptom metaphors directly to WHO ICD-10 and SNOMED-CT clinical ontologies.</li>
+          <li><strong>National Health Authority (NHA) ABDM:</strong> Full HL7 FHIR R4 schema serialization supporting Milestone 1 (ABHA), Milestone 2 (HIP Bundles), and Milestone 3 (HIU Consent).</li>
+        </ul>
+      </article>
 
       <article style="margin-bottom: 32px;">
         <h2 style="font-size: 22px; color: #0F4C5C; margin-bottom: 12px; font-weight: 800;">

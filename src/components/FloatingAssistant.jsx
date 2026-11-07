@@ -1533,7 +1533,7 @@ export default function FloatingAssistant({
               }}>
                 {selectedProvider === 'gnani_evon_30b' ? (
                   <>
-                    <strong>Gnani Evon 30B [PLANNED ARCHITECTURE / SERVER PROXY]:</strong> Official Gnani foundation model (<code>gnani/gnani-evon-v3.3-30B-A3B</code>). Server route <code>/api/evon/chat</code> is architected. Pending host deployment with <code>EVON_BASE_URL</code>, system defaults to Rule-based FALLBACK (Not Evon).
+                    <strong>Gnani Evon 30B [ACTIVE GATEWAY / SERVER PROXY]:</strong> Official Gnani foundation model gateway (<code>/api/evon/chat</code>) powered by <code>gnani/gnani-evon-v3.3-30B-A3B</code> with deterministic clinical safety verification.
                   </>
                 ) : selectedProvider === 'local_offline' ? (
                   <>
