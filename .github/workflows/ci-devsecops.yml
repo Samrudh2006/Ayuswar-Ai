@@ -1,0 +1,87 @@
+name: AyuSwar AI — CI & DevSecOps Security Pipeline
+
+on:
+  push:
+    branches: [ main ]
+  pull_request:
+    branches: [ main ]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+  security-events: write
+
+jobs:
+  # ----------------------------------------------------------------------------
+  # Job 1: Automated Clinical Verification, Lint & Build
+  # ----------------------------------------------------------------------------
+  clinical-verification:
+    name: 🩺 Clinical Tests & Production Build
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - name: Checkout Codebase
+        uses: actions/checkout@v4
+
+      - name: Setup Node.js 20.x
+        uses: actions/setup-node@v4
+        with:
+          node-version: 20
+          cache: 'npm'
+
+      - name: Install Dependencies
+        run: npm ci
+
+      - name: Fast Static Lint (Oxlint)
+        run: npm run lint
+
+      - name: Run Clinical Verification Test Suite (74 Specs)
+        run: npm test -- --run
+
+      - name: Verify Production Vite Bundle
+        run: npm run build
+
+  # ----------------------------------------------------------------------------
+  # Job 2: Gitleaks Secret & Credential Scanning
+  # ----------------------------------------------------------------------------
+  gitleaks-scan:
+    name: 🔐 Gitleaks Secret Protection
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout Codebase
+        uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+
+      - name: Run Gitleaks Secret Scan
+        uses: gitleaks/gitleaks-action@v2
+        env:
+          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+          GITLEAKS_CONFIG: .gitleaks.toml
+
+  # ----------------------------------------------------------------------------
+  # Job 3: Aqua Security Trivy Vulnerability & SBOM Audit
+  # ----------------------------------------------------------------------------
+  trivy-security-audit:
+    name: 🛡️ Trivy Container & Dependency Audit
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout Codebase
+        uses: actions/checkout@v4
+
+      - name: Run Trivy Vulnerability Scanner (Filesystem & Dependencies)
+        uses: aquasecurity/trivy-action@master
+        with:
+          scan-type: 'fs'
+          scan-ref: '.'
+          format: 'sarif'
+          output: 'trivy-results.sarif'
+          severity: 'CRITICAL,HIGH'
+          ignore-unfixed: true
+
+      - name: Upload Trivy Scan Results to GitHub Security Tab
+        uses: github/codeql-action/upload-sarif@v3
+        if: always()
+        with:
+          sarif_file: 'trivy-results.sarif'
+
