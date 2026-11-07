@@ -13,7 +13,10 @@ dist-ssr
 recordings/
 *.mp4
 *.webm
-*.webp
+
+# Allow public webp production assets
+!public/assets/**/*.webp
+!public/**/*.webp
 
 # Documentation media, screenshots & audit register
 project-documentation/
