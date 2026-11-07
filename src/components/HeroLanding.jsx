@@ -630,28 +630,32 @@ export default function HeroLanding({
               alignItems: 'flex-start',
               justifyContent: 'flex-end'
             }}>
-              <img
-                src="/assets/sections/sec1_hero.png"
-                alt="Dr. Ananya Sharma MD : AyuSwar Virtual Attending Physician"
-                width={800}
-                height={600}
-                decoding="async"
-                style={{
-                  width: '100%',
-                  height: '100%',
-                  objectFit: 'cover',
-                  objectPosition: 'right 20%',
-                  filter: 'contrast(1.02) saturate(1.02)',
-                  imageRendering: '-webkit-optimize-contrast',
-                  userSelect: 'none',
-                  display: 'block',
-                  maskImage: 'linear-gradient(to right, transparent 0%, rgba(0,0,0,0.4) 12%, black 35%)',
-                  WebkitMaskImage: 'linear-gradient(to right, transparent 0%, rgba(0,0,0,0.4) 12%, black 35%)'
-                }}
-                onError={(e) => {
-                  e.target.src = '/assets/ayuswar_doctor_hero_no_header.png';
-                }}
-              />
+              <picture style={{ width: '100%', height: '100%', display: 'block' }}>
+                <source srcSet="/assets/sections/sec1_hero.webp" type="image/webp" />
+                <img
+                  src="/assets/sections/sec1_hero.png"
+                  alt="AyuSwar Sovereign Indic Ambient Clinical Voice Interface"
+                  width={800}
+                  height={600}
+                  fetchPriority="high"
+                  decoding="async"
+                  style={{
+                    width: '100%',
+                    height: '100%',
+                    objectFit: 'cover',
+                    objectPosition: 'right 20%',
+                    filter: 'contrast(1.02) saturate(1.02)',
+                    imageRendering: '-webkit-optimize-contrast',
+                    userSelect: 'none',
+                    display: 'block',
+                    maskImage: 'linear-gradient(to right, transparent 0%, rgba(0,0,0,0.4) 12%, black 35%)',
+                    WebkitMaskImage: 'linear-gradient(to right, transparent 0%, rgba(0,0,0,0.4) 12%, black 35%)'
+                  }}
+                  onError={(e) => {
+                    e.target.src = '/assets/ayuswar_doctor_hero_no_header.webp';
+                  }}
+                />
+              </picture>
               <div style={{
                 position: 'absolute',
                 bottom: '12px',
@@ -988,21 +992,24 @@ export default function HeroLanding({
                 }}
               >
                 <div style={{ position: 'relative', width: '100%', height: '220px', overflow: 'hidden', background: '#F8F6F0' }}>
-                  <img
-                    src="/assets/sections/sec1_hero.png"
-                    alt="Dr. Ananya Sharma MD : AyuSwar Virtual Attending Physician"
-                    width={800}
-                    height={600}
-                    fetchPriority="high"
-                    decoding="async"
-                    style={{
-                      width: '100%',
-                      height: '100%',
-                      objectFit: 'cover',
-                      objectPosition: 'center 12%',
-                      display: 'block'
-                    }}
-                  />
+                  <picture style={{ width: '100%', height: '100%', display: 'block' }}>
+                    <source srcSet="/assets/sections/sec1_hero.webp" type="image/webp" />
+                    <img
+                      src="/assets/sections/sec1_hero.png"
+                      alt="AyuSwar Sovereign Indic Ambient Clinical Voice Interface"
+                      width={800}
+                      height={600}
+                      fetchPriority="high"
+                      decoding="async"
+                      style={{
+                        width: '100%',
+                        height: '100%',
+                        objectFit: 'cover',
+                        objectPosition: 'center 12%',
+                        display: 'block'
+                      }}
+                    />
+                  </picture>
                   <div style={{
                     position: 'absolute',
                     top: '10px',
@@ -1145,23 +1152,26 @@ export default function HeroLanding({
           boxShadow: '0 16px 40px rgba(0, 0, 0, 0.06)',
           background: '#091E26'
         }}>
-          <img
-            src="/assets/sections/sec2_gap.png"
-            alt="The Clinical Gap: Left Keyboard Burnout vs Right Warm Ambient Eye-Contact"
-            className="hero-gap-img"
-            loading="lazy"
-            decoding="async"
-            width={1240}
-            height={480}
-            style={{
-              width: '100%',
-              height: 'auto',
-              maxHeight: '480px',
-              objectFit: 'cover',
-              objectPosition: 'center',
-              display: 'block'
-            }}
-          />
+          <picture style={{ width: '100%', height: 'auto', display: 'block' }}>
+            <source srcSet="/assets/sections/sec2_gap.webp" type="image/webp" />
+            <img
+              src="/assets/sections/sec2_gap.png"
+              alt="The Clinical Gap: Left Keyboard Burnout vs Right Warm Ambient Eye-Contact"
+              className="hero-gap-img"
+              loading="lazy"
+              decoding="async"
+              width={1240}
+              height={480}
+              style={{
+                width: '100%',
+                height: 'auto',
+                maxHeight: '480px',
+                objectFit: 'cover',
+                objectPosition: 'center',
+                display: 'block'
+              }}
+            />
+          </picture>
           {/* Overlay Pills Wrapper (Desktop: overlaid along bottom; Mobile: docked neatly so image is 100% visible) */}
           <div className="hero-gap-pills-wrapper">
             {/* Left Pill */}
@@ -1334,22 +1344,25 @@ export default function HeroLanding({
               boxShadow: '0 12px 32px rgba(0, 0, 0, 0.4)',
               background: '#061325'
             }}>
-              <img
-                src="/assets/sections/sec3_pipeline.png"
-                alt="AyuSwar AI Stepped Pipeline: 16 kHz Waveform > 4 Stages > Prescription Card"
-                loading="lazy"
-                decoding="async"
-                width={1240}
-                height={340}
-                style={{
-                  width: '100%',
-                  height: 'auto',
-                  maxHeight: '340px',
-                  objectFit: 'cover',
-                  objectPosition: 'center',
-                  display: 'block'
-                }}
-              />
+              <picture style={{ width: '100%', height: 'auto', display: 'block' }}>
+                <source srcSet="/assets/sections/sec3_pipeline.webp" type="image/webp" />
+                <img
+                  src="/assets/sections/sec3_pipeline.png"
+                  alt="AyuSwar AI Stepped Pipeline: 16 kHz Waveform > 4 Stages > Prescription Card"
+                  loading="lazy"
+                  decoding="async"
+                  width={1240}
+                  height={340}
+                  style={{
+                    width: '100%',
+                    height: 'auto',
+                    maxHeight: '340px',
+                    objectFit: 'cover',
+                    objectPosition: 'center',
+                    display: 'block'
+                  }}
+                />
+              </picture>
               {/* HTML Step Labels Overlaid Along Banner */}
               <div className="hero-pipeline-step-labels" style={{
                 position: 'absolute',
@@ -2604,7 +2617,7 @@ export default function HeroLanding({
                       <span>{dialectData[activeDialectId]?.region || 'TELANGANA (HYDERABAD & RURAL PHC)'}</span>
                     </div>
                     <span style={{ fontSize: '10.5px', fontWeight: 800, color: '#047857', background: '#DCFCE7', padding: '2px 8px', borderRadius: '4px', border: '1px solid #A7F3D0' }}>
-                      98.6% Indic ASR Accuracy
+                      Indic Dialect ASR (Gnani Prisma v3)
                     </span>
                   </div>
 
@@ -2953,7 +2966,7 @@ export default function HeroLanding({
         <div style={{ textAlign: 'center', maxWidth: '840px', margin: '0 auto 28px auto' }}>
           
           <h2 style={{ fontSize: '34px', color: '#081C24', marginBottom: '10px', letterSpacing: '-0.02em', fontWeight: 850 }}>
-            Engineered for Zero Harm: Doctor-in-the-Loop & Open Clinical Science
+            Engineered for Patient Safety: Clinician-in-the-Loop & Open Clinical Standards
           </h2>
           <p style={{ fontSize: '15px', color: '#5A7184', lineHeight: 1.55 }}>
             Healthcare AI demands uncompromised safety, sovereign data privacy, and peer-reviewed open benchmarks. Explore our live interactive safety sentinels and validated open schema standards below.
@@ -3392,7 +3405,7 @@ export default function HeroLanding({
                         <div style={{ marginTop: '8px', padding: '8px', borderRadius: '6px', fontSize: '11.5px', background: govSimAction.noiseDb > 72 ? 'rgba(245, 158, 11, 0.2)' : 'rgba(16, 185, 129, 0.2)', color: govSimAction.noiseDb > 72 ? '#FCD34D' : '#6EE7B7', border: govSimAction.noiseDb > 72 ? '1px solid #F59E0B' : '1px solid #10B981' }}>
                           {govSimAction.noiseDb > 72
                             ? 'AMBER FAIL-SAFE ACTIVE: Background acoustic entropy too high. Automated drafting locked; mandatory physician verbal confirmation required.'
-                            : 'AUDIO SNR OK: Clean dual-speaker audio. Passive transcription operating at 98.6% confidence.'}
+                            : 'AUDIO SNR OK: Clean dual-speaker audio. Ambient clinical transcription stream active.'}
                         </div>
                       </div>
 

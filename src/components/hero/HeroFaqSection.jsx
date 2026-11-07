@@ -83,19 +83,22 @@ export default function HeroFaqSection({ onSelectModule }) {
           top: '20px'
         }}>
           <div style={{ borderRadius: '18px', overflow: 'hidden', border: '1.5px solid #D0DFE2', marginBottom: '18px', background: '#E6FAF8' }}>
-            <img
-              src="/assets/sections/sec8_faq.png"
-              alt="Dr. Ananya Waving Avatar with FAQ Question Bubble"
-              loading="lazy"
-              decoding="async"
-              width={400}
-              height={300}
-              style={{
-                width: '100%',
-                height: 'auto',
-                display: 'block'
-              }}
-            />
+            <picture style={{ width: '100%', height: 'auto', display: 'block' }}>
+              <source srcSet="/assets/sections/sec8_faq.webp" type="image/webp" />
+              <img
+                src="/assets/sections/sec8_faq.png"
+                alt="AyuSwar AI Clinical Voice Assistant FAQ Illustration"
+                loading="lazy"
+                decoding="async"
+                width={400}
+                height={300}
+                style={{
+                  width: '100%',
+                  height: 'auto',
+                  display: 'block'
+                }}
+              />
+            </picture>
           </div>
 
           <div style={{ display: 'inline-flex', alignItems: 'center', gap: '6px', background: 'rgba(0, 0, 0, 0.07)', color: '#0F4C5C', padding: '4px 10px', borderRadius: '8px', fontSize: '11px', fontWeight: 800, marginBottom: '8px' }}>

@@ -1515,7 +1515,7 @@ export default function DetailedModuleView({
           content: (
             <div className="space-y-6">
               <div className="p-8 rounded-3xl bg-emerald-950 text-white border border-emerald-800 space-y-4">
-                <h3 className="text-xl font-bold text-emerald-300">The Zero-Hallucination Guarantee</h3>
+                <h3 className="text-xl font-bold text-emerald-300">Deterministic Ontology Alignment Protocol</h3>
                 <p className="text-sm text-emerald-100 leading-relaxed">
                   Unlike consumer chatbots that guess when uncertain, AyuSwar flags ambiguous audio segments for explicit doctor review, adhering strictly to Indian Medical Council regulations.
                 </p>

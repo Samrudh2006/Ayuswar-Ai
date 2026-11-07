@@ -5840,9 +5840,9 @@ export default function DoctorPortal({
                 {selectedReport.abdmLogo && (
                   <img
                     src={selectedReport.abdmLogo}
-                    alt="ABDM Certified"
+                    alt="ABDM FHIR R4 Schema Standard"
                     style={{ width: '40px', height: '40px', borderRadius: '50%', background: '#FFFFFF', padding: '2px', border: '1.5px solid #00F5D4', boxShadow: '0 2px 8px rgba(0,0,0,0.3)', flexShrink: 0 }}
-                    title="ABDM FHIR R4 Certified Health Records Repository"
+                    title="Conforms to ABDM FHIR R4 Sandbox Clinical Schemas"
                   />
                 )}
                 <span style={{

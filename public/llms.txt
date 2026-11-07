@@ -1,26 +1,27 @@
-# AyuSwar AI
+# AyuSwar AI (ఆయుస్వర)
 
-> Sovereign ambient clinical voice scribe and 108 emergency triage for Indian healthcare.
+> Sovereign Indic ambient clinical voice scribe, acoustic signal reasoning, and 108 emergency triage prototype for Indian healthcare.
 
-AyuSwar AI is an ambient clinical voice intelligence, acoustic signal reasoning, and health informatics platform designed for Primary Health Centers (PHCs), Community Health Centers (CHCs), and 108 emergency networks across India. It supports colloquial comprehension across 7 Indic languages (Telugu, Hindi, Tamil, Kannada, Marathi, Bengali, and English), translating doctor-patient conversations into structured ABDM FHIR R4 medical notes and vernacular audio prescriptions.
+AyuSwar AI is an ambient clinical voice intelligence, acoustic signal reasoning, and health informatics prototype designed for rural Primary Health Centers (PHCs) in India. It supports colloquial comprehension across major Indic language families (Telugu, Hindi, Tamil, Kannada, Marathi, Bengali, and Indian English), demonstrating how doctor-patient dialogues can be transcribed into draft ABDM FHIR R4 clinical summaries and vernacular audio-prescriptions for clinician validation.
 
-## Platform Modules
+> **Research Prototype Watermark**: AyuSwar AI is evaluated strictly on synthetic benchmarks and open government formularies. It is not an approved medical device and does not provide autonomous clinical diagnosis. Emergency dispatches are educational simulations. For real emergencies anywhere in India, dial 112 or 108.
 
-- [Doctor Clinical Console](https://ayuswar-ai.vercel.app/doctor): Ambient OPD clinical voice scribe generating structured SOAP notes and ABDM FHIR records with physician review.
-- [Spoken Audio-Rx Studio](https://ayuswar-ai.vercel.app/audio-rx): Vernacular spoken prescription generator with karaoke timing to combat patient medication errors.
-- [Sanjivani 108 Emergency Dispatch](https://ayuswar-ai.vercel.app/sanjivani): Acuity triage protocol with conservative clinical floor, CPR audio metronome, and telemetry.
-- [Acoustic Biomarker Lab](https://ayuswar-ai.vercel.app/biomarkers): Non-diagnostic screening for respiratory acoustics (wheeze, stridor, crackles).
-- [Prescription Scanner](https://ayuswar-ai.vercel.app/scan): Optical recognition with Jan Aushadhi (PMBJP) generic drug cost-saving alternatives.
-- [Patient Health Portal](https://ayuswar-ai.vercel.app/patient): Vernacular symptom check-in and multi-lingual voice records for rural citizens.
+## Public Platform Modules & Documentation
 
-## Technical Documentation & Standards
+- [Clinical Solutions & Workflows](https://ayuswar-ai.vercel.app/solutions): Ambient consultation scribing, patient audio-adherence cards, blister pack computer vision scanning, and simulated 108 triage protocols.
+- [Deep-Tech Architectural Blueprint](https://ayuswar-ai.vercel.app/technology): Monograph covering 48kHz acoustic DSP, Gnani Indic voice pipeline, and ephemeral RAM data processing under India's DPDP Act 2023.
+- [About the Author & Sovereign Consortium](https://ayuswar-ai.vercel.app/about): Mission background, creator bio (Satya Samrudh Dwivedula, Aditya University), and open-source governance.
+- [Spoken Audio-Rx Studio](https://ayuswar-ai.vercel.app/audio-rx): Vernacular spoken dosage instruction generator with word-by-word visual synchronization.
+- [Computer Vision Medicine Scanner](https://ayuswar-ai.vercel.app/scanner): Optical recognition of pharmaceutical blister packaging with Jan Aushadhi (PMBJP) generic cost savings crosswalk.
+- [Acoustic Biomarker Lab](https://ayuswar-ai.vercel.app/acoustic-lab): Non-diagnostic signal exploration for respiratory audio frequencies (wheeze harmonics, spectral centroid).
+- [Indic Language & Dialect Matrix](https://ayuswar-ai.vercel.app/language-matrix): Dialect coverage across Rayalaseema, Telangana, Coastal Andhra, and colloquial idiom crosswalks.
+- [Clinical & Architectural Benchmarks](https://ayuswar-ai.vercel.app/benchmarks): 74 passing automated test specs verifying FHIR schemas, triage floors, and dialect crosswalks.
+- [Synthetic Datasets & Lexicon](https://ayuswar-ai.vercel.app/datasets): Open synthetic consultation transcripts, bilingual dialogues, and ICD-10 ontology mappings.
+- [Sanjivani 108 Emergency Triage](https://ayuswar-ai.vercel.app/emergency): Simulated distress acuity triage demonstration with CPR acoustic metronome.
+- [Privacy Policy & Data Sovereignty](https://ayuswar-ai.vercel.app/privacy): Ephemeral volatile RAM processing; zero persistent audio storage.
+- [Terms of Service](https://ayuswar-ai.vercel.app/terms): Prototype research terms, liability limitations, and open-source license.
 
-- [Deep-Tech Architecture Blueprint](https://ayuswar-ai.vercel.app/technology): Monograph covering acoustic DSP, Gnani Indic voice pipeline, and ABDM M3 sovereign bridge.
-- [Automated Verification Benchmarks](https://ayuswar-ai.vercel.app/benchmarks): 74 passing test specs verifying FHIR schemas, triage floors, and dialect crosswalks.
-- [Full LLM Technical Reference](https://ayuswar-ai.vercel.app/llms-full.txt): Complete system prompts, ontology tables, and integration schemas.
+## Machine-Readable Manifests
+
 - [XML Sitemap](https://ayuswar-ai.vercel.app/sitemap.xml): Search engine indexing manifest.
-
-## Privacy & Safety Guardrails
-
-- [DPDP Act 2023 Ephemeral RAM](https://ayuswar-ai.vercel.app/privacy): Ephemeral in-memory audio processing within Indian boundaries; zero persistent audio storage.
-- [Clinical Safety Sentinel](https://ayuswar-ai.vercel.app/safety): Deterministic rule floors that prevent AI from downgrading clinical emergencies or dosing medications autonomously.
+- [Full LLM Technical Reference](https://ayuswar-ai.vercel.app/llms-full.txt): Comprehensive architecture specification.

@@ -42,15 +42,17 @@ Unlike generative LLMs that risk hallucinating clinical codes, AyuSwar AI enforc
 - **Ayushman Bharat Digital Mission (ABDM)**: Conforms to Milestone 1, 2, and 3 sandbox schema structures for seamless National Health Authority integration.
 
 ## 3. Verified Contract Assertions
-AyuSwar AI maintains an automated benchmark suite of 24 contract tests verifying:
-- Isolation of patient audio to volatile memory.
+AyuSwar AI maintains an automated clinical verification suite of 74 test specifications across 10 phases verifying:
+- Isolation of patient audio to volatile memory (0 KB retained on disk).
 - Strict non-diagnostic disclaimer watermarking on all AI outputs.
 - Elimination of autonomous prescription dispatch without clinician authorization.
-- Resilient operation in local browser sandbox environments.
+- Resilient operation in local browser sandbox environments and edge runtime.
 
 ## 4. Key Links & Endpoints
 - Homepage: https://ayuswar-ai.vercel.app/
+- Solutions Overview: https://ayuswar-ai.vercel.app/solutions
 - Clinical Architecture: https://ayuswar-ai.vercel.app/technology
+- About the Author & Team: https://ayuswar-ai.vercel.app/about
 - Medicine Scanner: https://ayuswar-ai.vercel.app/scanner
 - Spoken Audio-Rx: https://ayuswar-ai.vercel.app/audio-rx
 - Acoustic Biomarker Lab: https://ayuswar-ai.vercel.app/acoustic-lab
@@ -58,4 +60,6 @@ AyuSwar AI maintains an automated benchmark suite of 24 contract tests verifying
 - Benchmarks: https://ayuswar-ai.vercel.app/benchmarks
 - Synthetic Datasets: https://ayuswar-ai.vercel.app/datasets
 - Emergency Triage Simulation: https://ayuswar-ai.vercel.app/emergency
+- Privacy Policy: https://ayuswar-ai.vercel.app/privacy
+- Terms of Service: https://ayuswar-ai.vercel.app/terms
 - Machine-Readable Sitemap: https://ayuswar-ai.vercel.app/sitemap.xml

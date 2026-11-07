@@ -1,58 +1,66 @@
-# AyuSwar AI — Robots.txt for Search Engines, Answer Engines (AEO), and Generative AI (GEO)
+# AyuSwar AI — Robots.txt for Search Engines, Answer Engines (AEO), and AI Crawlers
+# Protects private/clinical portal paths while allowing public informational routes.
 
 User-agent: *
+Disallow: /doctor-portal
+Disallow: /patient-portal
+Disallow: /clinical-console
+Disallow: /login
+Disallow: /auth/
+Disallow: /prescription/
+Disallow: /rx/
+Disallow: /emergency/handover
+Disallow: /api/
 Allow: /
 
 # OpenAI / ChatGPT
 User-agent: GPTBot
-Allow: /
-User-agent: ChatGPT-User
+Disallow: /doctor-portal
+Disallow: /patient-portal
+Disallow: /clinical-console
+Disallow: /auth/
+Disallow: /rx/
+Disallow: /api/
 Allow: /
 
 # Perplexity AI Answer Engine
 User-agent: PerplexityBot
+Disallow: /doctor-portal
+Disallow: /patient-portal
+Disallow: /clinical-console
+Disallow: /auth/
+Disallow: /rx/
+Disallow: /api/
 Allow: /
 
 # Anthropic Claude & Research Agents
 User-agent: ClaudeBot
-Allow: /
-User-agent: Claude-Web
-Allow: /
-User-agent: anthropic-ai
+Disallow: /doctor-portal
+Disallow: /patient-portal
+Disallow: /clinical-console
+Disallow: /auth/
+Disallow: /rx/
+Disallow: /api/
 Allow: /
 
 # Google & Gemini SGE
 User-agent: Googlebot
+Disallow: /doctor-portal
+Disallow: /patient-portal
+Disallow: /clinical-console
+Disallow: /auth/
+Disallow: /rx/
+Disallow: /api/
 Allow: /
+
 User-agent: Google-Extended
-Allow: /
-
-# Microsoft Bing & Copilot
-User-agent: Bingbot
-Allow: /
-
-# Apple & Siri Intelligence
-User-agent: Applebot
-Allow: /
-User-agent: Applebot-Extended
-Allow: /
-
-# Meta / Facebook AI
-User-agent: FacebookBot
-Allow: /
-User-agent: Meta-ExternalAgent
-Allow: /
-
-# Cohere, Common Crawl & Other AI Crawlers
-User-agent: CCBot
-Allow: /
-User-agent: Cohere-ai
-Allow: /
-User-agent: Diffbot
-Allow: /
-User-agent: Bytespider
+Disallow: /doctor-portal
+Disallow: /patient-portal
+Disallow: /clinical-console
+Disallow: /auth/
+Disallow: /rx/
+Disallow: /api/
 Allow: /
 
 # Machine-Readable Maps & AI Documentation
 Sitemap: https://ayuswar-ai.vercel.app/sitemap.xml
-# LLM Knowledge Documentation: https://ayuswar-ai.vercel.app/llms.txt

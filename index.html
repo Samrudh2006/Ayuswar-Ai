@@ -172,11 +172,6 @@
             "jobTitle": "Lead Systems Architect & Creator",
             "sameAs": ["https://github.com/Samrudh2006", "https://github.com/Samrudh2006/Ayuswar-Ai"]
           },
-          "reviewedBy": {
-            "@type": "Person",
-            "name": "Dr. Ananya Sharma MD",
-            "jobTitle": "Attending Physician & Clinical Advisor"
-          },
           "publisher": {
             "@id": "https://ayuswar-ai.vercel.app/#organization"
           },
@@ -422,22 +417,6 @@
     }
     </script>
 
-    <!-- PostHog Analytics & Session Replay (Optional / Non-blocking) -->
-    <script>
-      (function() {
-        try {
-          var phKey = window.__AYUSWAR_POSTHOG_KEY__ || "";
-          if (phKey) {
-            !function(t,e){var o,n,p,r;e.__SV||(window.posthog=e,e._i=[],e.init=function(i,s,a){function g(t,e){var o=e.split(".");2==o.length&&(t=t[o[0]],e=o[1]),t[e]=function(){t.push([e].concat(Array.prototype.slice.call(arguments,0)))}}(p=t.createElement("script")).type="text/javascript",p.crossOrigin="anonymous",p.async=!0,p.src=s.api_host.replace(".i.posthog.com","-assets.i.posthog.com")+"/static/array.js",(r=t.getElementsByTagName("script")[0]).parentNode.insertBefore(p,r);var u=e;for(void 0!==a?u=e[a]=[]:a="posthog",u.people=u.people||[],u.toString=function(t){var e="posthog";return"posthog"!==a&&(e+="."+a),t||(e+=" (stub)"),e},u.people.toString=function(){return u.toString(1)+".people (stub)"},o="init capture register register_once register_for_session unregister unregister_for_session getFeatureFlag getFeatureFlagPayload isFeatureEnabled reloadFeatureFlags updateEarlyAccessFeatureEnrollment getEarlyAccessFeatures on onFeatureFlags onSessionId getSurveys getActiveMatchingSurveys renderSurvey canRenderSurvey identify setPersonProperties group resetGroups setPersonPropertiesForFlags resetPersonPropertiesForFlags setGroupPropertiesForFlags resetGroupPropertiesForFlags reset get_distinct_id getGroups get_session_id get_session_replay_url alias set_config startSessionRecording stopSessionRecording sessionRecordingStarted captureException loadToolbar get_property getSessionProperty createPersonProfile opt_in_capturing opt_out_capturing has_opted_in_capturing has_opted_out_capturing clear_opt_in_out_capturing debug".split(" "),n=0;n<o.length;n++)g(u,o[n]);e._i.push([i,s,a])},e.__SV=1.0)}(document,window.posthog||[]);
-            posthog.init(phKey, {
-              api_host: "https://us.i.posthog.com",
-              person_profiles: "identified_only",
-              capture_pageview: true
-            });
-          }
-        } catch(e) {}
-      })();
-    </script>
   </head>
   <body>
     <!-- Interactive Client SPA Root with Pre-rendered Semantic HTML for AI Crawlers & AEO (Overwritten upon React Hydration) -->
@@ -483,29 +462,29 @@
             In rural Indian Primary Health Centers where a single medical officer sees 100 to 150 patients in a single shift, AyuSwar AI eliminates the 42% of consultation time lost to manual typing and paper documentation. The system provides real-time ambient transcription, automated ICD-10 coding, Jan Aushadhi generic drug cost optimization, and vernacular patient audio-prescriptions.
           </p>
 
-          <!-- Nested H3 Case Study -->
+          <!-- Nested H3 Case Study (Simulated Demonstration) -->
           <div style="background: #FFFFFF; border: 1.5px solid #D0DFE2; border-radius: 16px; padding: 24px; margin-top: 18px;">
             <div style="font-size: 11px; font-weight: 800; color: #D64550; text-transform: uppercase; letter-spacing: 0.8px; margin-bottom: 6px;">
-              Clinical Encounter Case Study
+              Simulated Clinical Demonstration (Synthetic Profile)
             </div>
             <h3 style="font-size: 20px; color: #081C24; margin-bottom: 12px; font-weight: 800;">
-              Ananya's Nocturnal Dyspnea in Rural Kurnool
+              Simulated Case: Ananya's Nocturnal Dyspnea Scenario (Kurnool Dialect Walkthrough)
             </h3>
             <p>
-              <strong>Patient Profile:</strong> Ananya, a 54-year-old agricultural laborer from a village near Kurnool, arrives at the rural Primary Health Center accompanied by her daughter.
+              <strong>Synthetic Encounter Profile:</strong> Ananya, a simulated 54-year-old agricultural laborer profile from a village near Kurnool, arrives at the rural Primary Health Center accompanied by her daughter.
             </p>
             <p>
-              <strong>Doctor-Patient Dialogue:</strong> When the physician asks about her condition, Ananya speaks in colloquial Rayalaseema Telugu: <em>"రాత్రి వేళల్లో ఆయాసం ఎక్కువైంది మేడమ్, ఛాతీ బిగుతుగా ఉండి పీకల్లో పిల్లికూతలు వస్తున్నాయి, సరిగ్గా నిద్రపట్టడం లేదు."</em> (Literally: "In the night times breathlessness increased madam, chest is tight and cat-cries are coming in my throat, I cannot sleep properly.")
+              <strong>Simulated Doctor-Patient Dialogue:</strong> When the physician asks about her condition, the simulated patient speaks in colloquial Rayalaseema Telugu: <em>"రాత్రి వేళల్లో ఆయాసం ఎక్కువైంది మేడమ్, ఛాతీ బిగుతుగా ఉండి పీకల్లో పిల్లికూతలు వస్తున్నాయి, సరిగ్గా నిద్రపట్టడం లేదు."</em> (Literally: "In the night times breathlessness increased madam, chest is tight and cat-cries are coming in my throat, I cannot sleep properly.")
             </p>
             <p>
-              <strong>AyuSwar Processing & Deterministic Crosswalk:</strong>
+              <strong>Demonstrated Workflow & Deterministic Crosswalk:</strong>
             </p>
             <ul style="padding-left: 20px; line-height: 1.8;">
-              <li><strong>Speech Recognition:</strong> Gnani Prisma v3 ASR processes dual-speaker audio at 98.6% confidence on vernacular acoustic models.</li>
-              <li><strong>Idiom Crosswalk:</strong> AyuSwar's deterministic crosswalk recognizes that the cultural Telugu idiom <em>"పీకల్లో పిల్లికూతలు"</em> (cat sounds in throat) maps unambiguously to <strong>WHO ICD-10 Code R06.2 (Expiratory Wheezing)</strong> and <strong>SNOMED-CT Concept 195967001</strong>. No generative AI hallucination is permitted.</li>
-              <li><strong>Clinical Decision Support (CDSS):</strong> The system cross-references prescribed generic salbutamol and budesonide against the Jan Aushadhi (PMBJP) national formulary, checking for adverse drug interactions and providing an 86% generic cost savings.</li>
-              <li><strong>ABDM M3 FHIR JSON Generation:</strong> The encounter generates a cryptographically signed ABDM FHIR R4 document bundle ready for one-tap physician review and Class-3 DSC digital sign-off.</li>
-              <li><strong>Spoken Audio-Rx Delivery:</strong> Because Ananya cannot read printed scripts, AyuSwar synthesizes a 30-second WhatsApp voice note in her exact Rayalaseema dialect via Gnani Timbre TTS with a color-coded dosage card.</li>
+              <li><strong>Speech Recognition Pipeline:</strong> Demonstrates real-time ambient dual-speaker audio capture intended for vernacular Indic speech recognition via Gnani Prisma v3 models with browser audio fallback.</li>
+              <li><strong>Idiom Crosswalk:</strong> AyuSwar's deterministic crosswalk maps the cultural Telugu idiom <em>"పీకల్లో పిల్లికూతలు"</em> (cat sounds in throat) directly to standardized <strong>WHO ICD-10 Code R06.2 (Expiratory Wheezing)</strong> and <strong>SNOMED-CT Concept 195967001</strong> prior to any downstream reasoning.</li>
+              <li><strong>Clinical Decision Support Demonstration:</strong> The prototype cross-references prescribed generic salbutamol and budesonide against the Jan Aushadhi (PMBJP) public national formulary, checking for potential adverse drug interactions and presenting generic price ceiling comparisons.</li>
+              <li><strong>ABDM M3 FHIR JSON Serialization:</strong> Encodes the structured consultation encounter into an HL7 FHIR R4 document bundle prepared for physician verification and digital sign-off.</li>
+              <li><strong>Vernacular Audio-Rx Playback:</strong> For patients unable to read printed English or vernacular scripts, AyuSwar demonstrates a 30-second audio prescription note in regional Telugu with color-coded morning/evening dosage cards.</li>
             </ul>
           </div>
         </article>
