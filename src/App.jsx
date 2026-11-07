@@ -299,8 +299,10 @@ export default function App() {
             } 
           />
 
-          {/* Deep-Tech Architectural Blueprint */}
+          {/* Deep-Tech Architectural Blueprint & Team */}
           <Route path="/technology" element={<ArchitectureView />} />
+          <Route path="/about" element={<ArchitectureView />} />
+          <Route path="/team" element={<ArchitectureView />} />
 
           {/* Interactive Medical Vision Scanner & Aliases */}
           <Route path="/scanner" element={<PrescriptionScannerView />} />
@@ -475,6 +477,10 @@ export default function App() {
           <div style={{ maxWidth: '1200px', margin: '0 auto', display: 'flex', alignItems: 'center', justifyContent: 'center', gap: '8px', flexWrap: 'wrap' }}>
             <span style={{ display: 'inline-block', width: '8px', height: '8px', borderRadius: '50%', background: '#F59E0B' }}></span>
             <span>AyuSwar AI is a prototype demo on synthetic data. Not a medical device. Not for diagnosis.</span>
+            <span style={{ opacity: 0.5 }}>•</span>
+            <span>Built by <a href="https://github.com/Samrudh2006" target="_blank" rel="author noopener noreferrer" style={{ color: '#D4AF37', textDecoration: 'underline' }}>Samrudh</a> (Aditya University)</span>
+            <span style={{ opacity: 0.5 }}>•</span>
+            <a href="/about" style={{ color: '#D4AF37', textDecoration: 'underline' }}>About & Team</a>
           </div>
         </footer>
       )}

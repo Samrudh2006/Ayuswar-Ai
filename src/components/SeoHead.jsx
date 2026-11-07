@@ -25,6 +25,18 @@ const ROUTE_METADATA = {
     keywords: 'Edge AI Architecture, Ephemeral RAM Audio, DPDP Act 2023, SNOMED CT Crosswalk, ICD-10 Mapping, FHIR R4 JSON',
     section: 'Technology'
   },
+  '/about': {
+    title: 'About the Author & Sovereign Clinical AI Team : AyuSwar AI',
+    description: 'Learn about Satya Samrudh Dwivedula, Aditya University, and the open-source engineering consortium building sovereign Indic ambient clinical intelligence.',
+    keywords: 'About AyuSwar AI, Satya Samrudh Dwivedula, Aditya University, Sovereign AI Bharat, Clinical AI Team, Gnani AI Challenge',
+    section: 'About'
+  },
+  '/team': {
+    title: 'About the Author & Sovereign Clinical AI Team : AyuSwar AI',
+    description: 'Learn about Satya Samrudh Dwivedula, Aditya University, and the open-source engineering consortium building sovereign Indic ambient clinical intelligence.',
+    keywords: 'About AyuSwar AI, Satya Samrudh Dwivedula, Aditya University, Sovereign AI Bharat, Clinical AI Team, Gnani AI Challenge',
+    section: 'Team'
+  },
   '/scanner': {
     title: 'Computer Vision Medicine Scanner Demo : AyuSwar AI Pharmaceutical OCR',
     description: 'Interactive demonstration of synthetic medicine blister strip scanning, optical character recognition, Jan Aushadhi generic substitution mapping, and dosage scheduling.',
