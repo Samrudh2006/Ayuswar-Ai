@@ -12,6 +12,9 @@
 
 ---
 
+[![Solution Pitch](https://img.shields.io/badge/📄%201--Page%20Solution%20Pitch-DOWNLOAD%20PDF-D4AF37?style=for-the-badge&logo=adobeacrobatreader&logoColor=black)](AyuSwar_AI_Solution_Pitch.pdf)
+[![Pitch Webview](https://img.shields.io/badge/🌐%20Pitch%20Webview-A4%20STANDALONE-0F4C5C?style=for-the-badge&logo=googlechrome&logoColor=white)](https://ayuswar-ai.vercel.app/pitch.html)
+
 [![Live Demo](https://img.shields.io/badge/Live%20Demo-ayuswar--ai.vercel.app-0F4C5C?style=for-the-badge&logo=vercel&logoColor=white)](https://ayuswar-ai.vercel.app/)
 [![Gnani AI](https://img.shields.io/badge/Gnani%20AI-Prisma%20v3%20%7C%20Timbre%20%7C%20Evon%2030B-7C3AED?style=for-the-badge&logo=googleassistant&logoColor=white)](https://gnani.ai/)
 [![Test Suite](https://img.shields.io/badge/Automated%20Tests-74%2F74%20PASSING-10B981?style=for-the-badge&logo=checkmarx&logoColor=white)](https://github.com/Samrudh2006/Ayuswar-Ai)
@@ -23,6 +26,12 @@
 <br/>
 
 ### 🌐 **Live Deployed Production Instance:** [https://ayuswar-ai.vercel.app](https://ayuswar-ai.vercel.app)
+
+> ### 📄 **Official 1-Page Solution Pitch for Evaluators & Leadership**
+> For challenge jury members, AI evaluators, and executive reviewers seeking an immediate, single-page distillation of AyuSwar AI:
+> * 📥 **Direct Download PDF:** [**AyuSwar_AI_Solution_Pitch.pdf**](AyuSwar_AI_Solution_Pitch.pdf) *(Official 1-Page A4 Executive Pitch — Gnani Challenge 2026)*
+> * 🔗 **Live Standalone Webview:** [**ayuswar-ai.vercel.app/pitch.html**](https://ayuswar-ai.vercel.app/pitch.html) *(Pixel-perfect responsive webview with authentic Gnani Indic Stack & DSP invariants)*
+
 
 > ### ⚡ **60-Second Evaluator Quickstart (Judge Fast-Track)**
 > 1. **Experience Ambient OPD Scribe:** Navigate to [Doctor Console](https://ayuswar-ai.vercel.app/doctor-portal) ➔ Tap **"Start Ambient Recording"** (or load the pre-recorded Telugu consultation: *"పీకల్లో పిల్లికూతలు"*) ➔ Watch **Gnani Prisma v3** stream transcription and **Gnani Evon** extract structured `[ICD-10 R06.2 Wheezing]` SOAP notes.
