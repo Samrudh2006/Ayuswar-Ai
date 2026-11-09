@@ -153,6 +153,7 @@ export default function ClinicalConsole({ doctorProfile, initialEncounterIndex =
   const [isRxSigned, setIsRxSigned] = useState(false);
 
   // Step 4: Dispatch & Modals State
+  const [showVisitSummaryModal, setShowVisitSummaryModal] = useState(false);
   const [showWhatsAppModal, setShowWhatsAppModal] = useState(false);
   const [showFhirModal, setShowFhirModal] = useState(false);
   const [showPrintModal, setShowPrintModal] = useState(false);
@@ -3035,6 +3036,27 @@ Format your response strictly as JSON with keys: "subjective", "objective", "ass
               >
                 <Printer size={16} />
                 <span>Print OPD Sheet</span>
+              </button>
+
+              <button
+                onClick={() => setShowVisitSummaryModal(true)}
+                style={{
+                  display: 'flex',
+                  alignItems: 'center',
+                  justifyContent: 'center',
+                  gap: '8px',
+                  padding: '12px',
+                  borderRadius: '10px',
+                  background: '#F1F5F9',
+                  border: '1px solid #D0DFE2',
+                  color: '#0F4C5C',
+                  fontSize: '12.5px',
+                  fontWeight: 800,
+                  cursor: 'pointer'
+                }}
+              >
+                <CheckCircle2 size={16} />
+                <span>Visit Summary</span>
               </button>
             </div>
 
