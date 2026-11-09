@@ -41,7 +41,7 @@ saving up to 88% patient out-of-pocket expenses, and delivers vernacular WhatsAp
   - Generates FHIR R4 Bundle (Document type) containing Encounter, Condition, MedicationRequest, and Observation resources.
   - Class-3 Digital Signature (DSC) e-signing simulation for attending clinicians.
   - Authentic QR Code generation encoding SHA-256 encrypted prescription tokens.
-  - Automated NABL diagnostic pathology & imaging export with LOINC mapping.
+  - Automated diagnostic pathology & imaging export with LOINC mapping.
 
 [MILESTONE 3: HEALTH INFORMATION USER (HIU) — LONGITUDINAL HEALTH RECORD VIEWER]
 • Status: 100% Implemented & Verified in Sandbox.

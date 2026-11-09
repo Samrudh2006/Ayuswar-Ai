@@ -29,7 +29,7 @@ if (import.meta.env.PROD) {
 // AyuSwar Clinical Hospital-Grade Console Badge
 if (typeof window !== 'undefined') {
   console.info(
-    '%c AyuSwar AI (ఆయుస్వర) %c Production Clinical System Online • ABDM M3 / NABL Standardized %c',
+    '%c AyuSwar AI (ఆయుస్వర) %c Research Prototype Online • ABDM M3 FHIR Architecture (Demo) %c',
     'background: #0F4C5C; color: #D4AF37; font-weight: 800; font-size: 12px; padding: 4px 8px; border-radius: 4px 0 0 4px;',
     'background: #081C24; color: #34D399; font-weight: 700; font-size: 11px; padding: 4px 8px; border-radius: 0 4px 4px 0;',
     'background: transparent;'

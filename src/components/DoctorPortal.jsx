@@ -924,7 +924,7 @@ export default function DoctorPortal({
     setTimeout(() => setFhirToast(null), 4500);
   };
 
-  const handlePrintNablSheet = (rep) => {
+  const handlePrintLabSheet = (rep) => {
     if (!rep) return;
     const printWindow = window.open('', '_blank', 'width=860,height=980');
     if (!printWindow) {
@@ -3828,7 +3828,7 @@ export default function DoctorPortal({
                       Diagnostic Pathology & Imaging Hub
                     </h2>
                     <span style={{ fontSize: '11px', fontWeight: 800, background: 'rgba(0, 0, 0, 0.08)', color: '#0F4C5C', padding: '3px 10px', borderRadius: '12px', border: '1px solid rgba(0, 0, 0, 0.16)' }}>
-                      NABL & ABDM Mapped (26 Records)
+                      ABDM FHIR Diagnostic Records (26 Records)
                     </span>
                   </div>
                   <p style={{ fontSize: '13px', color: '#698892' }}>
@@ -4163,22 +4163,20 @@ export default function DoctorPortal({
                                   }}>
                                     <span>🔬 View Original Scan</span>
                                   </div>
-                                  {rep.nablLogo && (
-                                    <div style={{
-                                      position: 'absolute',
-                                      top: '6px',
-                                      left: '6px',
-                                      fontSize: '9px',
-                                      fontWeight: 800,
-                                      background: 'rgba(15, 76, 92, 0.85)',
-                                      color: '#E0F2FE',
-                                      padding: '2px 6px',
-                                      borderRadius: '6px',
-                                      border: '1px solid #38BDF8'
-                                    }}>
-                                      SYNTHETIC
-                                    </div>
-                                  )}
+                                  <div style={{
+                                    position: 'absolute',
+                                    top: '6px',
+                                    left: '6px',
+                                    fontSize: '9px',
+                                    fontWeight: 800,
+                                    background: 'rgba(15, 76, 92, 0.85)',
+                                    color: '#E0F2FE',
+                                    padding: '2px 6px',
+                                    borderRadius: '6px',
+                                    border: '1px solid #38BDF8'
+                                  }}>
+                                    SYNTHETIC
+                                  </div>
                                 </div>
                               )}
 
@@ -4606,22 +4604,20 @@ export default function DoctorPortal({
                                   }}>
                                     <span>🔬 View Original Scan</span>
                                   </div>
-                                  {rep.nablLogo && (
-                                    <div style={{
-                                      position: 'absolute',
-                                      top: '6px',
-                                      left: '6px',
-                                      fontSize: '9px',
-                                      fontWeight: 800,
-                                      background: 'rgba(15, 76, 92, 0.85)',
-                                      color: '#E0F2FE',
-                                      padding: '2px 6px',
-                                      borderRadius: '6px',
-                                      border: '1px solid #38BDF8'
-                                    }}>
-                                      SYNTHETIC
-                                    </div>
-                                  )}
+                                  <div style={{
+                                    position: 'absolute',
+                                    top: '6px',
+                                    left: '6px',
+                                    fontSize: '9px',
+                                    fontWeight: 800,
+                                    background: 'rgba(15, 76, 92, 0.85)',
+                                    color: '#E0F2FE',
+                                    padding: '2px 6px',
+                                    borderRadius: '6px',
+                                    border: '1px solid #38BDF8'
+                                  }}>
+                                    SYNTHETIC
+                                  </div>
                                 </div>
                               )}
 
@@ -5780,7 +5776,7 @@ export default function DoctorPortal({
         </div>
       )}
 
-      {/* Comprehensive NABL Diagnostic & DICOM Inspection Modal */}
+      {/* Comprehensive Diagnostic & DICOM Inspection Modal */}
       {selectedReport && (
         <div className="modal-overlay" style={{
           position: 'fixed',
@@ -5808,7 +5804,7 @@ export default function DoctorPortal({
             overflow: 'hidden',
             border: '1px solid rgba(0, 0, 0, 0.08)'
           }}>
-            {/* NABL Diagnostic Letterhead Header */}
+            {/* Diagnostic Letterhead Header */}
             <div style={{
               background: 'linear-gradient(135deg, #0A2540 0%, #1E3A8A 100%)',
               color: '#ffffff',
@@ -5826,7 +5822,7 @@ export default function DoctorPortal({
                   </h3>
                 </div>
                 <div style={{ fontSize: '11.5px', color: '#94A3B8', display: 'flex', gap: '12px', alignItems: 'center' }}>
-                  <span>{selectedReport.facility || 'Kurnool District Diagnostic Center (NABL Acc.)'}</span>
+                  <span>{selectedReport.facility || 'Kurnool District Diagnostic Center'}</span>
                   <span>•</span>
                   <span>LOINC: <strong style={{ color: '#38BDF8', fontFamily: 'monospace' }}>{selectedReport.loincCode || '36572-6'}</strong></span>
                 </div>
@@ -5938,7 +5934,7 @@ export default function DoctorPortal({
                         border: '1px solid rgba(56, 189, 248, 0.3)',
                         fontWeight: 750
                       }}>
-                        NABL ISO 15189 Verified Source
+                        Simulated Diagnostic Record (Demo)
                       </span>
                     </div>
 
@@ -6028,7 +6024,7 @@ export default function DoctorPortal({
                 </div>
               )}
 
-              {/* Full Quantitative Metrics NABL Table */}
+              {/* Full Quantitative Metrics Table */}
               {selectedReport.quantitativeMetrics && selectedReport.quantitativeMetrics.length > 0 && (
                 <div>
                   <h4 style={{ fontSize: '14px', fontWeight: 800, color: '#081C24', marginBottom: '8px', display: 'flex', alignItems: 'center', gap: '6px' }}>
@@ -6122,7 +6118,7 @@ export default function DoctorPortal({
 
               <div style={{ display: 'flex', gap: '10px' }}>
                 <button
-                  onClick={() => handlePrintNablSheet(selectedReport)}
+                  onClick={() => handlePrintLabSheet(selectedReport)}
                   style={{
                     padding: '8px 16px',
                     borderRadius: '8px',
@@ -6138,7 +6134,7 @@ export default function DoctorPortal({
                   }}
                 >
                   <FileText size={14} />
-                  <span>Print NABL Sheet</span>
+                  <span>Print Lab Sheet</span>
                 </button>
 
                 <button

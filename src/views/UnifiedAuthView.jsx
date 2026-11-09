@@ -459,7 +459,7 @@ export default function UnifiedAuthView({ defaultUserType = 'doctor' }) {
             WebkitBackdropFilter: 'blur(8px)'
           }}>
             <span style={{ width: '7px', height: '7px', borderRadius: '50%', background: '#34D399', display: 'inline-block', boxShadow: 'none' }} />
-            <span>ABDM M3 & NABL Standardized</span>
+            <span>ABDM M3 FHIR Architecture (Demo)</span>
           </div>
         </div>
 
