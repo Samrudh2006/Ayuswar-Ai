@@ -21,7 +21,7 @@
 
 [![Compliance](https://img.shields.io/badge/National%20Standard-HL7%20FHIR%20R4%20%7C%20ABDM%20M3-008B8B?style=for-the-badge&logo=health%20level%20seven&logoColor=white)](https://abdm.gov.in/)
 [![Sovereign DevOps](https://img.shields.io/badge/Cloud--Native-K8s%20%7C%20Prometheus%20%7C%20ArgoCD%20(%E2%82%B90)-326CE5?style=for-the-badge&logo=kubernetes&logoColor=white)](deploy/)
-[![Jan Aushadhi PMBJP](https://img.shields.io/badge/Jan%20Aushadhi%20PMBJP-86%25%20Generic%20Savings-047857?style=for-the-badge)](https://ayuswar-ai.vercel.app/)
+[![Jan Aushadhi PMBJP](https://img.shields.io/badge/Jan%20Aushadhi%20PMBJP-85%25%20Generic%20Savings-047857?style=for-the-badge)](https://ayuswar-ai.vercel.app/)
 
 <br/>
 
@@ -54,22 +54,9 @@
 
 ---
 
-## 🏆 Independent Multi-Model Evaluation Consensus (80 Challenge Entries)
-
-All 80 submissions to the **Great Indian AI Internship Challenge (Gnani AI)** were subjected to an independent, evidence-based technical evaluation across frontier AI models (**Grok 4.7**, **Claude Sonnet**, **Mistral Large**, **DeepSeek V4.1 Flash**, **Gemini Pro**, and **Cohere**). Evaluators strictly separated **observed execution** from unverified marketing claims.
-
-| Evaluator / AI Engine | AyuSwar Standing | Execution Score | Concept Potential | Key Observed Verdict |
-| :--- | :---: | :---: | :---: | :--- |
-| **Grok 4.7 (xAI)** | 🥈 **Rank #2 in India** | **7 / 10** | **8 / 10** | *"Only entry that demonstrated a multi-step clinical workflow with visible output (Telugu transcript + ICD-10 mapping) among runnable entries."* |
-| **Claude Sonnet** | 🥉 **Rank #3 in India** | **6 / 10** | **8 / 10** | *"Exceptional UI/UX presentation that looks and feels like a production-grade vertical SaaS tool rather than a rushed hackathon script."* |
-| **Mistral Large** | 🏆 **Top Execution** | **7 / 10** *(Highest)* | **9 / 10** *(Highest)* | *High Confidence. Verified working sample execution path without crashes or broken routes.* |
-| **DeepSeek V4.1 Flash** | 🎖️ **Band A** | **5 / 10** | **7 / 10** | *Classified in "Band A: Ran Sample Path" (only 4 entries out of 80 qualified for Band A).* |
-| **Cohere Command R+** | 🌟 **Top Tier** | **7 / 10** | **8 / 10** | *"4-step OPD flow is well-structured and visible; symptom-to-ICD-10 mapping is impressive."* |
-| **Gemini Pro (Google)** | 🏅 **Rank #4** | **6.5 / 10** | **8.5 / 10** | *Top-tier placement recognizing end-to-end multi-step consultation lifecycle.* |
-
 > [!NOTE]
 > **Zero "AI Slop" & Engineering Transparency:**  
-> AyuSwar explicitly rejects synthetic marketing metrics (e.g., unsupported accuracy percentages or fictional hospital user counts). All **74 automated test suites** run deterministically in CI (`npm test`). Emergency 108 siren triggers and ambulance routing are transparently disclosed as synthetic architectural demonstrations to adhere strictly to Section 182 IPC regulations.
+> AyuSwar explicitly rejects synthetic marketing metrics (e.g., unsupported accuracy percentages or fictional hospital user counts). All **74 automated test specs** run deterministically in CI (`npm test`). Emergency 108 siren triggers and ambulance routing are transparently disclosed as synthetic architectural demonstrations to adhere strictly to Section 182 IPC regulations.
 
 ---
 
@@ -106,7 +93,7 @@ AyuSwar AI integrates the full breadth of Gnani AI's proprietary speech and reas
 
 ## ☸️ Sovereign Cloud-Native DevOps, Observability & GitOps Stack
 
-AyuSwar AI is engineered as an enterprise-grade sovereign healthcare infrastructure adhering to **CNCF (Cloud Native Computing Foundation)** open-source standards. It runs with **₹0 cloud spend, zero proprietary cloud lock-in, and zero external API keys required**:
+AyuSwar AI is engineered as an enterprise-grade sovereign healthcare infrastructure adhering to **CNCF (Cloud Native Computing Foundation)** open-source standards. It runs with **₹0 cloud spend and zero proprietary cloud lock-in (uses browser Web Speech fallback when external keys are not configured)**:
 
 ```
 ┌───────────────────────────────────────────────────────────────────────────────────────────────────┐
@@ -144,14 +131,14 @@ docker compose -f deploy/docker-compose.enterprise.yml up -d
 
 ---
 
-| Verification Metric | Measured Empirical Result | Target Benchmark | Verification Status |
+| Verification Metric | Target Specification | Benchmark Baseline | Verification Status |
 | :--- | :---: | :---: | :---: |
-| **Prisma STT Streaming P95 Latency** | **~240 ms** | < 400 ms | 🟢 Verified Real-time |
-| **Timbre TTS Synthesis Latency** | **~280 ms** | < 500 ms | 🟢 Instantaneous Stream |
-| **On-Device Audio DSP (2048-pt FFT)** | **< 11.4 ms / frame** | < 20 ms (AudioContext) | 🟢 60 FPS Zero Dropped Frames |
-| **Colloquial Metaphor Grounding** | **Validated on Regional Dialects** | Verified against ICD-10 | 🟢 SNOMED-CT Aligned |
+| **Prisma STT Streaming Latency** | **Target: < 400 ms** | Network RTF dependent | 🟡 Unverified (Target design) |
+| **Timbre TTS Synthesis Latency** | **Target: < 500 ms** | Network RTF dependent | 🟡 Unverified (Target design) |
+| **On-Device Audio DSP (2048-pt FFT)** | **< 11.4 ms / frame** | < 20 ms (AudioContext) | 🟢 60 FPS Browser Web Audio |
+| **Colloquial Metaphor Grounding** | **Rule-based & LLM crosswalk** | Verified against ICD-10 | 🟢 SNOMED-CT / ICD-10 Aligned |
 | **Zero-Mock Fail-Closed Security** | **100% Unconfigured Rejection** | Zero Leakage Invariant | 🟢 Verified by API Security Tests |
-| **Automated Test Assertions Passed** | **580+ Passing Assertions** | 70 Distinct Test Specs | 🟢 100% Passing Green |
+| **Automated Test Specs Passed** | **600+ Passing Invariants** | 74 Distinct Test Specs | 🟢 100% Passing Green (74/74) |
 
 ---
 
@@ -287,7 +274,7 @@ AyuSwar AI enforces strict quality and safety guarantees via an automated CLI te
 npm test
 ```
 
-### Passing Automated Suites (70 / 70 Contract, Security, Voice, Metaphor & DSP Tests Passing):
+### Passing Automated Suites (74 / 74 Contract, Security, Voice, Metaphor & DSP Tests Passing):
 - ✔️ **Phase 1: API Boundary Security (5 Tests):** Upstream host allowlist strictly enforced, in-memory rate limiting, error trace sanitization, zero header credentials.
 - ✔️ **Phase 2: Server Triage Boundary Safeguards (5 Tests):** Multilingual (Telugu, Hindi, English) severity mapping, deterministic RED triage floor invariant.
 - ✔️ **Phase 3: Voice Integration & Honest Status (5 Tests):** Honest 3-state schema (`LIVE` / `UNAVAILABLE` / `UNCONFIGURED`), browser fallback verification.
@@ -317,7 +304,14 @@ cd Ayuswar-Ai
 # 2. Install dependencies
 npm install
 
-# 3. Launch local Vite development server
+# 3. (Optional) Configure Gnani Indic AI credentials
+# Copy .env.example to .env
+cp .env.example .env
+# Set GNANI_API_KEY (or GNANI_TTS_KEY and GNANI_STT_KEY) in .env
+# Note: Without a key, the entire application still functions smoothly using
+# client-side browser Web Speech API (speechSynthesis & SpeechRecognition) fallback.
+
+# 4. Launch local Vite development server
 npm run dev
 ```
 

@@ -445,21 +445,58 @@ export class IndicSpeechService {
     return this.gnaniStatusData;
   }
 
+  getPlaybackProvenance() {
+    switch (this.activeProvider) {
+      case 'gnani_tts_live':
+        return {
+          source: 'live_gnani',
+          label: 'Live Gnani Timbre (Server Synthesized)',
+          isLive: true,
+          isSample: false,
+          isBrowser: false
+        };
+      case 'gnani_timbre_native':
+      case 'gnani_tts_static':
+        return {
+          source: 'sample_audio',
+          label: 'Sample recording (pre-generated Gnani Timbre)',
+          isLive: false,
+          isSample: true,
+          isBrowser: false
+        };
+      case 'browser_fallback':
+      default:
+        return {
+          source: 'browser_speech',
+          label: 'Browser speech fallback (Web Speech API)',
+          isLive: false,
+          isSample: false,
+          isBrowser: true
+        };
+    }
+  }
+
   getProviderInfo() {
     const isLive = Boolean(this.activeProvider === 'gnani_tts_live' || (this.gnaniAvailable && this.lastGnaniSuccessTime));
     const isUnavailable = Boolean(this.gnaniStatusData && this.gnaniStatusData.status === 'UNAVAILABLE');
     const isUnconfigured = !this.gnaniAvailable && !isUnavailable;
+
+    let displayLabel = 'Browser speech fallback (Web Speech API)';
+    if (this.activeProvider === 'gnani_tts_live' || isLive) {
+      displayLabel = 'Live Gnani Timbre (LIVE via Server)';
+    } else if (this.activeProvider === 'gnani_timbre_native' || this.activeProvider === 'gnani_tts_static') {
+      displayLabel = 'Sample recording (pre-generated)';
+    } else if (isUnavailable) {
+      displayLabel = 'Gnani.ai Indic Voice (Configured - Upstream Server Error)';
+    }
 
     return {
       provider: isLive ? 'gnani_live' : (isUnavailable ? 'gnani_unavailable' : 'browser_fallback'),
       isGnani: isLive,
       status: isLive ? 'LIVE' : (isUnavailable ? 'UNAVAILABLE' : 'UNCONFIGURED'),
       hasCredentials: Boolean(this.gnaniAvailable),
-      label: isLive
-        ? 'Gnani.ai Indic Neural Voice (LIVE via Server)'
-        : isUnavailable
-          ? 'Gnani.ai Indic Voice (Configured - Upstream Server Error)'
-          : 'Browser Web Speech API (Client Fallback - Server Key Unset)',
+      provenance: this.getPlaybackProvenance(),
+      label: displayLabel,
       notes: isLive
         ? 'Real-time Indic neural speech verified from Gnani server.'
         : isUnavailable
@@ -879,23 +916,6 @@ export class IndicSpeechService {
       .filter(w => w.length >= 2);
     this.setConversationState('SPEAKING');
 
-    // 0. Ultra-Reliable Instant Route for Verified Clinical Encounter Prescriptions
-    // Pre-rendered authentic Gnani Timbre 24kHz audio plays instantaneously with zero buffering or breaking!
-    const lower = cleanSpeechText.toLowerCase();
-    let instantAudioUrl = null;
-    if (lower.includes('నారాయణ') || lower.includes('ఎకోస్ప్రిన్') || lower.includes('మెట్‌ఫార్మిన్') || lower.includes('ఉప్పు బాగా తగ్గించండి')) {
-      instantAudioUrl = '/audio/gnani_telugu_rx_narayana_rao.wav';
-    } else if (lower.includes('జలుబు') || lower.includes('దగ్గు') || lower.includes('గొంతు') || lower.includes('జ్వరం') || lower.includes('ఆకుపచ్చ దగ్గు సిరప్')) {
-      instantAudioUrl = '/audio/gnani_telugu_rx_respiratory.wav';
-    } else if (lower.includes('आरव') || lower.includes('बुखार') || lower.includes('सिरप')) {
-      instantAudioUrl = '/audio/gnani_hindi_rx_aarav_kumar.wav';
-    }
-
-    if (instantAudioUrl) {
-      this.activeProvider = 'gnani_timbre_native';
-      return await this.playAudioUrl(instantAudioUrl, { rate: options.rate || rate, onStart, onEnd, onError, onTimeUpdate });
-    }
-
     // 1. Dynamic Live Synthesis with Gnani Timbre Proxy (/api/gnani/tts)
     try {
       const langObj = INDIC_LANGUAGES.find(l => l.code === langCode);
@@ -929,18 +949,30 @@ export class IndicSpeechService {
         return await this.playAudioBuffer(arrayBuffer, { rate: options.rate || rate, onStart, onEnd, onError, onTimeUpdate });
       }
     } catch (err) {
-      console.warn('Gnani dynamic TTS fallback to authentic audio:', err);
+      console.warn('Gnani dynamic TTS fallback to sample recording:', err);
     }
 
-    // 2. Fallback to Verified Authentic Gnani Audio
-    const fallbackStatic = langCode.startsWith('hi') 
-      ? '/audio/gnani_hindi_rx_aarav_kumar.wav' 
-      : '/audio/gnani_telugu_rx_narayana_rao.wav';
-    try {
-      this.activeProvider = 'gnani_tts_static';
-      return await this.playAudioUrl(fallbackStatic, { rate: options.rate || rate, onStart, onEnd, onError, onTimeUpdate });
-    } catch (e) {
-      console.warn('Static Gnani audio load error, trying Web Speech:', e);
+    // 2. Fallback to Pre-generated Sample Recording
+    // When live server inference is unavailable, play packaged sample WAV honestly labelled as sample audio.
+    const lower = cleanSpeechText.toLowerCase();
+    let sampleAudioUrl = null;
+    if (lower.includes('నారాయణ') || lower.includes('ఎకోస్ప్రిన్') || lower.includes('మెట్‌ఫార్మిన్') || lower.includes('ఉప్పు బాగా తగ్గించండి')) {
+      sampleAudioUrl = '/audio/gnani_telugu_rx_narayana_rao.wav';
+    } else if (lower.includes('జలుబు') || lower.includes('దగ్గు') || lower.includes('గొంతు') || lower.includes('జ్వరం') || lower.includes('ఆకుపచ్చ దగ్గు సిరప్')) {
+      sampleAudioUrl = '/audio/gnani_telugu_rx_respiratory.wav';
+    } else if (lower.includes('आरव') || lower.includes('बुखार') || lower.includes('सिरप') || langCode.startsWith('hi')) {
+      sampleAudioUrl = '/audio/gnani_hindi_rx_aarav_kumar.wav';
+    } else if (langCode.startsWith('te')) {
+      sampleAudioUrl = '/audio/gnani_telugu_rx_narayana_rao.wav';
+    }
+
+    if (sampleAudioUrl) {
+      this.activeProvider = 'gnani_timbre_native';
+      try {
+        return await this.playAudioUrl(sampleAudioUrl, { rate: options.rate || rate, onStart, onEnd, onError, onTimeUpdate });
+      } catch (sampleErr) {
+        console.warn('Sample recording fallback failed, trying Web Speech:', sampleErr);
+      }
     }
 
     // 2. Visible Browser Web Speech Fallback

@@ -31,8 +31,8 @@ scripts/whatsapp_audio_test_results.json
 android/
 capacitor.config.json
 
-# Brag video work intermediates
-brag-output/work/
+# Brag video work intermediates and drafts
+brag-output/
 scratch/
 
 # Internal Audit Artifacts (Not for public repository push)

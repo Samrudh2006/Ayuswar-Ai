@@ -1,10 +1,11 @@
 # Gnani.ai Great Indian AI Internship Challenge 2026
-## Official Evaluator Deep-Dive & Ranking of All 115 Projects Found
+## Landscape Overview & Self-Assessment Analysis (115 Projects Observed Across Public Feeds)
 
-> **Evaluator Source**: [Instinct Files Public Directory](https://files.instinct.com/cam0vwxx730i-gnani-challenge-every-project-found?via=wa)  
-> **Total Submissions Tracked**: **115 Projects**  
-> **Evaluation Date**: 5 November 2026  
-> **Evaluator Audit Standard**: Hands-on live test > Verifiable Code Repo > Opened/Partly Blocked > Navigation Checked > Idea/Pitch only.
+> **Dataset / Discovery Source**: Public discovery across community project submissions (LinkedIn, GitHub, X).  
+> **Total Submissions Catalogued**: **115 Projects**  
+> **Methodology Note**: Self-conducted landscape comparison by AyuSwar team to analyze architectural patterns across public entries. Not an official Gnani.ai jury leaderboard.  
+> **Evaluation Date**: November 2026  
+> **Classification Framework**: Hands-on live test > Verifiable Code Repo > Opened/Partly Blocked > Navigation Checked > Idea/Pitch only.
 
 ---
 
@@ -33,7 +34,7 @@ Out of **115 total submissions** uncovered across LinkedIn, GitHub, and Twitter/
 
 ---
 
-## 🏆 Top 15 Official Leaderboard (All 115 Evaluated)
+## 🏆 Landscape Comparison Matrix (Sample Cohort)
 
 | Rank | Project Name | Creators | Category | Eval Tier | Strongest Award Fit | Evaluator Verdict & Key Strengths |
 | :---: | :--- | :--- | :--- | :---: | :--- | :--- |

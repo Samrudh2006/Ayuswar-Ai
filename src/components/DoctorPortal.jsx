@@ -4164,18 +4164,20 @@ export default function DoctorPortal({
                                     <span>🔬 View Original Scan</span>
                                   </div>
                                   {rep.nablLogo && (
-                                    <img src={rep.nablLogo} alt="NABL" style={{
+                                    <div style={{
                                       position: 'absolute',
                                       top: '6px',
                                       left: '6px',
-                                      width: '28px',
-                                      height: '28px',
-                                      borderRadius: '50%',
-                                      background: '#ffffff',
-                                      padding: '1.5px',
-                                      boxShadow: '0 2px 6px rgba(0,0,0,0.3)',
-                                      border: '1px solid #D4AF37'
-                                    }} />
+                                      fontSize: '9px',
+                                      fontWeight: 800,
+                                      background: 'rgba(15, 76, 92, 0.85)',
+                                      color: '#E0F2FE',
+                                      padding: '2px 6px',
+                                      borderRadius: '6px',
+                                      border: '1px solid #38BDF8'
+                                    }}>
+                                      SYNTHETIC
+                                    </div>
                                   )}
                                 </div>
                               )}
@@ -4605,18 +4607,20 @@ export default function DoctorPortal({
                                     <span>🔬 View Original Scan</span>
                                   </div>
                                   {rep.nablLogo && (
-                                    <img src={rep.nablLogo} alt="NABL" style={{
+                                    <div style={{
                                       position: 'absolute',
                                       top: '6px',
                                       left: '6px',
-                                      width: '28px',
-                                      height: '28px',
-                                      borderRadius: '50%',
-                                      background: '#ffffff',
-                                      padding: '1.5px',
-                                      boxShadow: '0 2px 6px rgba(0,0,0,0.3)',
-                                      border: '1px solid #D4AF37'
-                                    }} />
+                                      fontSize: '9px',
+                                      fontWeight: 800,
+                                      background: 'rgba(15, 76, 92, 0.85)',
+                                      color: '#E0F2FE',
+                                      padding: '2px 6px',
+                                      borderRadius: '6px',
+                                      border: '1px solid #38BDF8'
+                                    }}>
+                                      SYNTHETIC
+                                    </div>
                                   )}
                                 </div>
                               )}
@@ -5829,32 +5833,27 @@ export default function DoctorPortal({
               </div>
 
               <div style={{ display: 'flex', alignItems: 'center', gap: '10px' }}>
-                {selectedReport.nablLogo && (
-                  <img
-                    src={selectedReport.nablLogo}
-                    alt="NABL Accredited"
-                    style={{ width: '40px', height: '40px', borderRadius: '50%', background: '#FFFFFF', padding: '2px', border: '1.5px solid #D4AF37', boxShadow: '0 2px 8px rgba(0,0,0,0.3)', flexShrink: 0 }}
-                    title="NABL ISO 15189 Accredited Laboratory"
-                  />
-                )}
-                {selectedReport.abdmLogo && (
-                  <img
-                    src={selectedReport.abdmLogo}
-                    alt="ABDM FHIR R4 Schema Standard"
-                    style={{ width: '40px', height: '40px', borderRadius: '50%', background: '#FFFFFF', padding: '2px', border: '1.5px solid #00F5D4', boxShadow: '0 2px 8px rgba(0,0,0,0.3)', flexShrink: 0 }}
-                    title="Conforms to ABDM FHIR R4 Sandbox Clinical Schemas"
-                  />
-                )}
+                <span style={{
+                  fontSize: '10px',
+                  fontWeight: 700,
+                  background: 'rgba(255, 255, 255, 0.1)',
+                  color: '#94A3B8',
+                  padding: '3px 8px',
+                  borderRadius: '6px',
+                  border: '1px solid rgba(255, 255, 255, 0.15)'
+                }}>
+                  Standard LOINC / FHIR Diagnostic Schema
+                </span>
                 <span style={{
                   fontSize: '11px',
                   fontWeight: 800,
-                  background: 'rgba(16, 185, 129, 0.2)',
-                  color: '#34D399',
+                  background: 'rgba(15, 76, 92, 0.2)',
+                  color: '#38BDF8',
                   padding: '4px 10px',
                   borderRadius: '12px',
-                  border: '1px solid rgba(52, 211, 153, 0.4)'
+                  border: '1px solid rgba(56, 189, 248, 0.4)'
                 }}>
-                  ✓ NABL ACCREDITED
+                  SYNTHETIC DEMO REPORT
                 </span>
                 <button
                   onClick={() => setSelectedReport(null)}

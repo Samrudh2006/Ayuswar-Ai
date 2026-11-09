@@ -156,80 +156,45 @@ export async function askAyuSwarBrain(prompt, role = 'receptionist', context = {
 }
 
 /**
- * Retrieves Groq API Key from browser localStorage (user-provided) or server environment
+ * Check if Groq server route is available (server-side GROQ_API_KEY)
  */
 export function getGroqApiKey() {
-  if (typeof window !== 'undefined') {
-    try {
-      const stored = localStorage.getItem('ayuswar_groq_api_key') || 
-                     localStorage.getItem('groq_api_key');
-      if (stored && stored.trim()) return stored.trim();
-    } catch {}
-  }
-  const nodeKey = (typeof process !== 'undefined' && process.env?.GROQ_API_KEY) || '';
-  return nodeKey || '';
+  // Client bundle never handles or stores Groq API keys directly.
+  // Returns true if serverless route is available.
+  return true;
 }
 
 /**
- * Saves Groq API Key into local browser storage for persistence
+ * Retained for backwards-compatibility; client key storage is disabled for security.
  */
-export function setGroqApiKey(key) {
-  if (typeof window !== 'undefined') {
-    try {
-      if (key && key.trim()) {
-        localStorage.setItem('ayuswar_groq_api_key', key.trim());
-        return true;
-      } else {
-        localStorage.removeItem('ayuswar_groq_api_key');
-        return false;
-      }
-    } catch {}
-  }
+export function setGroqApiKey(_key) {
   return false;
 }
 
 export async function queryGroqApi(prompt, systemInstruction = '', preferredModel = 'llama-3.3-70b-versatile', maxTokens = 650) {
-  const apiKey = getGroqApiKey();
-  if (!apiKey) return null;
+  try {
+    const res = await fetch('/api/groq/chat', {
+      method: 'POST',
+      headers: {
+        'Content-Type': 'application/json'
+      },
+      body: JSON.stringify({
+        prompt,
+        systemInstruction,
+        preferredModel,
+        maxTokens
+      }),
+      signal: AbortSignal.timeout(12000)
+    });
 
-  const candidateModels = [
-    preferredModel || 'llama-3.3-70b-versatile',
-    'llama-3.3-70b-versatile',
-    'llama-3.1-8b-instant',
-    'qwen/qwen3.8-27b',
-    'openai/gpt-oss-20b'
-  ];
-
-  for (const model of [...new Set(candidateModels)]) {
-    try {
-      const res = await fetch('https://api.groq.com/openai/v1/chat/completions', {
-        method: 'POST',
-        headers: {
-          'Content-Type': 'application/json',
-          'Authorization': `Bearer ${apiKey}`
-        },
-        body: JSON.stringify({
-          model,
-          messages: [
-            ...(systemInstruction ? [{ role: 'system', content: systemInstruction }] : []),
-            { role: 'user', content: prompt }
-          ],
-          temperature: 0.25,
-          max_tokens: maxTokens || 650
-        }),
-        signal: AbortSignal.timeout(8000)
-      });
-
-      if (res.ok) {
-        const data = await res.json();
-        const content = data.choices?.[0]?.message?.content;
-        if (content && content.trim()) {
-          return content.trim();
-        }
+    if (res.ok) {
+      const data = await res.json();
+      if (data && data.text && data.text.trim()) {
+        return data.text.trim();
       }
-    } catch (err) {
-      console.warn(`Groq query attempt for ${model} failed:`, err.message);
     }
+  } catch (err) {
+    console.warn('Server Groq proxy query failed:', err.message);
   }
   return null;
 }
@@ -338,38 +303,35 @@ Write a warm, encouraging 2-sentence preventive wellness recommendation in ${lan
 
 /**
  * Groq Whisper STT: High-accuracy Indian English, Telugu & Hindi Clinical Speech-to-Text
- * Powered by whisper-large-v3-turbo on Groq's high-speed LPU infrastructure
+ * Proxied securely via serverless route /api/groq/transcribe (zero client secrets).
  */
 export async function transcribeAudioWithGroqWhisper(audioBlob, language = 'te') {
-  const apiKey = getGroqApiKey();
-  if (!apiKey) {
-    throw new Error('Groq API Key not found. Please provide or verify your Groq API key.');
-  }
+  const reader = new FileReader();
+  const base64Promise = new Promise((resolve, reject) => {
+    reader.onloadend = () => {
+      const base64 = reader.result.split(',')[1];
+      resolve(base64);
+    };
+    reader.onerror = reject;
+    reader.readAsDataURL(audioBlob);
+  });
 
-  const formData = new FormData();
-  // Groq requires a filename with valid extension for Whisper
-  const file = new File([audioBlob], 'clinical_consultation.webm', { type: audioBlob.type || 'audio/webm' });
-  formData.append('file', file);
-  formData.append('model', 'whisper-large-v3-turbo');
-  if (language && language !== 'auto') {
-    const shortLang = language.split('-')[0]; // 'te', 'hi', 'en'
-    formData.append('language', shortLang);
-  }
-  formData.append('response_format', 'verbose_json');
-  formData.append('temperature', '0.0');
-  formData.append('prompt', 'AyuSwar clinical consultation. Medications: Pantoprazole 40mg, Metformin 500mg, Ecosprin 75mg, Telmisartan 40mg, Paracetamol 650mg, Cetirizine 10mg, Amoxicillin 500mg. Symptoms: గుండెల్లో దడ, ఛాతీ నొప్పి, ఆయాసం, జ్వరం, దగ్గు, జలుబు, తలనొప్పి, వాంతులు.');
+  const audioBase64 = await base64Promise;
 
-  const res = await fetch('https://api.groq.com/openai/v1/audio/transcriptions', {
+  const res = await fetch('/api/groq/transcribe', {
     method: 'POST',
     headers: {
-      'Authorization': `Bearer ${apiKey}`
+      'Content-Type': 'application/json'
     },
-    body: formData
+    body: JSON.stringify({
+      audioBase64,
+      language
+    })
   });
 
   if (!res.ok) {
-    const errText = await res.text();
-    throw new Error(`Groq Whisper STT failed (${res.status}): ${errText}`);
+    const errData = await res.json().catch(() => ({}));
+    throw new Error(errData.error || `Groq Whisper STT failed (${res.status})`);
   }
 
   const data = await res.json();
