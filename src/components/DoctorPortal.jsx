@@ -360,7 +360,7 @@ export default function DoctorPortal({
       setLastSyncAuditHash(fakeHash);
       setIsSimulatingOffline(false);
       setPendingOfflineCount(0);
-      setFhirToast(`✓ ABDM Sync Complete: ${count} Rural Encounters (Tokens OPD-101, 102, 103) synced to National Sandbox Gateway. Audit Hash: #${fakeHash}`);
+      setFhirToast(`✓ [SIMULATED DEMO] ABDM Offline Sync: ${count} Rural Encounters verified against local FHIR schema (No live gateway). Local Hash: #${fakeHash}`);
       setTimeout(() => setFhirToast(null), 5500);
     } catch (e) {
       console.error('[DoctorPortal] Offline sync failed:', e);
