@@ -477,6 +477,41 @@ export default defineConfig(({ mode }) => {
             });
           });
 
+          // 4b. Groq Cloud Reasoning Status Endpoint (Free Config-Only Check)
+          server.middlewares.use('/api/groq/status', async (req, res) => {
+            if (req.method !== 'GET') {
+              res.statusCode = 405;
+              return res.end(JSON.stringify({ error: 'Method Not Allowed' }));
+            }
+            const apiKey = env.GROQ_API_KEY || process.env.GROQ_API_KEY;
+            const isConfigured = Boolean(apiKey && !apiKey.includes('placeholder') && apiKey.length > 10);
+            res.setHeader('Content-Type', 'application/json');
+            res.statusCode = 200;
+            if (!isConfigured) {
+              return res.end(JSON.stringify({
+                available: false,
+                configured: false,
+                status: 'UNCONFIGURED',
+                provider: 'local_heuristic_fallback',
+                model: 'llama-3.3-70b-versatile',
+                ready: false,
+                proxyRoute: '/api/groq/chat',
+                reason: 'GROQ_API_KEY server environment variable is not configured. Using local heuristic/Evon fallback.'
+              }));
+            }
+            return res.end(JSON.stringify({
+              available: true,
+              configured: true,
+              status: 'CONFIGURED',
+              provider: 'groq_lpu_cloud',
+              model: 'llama-3.3-70b-versatile',
+              ready: true,
+              proxyRoute: '/api/groq/chat',
+              latencyMs: null,
+              reason: 'GROQ_API_KEY is configured on server. Proxy gateway is active.'
+            }));
+          });
+
           // 5. Server Triage Boundary Middleware
           server.middlewares.use('/api/triage', async (req, res) => {
             if (req.method !== 'POST') {

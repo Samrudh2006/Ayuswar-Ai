@@ -225,9 +225,18 @@ assert.ok(scribeModalSrc.includes('transcribeAudioWithGnani'), 'OPD Scribe must 
 assert.ok(scribeModalSrc.includes('Doctor (Browser WebSpeech Fallback)'), 'OPD Scribe must visibly label browser fallback');
 console.log('✓ Test 22 Passed: [Static Code Contract] Zero client secrets & honest live OPD Scribe provider flow verified.');
 
+// Test 23: [Static Code Contract] Server-side Groq Reasoning Status Endpoint (api/groq/status.js)
+const groqStatusPath = resolve('api/groq/status.js');
+assert.ok(existsSync(groqStatusPath), 'api/groq/status.js must exist for Vercel deployment');
+const groqStatusSrc = readFileSync(groqStatusPath, 'utf8');
+assert.ok(groqStatusSrc.includes('CONFIGURED') && groqStatusSrc.includes('UNCONFIGURED'), 'api/groq/status must report CONFIGURED / UNCONFIGURED');
+assert.ok(groqStatusSrc.includes('llama-3.3-70b-versatile'), 'api/groq/status must specify default target model');
+assert.ok(!groqStatusSrc.includes('api.groq.com/openai/v1/chat/completions'), 'api/groq/status must NOT issue billable chat completion calls');
+console.log('✓ Test 23 Passed: [Static Code Contract] Free config-only Groq status endpoint verified.');
+
 console.log('======================================================================');
-console.log('ALL 22 STATIC CODE CONTRACT & INTEGRITY TESTS PASSED! 🎉');
-console.log('NOTE: These 22 tests verify architectural isolation, serverless Vercel');
+console.log('ALL 23 STATIC CODE CONTRACT & INTEGRITY TESTS PASSED! 🎉');
+console.log('NOTE: These 23 tests verify architectural isolation, serverless Vercel');
 console.log('deployment, and zero-leak code integrity for Gnani Prisma STT & Timbre TTS.');
 console.log('======================================================================');
 
