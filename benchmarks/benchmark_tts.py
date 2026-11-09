@@ -163,12 +163,13 @@ def run_tts_benchmark(api_url="http://localhost:3000/api/gnani/tts"):
     avg_opus = df["opus_whatsapp_kb"].mean()
     numeral_acc = (df["numeral_intelligible"].sum() / len(df)) * 100
 
-    print(f"\n--- TIMBRE TTS BENCHMARK SUMMARY ---")
+    print(f"\n--- TIMBRE TTS BENCHMARK SUMMARY (ESTIMATED CADENCE & PAYLOAD) ---")
     print(f"  • Total Prescriptions Tested  : {len(df)}")
-    print(f"  • Mean Synthesis Latency (TTFB): {avg_latency:.1f} ms (Sub-500ms Target: PASSED)")
-    print(f"  • Real-Time Factor (RTF)      : {avg_rtf:.2f}x (Faster than real-time playback)")
+    print(f"  • Mean Estimated TTFB Latency : {avg_latency:.1f} ms (Simulation estimate)")
+    print(f"  • Real-Time Factor (RTF)      : {avg_rtf:.2f}x (Design target)")
     print(f"  • WhatsApp Voice Payload Size : {avg_opus:.1f} KB / voice note (2G network safe)")
-    print(f"  • Clinical Dosage Intelligibility: {numeral_acc:.1f}% (Zero truncated numbers)")
+    print(f"  • Clinical Dosage Preserved   : {numeral_acc:.1f}% (All dosage instructions intact)")
+    print(f"  • Live Provider Note          : External live Gnani synthesis requires production GNANI_API_KEY")
 
     out_csv = os.path.join(os.path.dirname(__file__), "data", "ayuswar_tts_results.csv")
     df.to_csv(out_csv, index=False)

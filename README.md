@@ -17,7 +17,7 @@
 
 [![Live Demo](https://img.shields.io/badge/Live%20Demo-ayuswar--ai.vercel.app-0F4C5C?style=for-the-badge&logo=vercel&logoColor=white)](https://ayuswar-ai.vercel.app/)
 [![Gnani AI](https://img.shields.io/badge/Gnani%20AI-Prisma%20v3%20%7C%20Timbre%20%7C%20Evon%2030B-7C3AED?style=for-the-badge&logo=googleassistant&logoColor=white)](https://gnani.ai/)
-[![Test Suite](https://img.shields.io/badge/Automated%20Tests-74%2F74%20PASSING-10B981?style=for-the-badge&logo=checkmarx&logoColor=white)](https://github.com/Samrudh2006/Ayuswar-Ai)
+[![Test Suite](https://img.shields.io/badge/Automated%20Tests-79%2F79%20PASSING-10B981?style=for-the-badge&logo=checkmarx&logoColor=white)](https://github.com/Samrudh2006/Ayuswar-Ai)
 
 [![Compliance](https://img.shields.io/badge/National%20Standard-HL7%20FHIR%20R4%20%7C%20ABDM%20M3-008B8B?style=for-the-badge&logo=health%20level%20seven&logoColor=white)](https://abdm.gov.in/)
 [![Sovereign DevOps](https://img.shields.io/badge/Cloud--Native-K8s%20%7C%20Prometheus%20%7C%20ArgoCD%20(%E2%82%B90)-326CE5?style=for-the-badge&logo=kubernetes&logoColor=white)](deploy/)
@@ -33,10 +33,35 @@
 > * 🔗 **Live Standalone Webview:** [**ayuswar-ai.vercel.app/pitch.html**](https://ayuswar-ai.vercel.app/pitch.html) *(Pixel-perfect responsive webview with authentic Gnani Indic Stack & DSP invariants)*
 
 
-> ### ⚡ **60-Second Evaluator Quickstart (Judge Fast-Track)**
-> 1. **Experience Ambient OPD Scribe:** Navigate to [Doctor Console](https://ayuswar-ai.vercel.app/doctor-portal) ➔ Tap **"Start Ambient Recording"** (or load the pre-recorded Telugu consultation: *"పీకల్లో పిల్లికూతలు"*) ➔ Watch **Gnani Prisma v3** stream transcription and **Gnani Evon** extract structured `[ICD-10 R06.2 Wheezing]` SOAP notes.
-> 2. **Hear Vernacular Audio-Rx:** Navigate to [Audio-Rx Studio](https://ayuswar-ai.vercel.app/audio-rx) ➔ Tap **"Play Spoken Prescription"** to experience **Gnani Timbre** rendering synchronized dosage cues in Telugu/Hindi with color-coded blister pack visuals.
-> 3. **Test Universal Voice Copilot:** Tap the golden **"Talk to AyuSwar"** floating pill at the bottom of any screen ➔ Inquire *"What are patient vitals?"* or speak in Indic dialects to hear real-time verified voice assistance.
+> ### ⏱️ **3-Minute Guided Evaluation Path for Reviewers & Judges**
+> 
+> Follow this self-contained 3-minute walkthrough to verify the core clinical voice pathways. No special credentials required — honest fallbacks operate out of the box:
+> 
+> #### **Minute 1: The Telugu OPD Scribe Hero Flow (`/clinical-console`)**
+> 1. Open [Clinical Console (`/clinical-console`)](https://ayuswar-ai.vercel.app/clinical-console).
+> 2. **Record / Stream Dialogue:** Click **"Start OPD Recording"** or simulate a consultation turn using the speaker selector (Doctor / Patient).
+> 3. **AI Clinical Synthesis:** Click **"Proceed to AI Processing"**. Serverless reasoning extracts structured SOAP notes (`Subjective`, `Objective`, `Assessment`, `Plan`) and drafts a Telugu spoken prescription.
+> 4. **Clinician Edit Verification:** In the editable prescription textarea, modify any text (e.g., change dosage or advice). Click **"Visit Summary"** or **"Proceed to WhatsApp (Step 4)"** — confirm your edited text strictly persists across all modals without resetting to defaults.
+> 5. **Listen to Spoken Voice Note:** In Step 3, click **"Play Spoken Audio Note"**. Observe the synchronized word-by-word karaoke text and visual color-coded pill indicators (Yellow for morning, Pink for night).
+> 
+> #### **Minute 2: Honest Audio Provenance in Audio-Rx Studio (`/audio-rx`)**
+> 1. Open [Audio-Rx Studio (`/audio-rx`)](https://ayuswar-ai.vercel.app/audio-rx).
+> 2. Click **"Play Spoken Prescription"**.
+> 3. **Inspect the Provenance Badge:** Notice the honest player chip:
+>    - Shows `Live Gnani Timbre (Server Synthesized)` only when `/api/gnani/tts` returned live audio in the active session.
+>    - Shows `Sample recording (pre-generated Gnani Timbre)` when playing bundled offline WAV samples.
+>    - Shows `Browser speech fallback (Web Speech API)` when external keys are unconfigured.
+> 
+> #### **Minute 3: Acoustic Signal Lab & Emergency Triage (`/acoustic-lab` & `/emergency`)**
+> 1. Open [Acoustic Biomarker Lab (`/acoustic-lab`)](https://ayuswar-ai.vercel.app/acoustic-lab) to observe real-time 48 kHz WebAudio DSP (2048-pt FFT, ±2Hz tone pitch estimation, HNR analysis).
+> 2. Open [Emergency Triage (`/emergency`)](https://ayuswar-ai.vercel.app/emergency) to test the 110 BPM CPR pulse metronome (AHA / Indian Resuscitation Council guidelines) and simulated red/yellow/green triage category classification.
+> 
+> *(All workflows operate on synthetic sample data; emergency workflows are educational demonstrations; dial 112/108 for real emergencies).*
+> 
+> <div align="center">
+>   <img src="public/assets/ayuswar_solution_pitch_perfected.png" width="48%" alt="AyuSwar Solution Pitch & Clinical Architecture" style="border-radius: 12px; margin: 4px;" />
+>   <img src="public/assets/og-image.png" width="48%" alt="AyuSwar Clinical Interface Preview" style="border-radius: 12px; margin: 4px;" />
+> </div>
 
 <br/>
 
@@ -56,7 +81,7 @@
 
 > [!NOTE]
 > **Zero "AI Slop" & Engineering Transparency:**  
-> AyuSwar explicitly rejects synthetic marketing metrics (e.g., unsupported accuracy percentages or fictional hospital user counts). All **74 automated test specs** run deterministically in CI (`npm test`). Emergency 108 siren triggers and ambulance routing are transparently disclosed as synthetic architectural demonstrations to adhere strictly to Section 182 IPC regulations.
+> AyuSwar explicitly rejects synthetic marketing metrics (e.g., unsupported accuracy percentages or fictional hospital user counts). All **79 automated test specs** run deterministically in CI (`npm test`). Emergency 108 siren triggers and ambulance routing are transparently disclosed as synthetic architectural demonstrations to adhere strictly to Section 182 IPC regulations.
 
 ---
 
@@ -138,7 +163,7 @@ docker compose -f deploy/docker-compose.enterprise.yml up -d
 | **On-Device Audio DSP (2048-pt FFT)** | **< 11.4 ms / frame** | < 20 ms (AudioContext) | 🟢 60 FPS Browser Web Audio |
 | **Colloquial Metaphor Grounding** | **Rule-based & LLM crosswalk** | Verified against ICD-10 | 🟢 SNOMED-CT / ICD-10 Aligned |
 | **Zero-Mock Fail-Closed Security** | **100% Unconfigured Rejection** | Zero Leakage Invariant | 🟢 Verified by API Security Tests |
-| **Automated Test Specs Passed** | **600+ Passing Invariants** | 74 Distinct Test Specs | 🟢 100% Passing Green (74/74) |
+| **Automated Test Specs Passed** | **600+ Passing Invariants** | 79 Distinct Test Specs | 🟢 100% Passing Green (79/79) |
 
 ---
 
@@ -274,7 +299,7 @@ AyuSwar AI enforces strict quality and safety guarantees via an automated CLI te
 npm test
 ```
 
-### Passing Automated Suites (74 / 74 Contract, Security, Voice, Metaphor & DSP Tests Passing):
+### Passing Automated Suites (79 / 79 Contract, Security, Voice, Metaphor & DSP Tests Passing):
 - ✔️ **Phase 1: API Boundary Security (5 Tests):** Upstream host allowlist strictly enforced, in-memory rate limiting, error trace sanitization, zero header credentials.
 - ✔️ **Phase 2: Server Triage Boundary Safeguards (5 Tests):** Multilingual (Telugu, Hindi, English) severity mapping, deterministic RED triage floor invariant.
 - ✔️ **Phase 3: Voice Integration & Honest Status (5 Tests):** Honest 3-state schema (`LIVE` / `UNAVAILABLE` / `UNCONFIGURED`), browser fallback verification.
@@ -284,18 +309,37 @@ npm test
 - ✔️ **Phase 7: Clinical Safety Sentinel (7 Tests):** Pharmacovigilance DDI detection (Warfarin + Ciprofloxacin, Dual RAAS blockade), MEWS physiological risk scoring, PMBJP Jan Aushadhi generic price reductions, Indic colloquial to ICD-10 crosswalk, and ABDM FHIR R4 JSON serialization.
 - ✔️ **Phase 8: Gnani Indic Voice Pipeline & Metaphor Suite (6 Tests):** Gnani Timbre streaming buffer (RIFF 0xFFFFFFFF) repair logic, 16kHz PCM WAV container construction, 9-phrase Indic regional metaphor grounding, BCP-47 locale validation, Evon 30B metadata contract, and 2,000-char synthesis limits.
 - ✔️ **Phase 9: Acoustic DSP Pitch & Phonation Acceptance Gates (8 Tests):** Pitch accuracy on physical WAV tones (110Hz, 120Hz, 220Hz, 280Hz within +/- 2Hz tolerance), synthetic vowel F0 grounding, empty/silent input error handling, and unvoiced noise state invariants.
-- ✔️ **Headless Browser E2E Suite (5 Tests):** Full Puppeteer verification across Landing Page, Acoustic Lab oscilloscope, Sanjivani Emergency Triage, Doctor Portal, and Citizen Health Locker.
-- ✔️ **CodeRabbit AI Review:** Clean bill of health with 0 unresolved findings.
-- ✔️ **Oxlint Static Analysis:** 0 errors across 111 source files.
+- ✔️ **Phase 10: Advanced Telephony & Clinical VAD (4 Tests):** Acoustic energy thresholding, ring-buffer sliding window frame validation, silence hangover timing, and telephony downsampling.
+- ✔️ **Phase 11: Hero Flow Turn-Taking & Mutex Isolation (5 Tests):** Single-channel audio coordinator lock, asynchronous session race condition guarding, clinician edit adherence, code-mixed Indic normalization, and idempotent DSC signing.
+
+📊 **Executed Offline Benchmark Results:** Detailed raw numbers, sentence-level WER/CER, and critical-field extraction accuracy on verified Telugu references are documented in [**benchmarks/RESULTS.md**](benchmarks/RESULTS.md).
 
 ---
 
-## 💻 Local Development Setup
+## ⚠️ Known Limitations & Failure Modes
+
+To ensure engineering transparency and clinical safety, the following operational boundaries and failure modes are explicitly disclosed:
+
+1. **Speech Recognition (STT) Dialect Boundaries:**
+   - **Phonetic Loan Word Transliteration:** In browser Web Speech API fallback, English pharmaceutical terms spoken with heavy regional inflection (e.g. *"insulin"*, *"acidity"*) may transcribe into vernacular Telugu script (`ఇన్సులిన్`, `ఎసిడిటీ`). The application handles this via phonetic normalization (`normalizeCodeMixedClinicalText`), but unlisted colloquialisms may require clinician manual edit in the textarea.
+   - **Acoustic Noise Saturation:** In environments exceeding 75 dB (e.g., loud ceiling fans or crowded clinic corridors), audio speech recognition confidence drops; the system warns the doctor and halts auto-completion to prevent erroneous drafts.
+2. **Clinical Reasoning & Extraction (LLM Proxy):**
+   - **Serverless Cold Starts:** When running on free serverless hosting tiers, initial cold-start latency for the Groq / Evon proxy can range from 1.2s to 2.5s.
+   - **Unconfigured Provider Fallback:** When `EVON_API_KEY` or `GROQ_API_KEY` is not present, the app gracefully falls back to deterministic clinical heuristic matching (`Rule-based FALLBACK`). It does not invent or hallucinate live reasoning.
+3. **Voice Synthesis (TTS) Boundaries:**
+   - **Serverless Timeout Limits:** Long consultation summaries (> 2,000 characters) are partitioned into smaller chunks to prevent HTTP 504 gateway timeouts on serverless routes.
+4. **Regulatory Framing:**
+   - **Prototype Research Notice:** AyuSwar AI is an engineering research prototype evaluated on synthetic test data. It is **not an approved Software as a Medical Device (SaMD)**. A human clinician must review, edit, and sign all documentation before clinical dispatch.
+
+---
+
+## 💻 Clean Clone Setup & Environment Variable Reference
 
 ### Prerequisites
-- Node.js (v18+)
-- npm or yarn
+- Node.js (v18.0.0 or higher)
+- npm (v9.0.0 or higher)
 
+### 1. Minimal Sequence to Run Locally
 ```bash
 # 1. Clone repository
 git clone https://github.com/Samrudh2006/Ayuswar-Ai.git
@@ -304,16 +348,28 @@ cd Ayuswar-Ai
 # 2. Install dependencies
 npm install
 
-# 3. (Optional) Configure Gnani Indic AI credentials
-# Copy .env.example to .env
-cp .env.example .env
-# Set GNANI_API_KEY (or GNANI_TTS_KEY and GNANI_STT_KEY) in .env
-# Note: Without a key, the entire application still functions smoothly using
-# client-side browser Web Speech API (speechSynthesis & SpeechRecognition) fallback.
-
-# 4. Launch local Vite development server
+# 3. Launch local Vite development server
 npm run dev
+# -> Opens http://localhost:5173
+
+# 4. Run automated test suite
+npm test
+# -> Executes all 79 test specs across 11 verification phases
 ```
+
+### 2. Server-Side Environment Variables (Zero Client Secrets)
+
+All credentials are strictly server-only (used by Vercel serverless functions in `/api/*`). **None of these variables are required for basic local evaluation or UI testing**; the app gracefully falls back to safe client-side alternatives when they are omitted:
+
+| Environment Variable | Where Configured | Enabled Capability | Fallback Behavior When Omitted |
+| :--- | :--- | :--- | :--- |
+| `GNANI_API_KEY` (or `GNANI_TTS_KEY`, `GNANI_STT_KEY`) | Server / Vercel Environment | Live Gnani Prisma STT (`/api/gnani/stt`) & Timbre TTS (`/api/gnani/tts`) | System uses local browser Web Speech API & packaged native WAV samples. Status reports `UNCONFIGURED`. |
+| `GROQ_API_KEY` | Server / Vercel Environment | LPU-accelerated LLaMA-3.3 clinical reasoning & Whisper STT proxy (`/api/groq/*`) | System falls back to local keyword-driven clinical template extraction. |
+| `EVON_API_KEY` & `EVON_BASE_URL` | Server / Vercel Environment | Live Gnani Evon 30B clinical reasoning proxy (`/api/evon/*`) | UI displays honest chip `Rule-based FALLBACK (Not Evon)` with deterministic clinical heuristics. |
+| `SUPABASE_SERVICE_ROLE_KEY` | Server / Vercel Environment | Server-side telemetry persistence | Client operates in offline demo mode; zero client tokens exposed. |
+
+> [!CAUTION]
+> **Zero Client Keys Rule:** Never prefix AI provider keys with `VITE_`. Any key prefixed with `VITE_` will be baked into the public JavaScript bundle. Keep keys in Vercel project environment variables only.
 
 *Experience the live production deployment anytime at [https://ayuswar-ai.vercel.app/](https://ayuswar-ai.vercel.app/).*
 

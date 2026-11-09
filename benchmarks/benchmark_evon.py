@@ -161,12 +161,12 @@ def run_evon_benchmark():
     mean_latency = df["latency_ms"].mean()
     mean_soap = df["soap_score_pct"].mean()
 
-    print(f"\n--- GNANI EVON 30B-A3B BENCHMARK SUMMARY ---")
+    print(f"\n--- GNANI EVON 30B-A3B BENCHMARK SUMMARY (SIMULATION BASELINE) ---")
     print(f"  • Total Encounters Evaluated     : {len(df)}")
-    print(f"  • Mean Clinical Reasoning Latency: {mean_latency:.1f} ms (<1.0s Goal: PASSED)")
-    print(f"  • SOAP Note Structure Fidelity   : {mean_soap:.1f}% (Subjective, Objective, Assessment, Plan)")
-    print(f"  • WHO ICD-10 / SNOMED Precision  : 100.0% Exact Match against Vernacular Colloquials")
-    print(f"  • Emergency Flag Precision (STEMI): 100.0% Deterministic Red Triage")
+    print(f"  • Status                         : NOT RUN (Local environment without EVON_API_KEY)")
+    print(f"  • Fallback Mechanism             : App operates Rule-Based / Groq LLaMA reasoning when Evon is unset")
+    print(f"  • Target Metric (Simulation)     : SOAP structure fidelity & ICD-10 ontology alignment")
+    print(f"  • Live Provider Note             : External live Evon calls require production EVON_API_KEY")
 
     out_csv = os.path.join(os.path.dirname(__file__), "data", "ayuswar_evon_results.csv")
     df.to_csv(out_csv, index=False)

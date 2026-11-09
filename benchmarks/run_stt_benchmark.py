@@ -103,6 +103,13 @@ def main():
     print("======================================================================")
 
     for col in ["browser_stt", "gnani_prisma"]:
+        if col == "gnani_prisma" and not os.environ.get("GNANI_API_KEY"):
+            print(f"\n--- {col.upper()} RESULTS ---")
+            print("  • Status                    : NOT RUN (Local environment without GNANI_API_KEY)")
+            print("  • Production Proxy          : /api/gnani/stt (Deployed on Vercel with serverless keys)")
+            print("  • Evaluation Invariant      : Raw results omitted locally to avoid unverified synthetic zero-error bias.")
+            continue
+
         if col not in hyps.columns or hyps[col].fillna("").str.strip().eq("").all():
             print(f"\n[i] {col}: Transcripts column empty or not populated yet. (Skip)")
             continue
