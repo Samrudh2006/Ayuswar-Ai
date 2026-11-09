@@ -179,6 +179,7 @@ export default function ClinicalConsole({ doctorProfile, initialEncounterIndex =
   const mediaStreamRef = useRef(null);
   const speechRecognitionRef = useRef(null);
   const animationFrameRef = useRef(null);
+  const opdSessionTokenRef = useRef(0);
 
   // Check Gnani server-side proxy status on mount
   useEffect(() => {
@@ -189,6 +190,7 @@ export default function ClinicalConsole({ doctorProfile, initialEncounterIndex =
 
   // Update default matter when switching scenario
   useEffect(() => {
+    opdSessionTokenRef.current++;
     setDialogueTurns([]);
     setEditableBestMatter(currentEncounter.fullAudioRxTelugu);
     setMedications(currentEncounter.medications || []);
@@ -202,6 +204,7 @@ export default function ClinicalConsole({ doctorProfile, initialEncounterIndex =
     setSelectedLanguage(currentEncounter.langCode.startsWith('te') ? 'te-IN' : 'hi-IN');
     setCustomRecipientPhone(currentEncounter.patient.phone || '+91 98490 12345');
     setCustomPatientName(currentEncounter.patient.name);
+    isAudioRxInFlightRef.current = false;
     setIsPlayingAudioRx(false);
     setIsSynthesizingAudioRx(false);
     setKaraokeActiveIndex(-1);
@@ -256,6 +259,13 @@ export default function ClinicalConsole({ doctorProfile, initialEncounterIndex =
   // STEP 1 ACTIONS: RECORDING CONVERSATION (DOCTOR & PATIENT)
   // =========================================================================
   const startRecordingSession = () => {
+    // Prevent overlapping audio: stop any active voice note before starting recording
+    speechService.stopSpeaking();
+    setIsPlayingAudioRx(false);
+    setIsSynthesizingAudioRx(false);
+    isAudioRxInFlightRef.current = false;
+    if (audioRxTimerRef.current) clearInterval(audioRxTimerRef.current);
+
     setIsRecording(true);
     isRecordingRef.current = true;
     setMicStatusMsg('Consultation recording in progress...');
@@ -304,6 +314,12 @@ export default function ClinicalConsole({ doctorProfile, initialEncounterIndex =
   };
 
   const resetRecordingSession = () => {
+    opdSessionTokenRef.current++;
+    speechService.stopSpeaking();
+    setIsPlayingAudioRx(false);
+    setIsSynthesizingAudioRx(false);
+    isAudioRxInFlightRef.current = false;
+    if (audioRxTimerRef.current) clearInterval(audioRxTimerRef.current);
     pauseRecordingSession();
     setRecordedSeconds(0);
     setDialogueTurns([]);
@@ -557,6 +573,7 @@ export default function ClinicalConsole({ doctorProfile, initialEncounterIndex =
       setMicStatusMsg('⚠️ No audio recorded yet. Click "Start OPD Recording" and speak into mic first.');
       return;
     }
+    const sessionToken = opdSessionTokenRef.current;
     setIsTranscribingWhisper(true);
     setMicStatusMsg('⚡ Transcribing with Groq Whisper-large-v3-turbo (LPU STT)...');
     try {
@@ -564,6 +581,8 @@ export default function ClinicalConsole({ doctorProfile, initialEncounterIndex =
       const audioBlob = new Blob(recordedAudioChunksRef.current, { type: mime });
       const targetLang = currentEncounter.langCode || 'te';
       const result = await transcribeAudioWithGroqWhisper(audioBlob, targetLang);
+
+      if (sessionToken !== opdSessionTokenRef.current) return;
 
       if (result && result.text) {
         const normalized = normalizeCodeMixedClinicalText(result.text);
@@ -585,13 +604,16 @@ export default function ClinicalConsole({ doctorProfile, initialEncounterIndex =
         });
 
         setDialogueTurns(prev => [...prev, ...newTurns]);
-        setMicStatusMsg('✅ Groq Whisper-large-v3-turbo transcribed with 95%+ medical terminology accuracy!');
+        setMicStatusMsg('✅ Groq Whisper-large-v3-turbo transcription complete.');
       }
     } catch (err) {
+      if (sessionToken !== opdSessionTokenRef.current) return;
       console.warn('Groq Whisper transcription failed:', err);
       setMicStatusMsg(`Groq Whisper note: ${err.message}`);
     } finally {
-      setIsTranscribingWhisper(false);
+      if (sessionToken === opdSessionTokenRef.current) {
+        setIsTranscribingWhisper(false);
+      }
     }
   };
 
@@ -636,6 +658,13 @@ export default function ClinicalConsole({ doctorProfile, initialEncounterIndex =
   // =========================================================================
   const handleProceedToAiProcessing = async () => {
     pauseRecordingSession();
+    speechService.stopSpeaking();
+    setIsPlayingAudioRx(false);
+    setIsSynthesizingAudioRx(false);
+    isAudioRxInFlightRef.current = false;
+    if (audioRxTimerRef.current) clearInterval(audioRxTimerRef.current);
+
+    const sessionToken = ++opdSessionTokenRef.current;
     setActiveStep(2);
     setMaxCompletedStep(prev => Math.max(prev, 2));
     setIsAiProcessing(true);
@@ -665,6 +694,10 @@ Please synthesize an objective clinical assessment strictly based on the patient
 Format your response strictly as JSON with keys: "subjective", "objective", "assessment", "plan", "bestMatterVernacular", "medications". Do not wrap in markdown or backticks.`;
 
       const aiResponse = await queryGroqApi(prompt, "You are AyuSwar Clinical Scribe AI. Output valid JSON only.", "llama-3.3-70b-versatile", 700);
+
+      // Guard: Discard stale response if session was reset, cancelled or superseded
+      if (sessionToken !== opdSessionTokenRef.current) return;
+
       let parsedSuccessfully = false;
 
       if (aiResponse) {
@@ -738,10 +771,13 @@ Format your response strictly as JSON with keys: "subjective", "objective", "ass
         }
       }
     } catch (err) {
+      if (sessionToken !== opdSessionTokenRef.current) return;
       console.warn('Real AI processing error in OPD Step 2:', err);
     } finally {
-      setIsAiProcessing(false);
-      setAiProcessingStage('');
+      if (sessionToken === opdSessionTokenRef.current) {
+        setIsAiProcessing(false);
+        setAiProcessingStage('');
+      }
     }
   };
 
@@ -1058,8 +1094,10 @@ Format your response strictly as JSON with keys: "subjective", "objective", "ass
             <Volume2 size={14} color={gnaniStatus?.available ? '#16a34a' : '#0F4C5C'} />
             <span>
               {gnaniStatus?.available 
-                ? '🟢 Gnani Timbre Indic Neural TTS Engine (Active Proxy)' 
-                : '🎙️ Gnani Voice Engine (Server Route /api/gnani/tts Active)'}
+                ? '🟢 Live Gnani Timbre Voice Engine (Active Server Proxy)' 
+                : (gnaniStatus?.status === 'UNCONFIGURED' 
+                    ? '🎙️ Gnani Voice: UNCONFIGURED (Sample / Web Speech Fallback)' 
+                    : '🎙️ Gnani Voice: OFFLINE (Browser Fallback Active)')}
             </span>
           </div>
 
@@ -2350,7 +2388,7 @@ Format your response strictly as JSON with keys: "subjective", "objective", "ass
                     Spoken Prescription Voice Note
                   </h2>
                   <p style={{ fontSize: '12px', color: '#698892', margin: '2px 0 0 0' }}>
-                    Synthesized with Gnani Timbre Indic TTS Engine (/api/gnani/tts)
+                    {speechService.getPlaybackProvenance().label} {gnaniStatus?.available ? '• 🟢 Live Gateway' : '• 🎙️ Fallback Audio Pipeline'}
                   </p>
                 </div>
               </div>
@@ -2506,7 +2544,7 @@ Format your response strictly as JSON with keys: "subjective", "objective", "ass
                 {isSynthesizingAudioRx ? (
                   <>
                     <RefreshCw size={17} className="animate-spin" />
-                    <span>Synthesizing with Gnani Timbre...</span>
+                    <span>Synthesizing with {gnaniStatus?.available ? 'Live Gnani Timbre' : 'Audio Engine'}...</span>
                   </>
                 ) : isPlayingAudioRx ? (
                   <>
@@ -2516,7 +2554,7 @@ Format your response strictly as JSON with keys: "subjective", "objective", "ass
                 ) : (
                   <>
                     <Play size={17} fill="#ffffff" />
-                    <span>▶ Play Spoken Audio Note (Gnani Timbre)</span>
+                    <span>▶ Play Spoken Audio Note ({gnaniStatus?.available ? 'Live Gnani' : 'Authentic Sample'})</span>
                   </>
                 )}
               </button>
@@ -3384,6 +3422,7 @@ Format your response strictly as JSON with keys: "subjective", "objective", "ass
         }}
         doctorName={doctorProfile?.doctorName || 'Dr. Priya Sharma, MD'}
         initialLanguage={currentEncounter.langCode?.includes('hi') ? 'hi' : 'te'}
+        customPrescriptionText={editableBestMatter || currentEncounter.fullAudioRxTelugu}
       />
     </div>
   );

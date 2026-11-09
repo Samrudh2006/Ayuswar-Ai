@@ -209,21 +209,29 @@ export function classifyClinicalRoleLinguistically(text = '') {
 
   let docScore = 0;
   let patScore = 0;
+  let docMatches = 0;
+  let patMatches = 0;
 
   for (const p of doctorPatterns) {
-    if (p.test(clean)) docScore += 1;
+    if (p.test(clean)) {
+      docScore += 1;
+      docMatches += 1;
+    }
   }
   for (const p of patientPatterns) {
-    if (p.test(clean)) patScore += 1;
+    if (p.test(clean)) {
+      patScore += 1;
+      patMatches += 1;
+    }
   }
 
-  // Question mark strongly points to Doctor asking questions in clinical consultation
-  if (clean.endsWith('?') || clean.includes('?')) {
+  // Question mark points to Doctor asking questions if clinical or verbal context exists
+  if ((clean.endsWith('?') || clean.includes('?')) && docMatches > 0) {
     docScore += 1.5;
   }
 
-  if (docScore > patScore && docScore >= 1) return 'Doctor';
-  if (patScore > docScore && patScore >= 1) return 'Patient';
+  if (docScore > patScore && docScore >= 1 && docMatches > 0) return 'Doctor';
+  if (patScore > docScore && patScore >= 1 && patMatches > 0) return 'Patient';
   return null;
 }
 

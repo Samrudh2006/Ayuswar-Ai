@@ -44,7 +44,8 @@ export default function WhatsAppAudioRxModal({
   patientData = null,
   doctorName = 'Dr. Priya Sharma, MD',
   customMedications = null,
-  initialLanguage = 'te'
+  initialLanguage = 'te',
+  customPrescriptionText = null
 }) {
   const origin = typeof window !== 'undefined' ? window.location.origin : 'https://ayuswar-ai.vercel.app';
   // Default patient fallback
@@ -301,13 +302,14 @@ Format strictly as JSON with keys "spokenNote" and "whatsappSummary".`;
     }
   };
 
+  const effectivePrescriptionText = customPrescriptionText || customSpokenText;
   const baseRx = rxContent[selectedLanguage] || rxContent.te;
   const currentRx = {
     ...baseRx,
-    speechText: customSpokenText || baseRx.speechText,
-    whatsappSummary: customWhatsappText || baseRx.whatsappSummary,
-    karaokeTokens: customSpokenText 
-      ? customSpokenText.split(' ').map(w => ({
+    speechText: effectivePrescriptionText || baseRx.speechText,
+    whatsappSummary: customWhatsappText || (effectivePrescriptionText ? `🏥 *AyuSwar Hospital AI Clinical Audio-Rx*\n\nనమస్కారం *${patient.name}* (${patient.vernacularName || ''}) గారు,\n\nమీ డాక్టర్ *${doctorName}* ప్రిస్క్రిప్షన్ ఆడియో నోట్:\n\n${effectivePrescriptionText}\n\n🔊 ఆడియో సూచనలు వినడానికి క్లిక్ చేయండి: ${origin}/rx/DEMO-RX-001\n\nఎమర్జెన్సీ హెల్ప్‌లైన్: 108 / 104\nABDM హెల్త్ రికార్డ్స్ వెరిఫై చేయబడింది ✅` : baseRx.whatsappSummary),
+    karaokeTokens: effectivePrescriptionText 
+      ? effectivePrescriptionText.split(' ').map(w => ({
           word: w,
           pill: w.includes('పసుపు') || w.includes('पीली') || w.includes('yellow') ? 'morning' : (w.includes('గులాబీ') || w.includes('गुलाबी') || w.includes('pink') ? 'night' : null)
         }))
