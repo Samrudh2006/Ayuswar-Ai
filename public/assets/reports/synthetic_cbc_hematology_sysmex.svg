@@ -1,0 +1,56 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 600" width="800" height="600">
+      
+    <rect width="800" height="600" fill="#0A0F1D"/>
+    <!-- Diagnostic Header Bar -->
+    <rect x="0" y="0" width="800" height="56" fill="#0D1527" stroke="#1E293B" stroke-width="1"/>
+    <text x="24" y="34" fill="#38BDF8" font-family="system-ui, sans-serif" font-size="16" font-weight="700">AUTOMATED HEMATOLOGY 5-PART DIFFERENTIAL ANALYZER</text>
+    <text x="500" y="34" fill="#94A3B8" font-family="monospace" font-size="12">MODALITY: LAB-HEM-CBC | ID: SYN-CBC-2026-06</text>
+    <!-- Watermark Banner -->
+    <rect x="24" y="66" width="752" height="28" rx="4" fill="#1E293B" stroke="#F59E0B" stroke-dasharray="4 4"/>
+    <text x="400" y="85" text-anchor="middle" fill="#FBBF24" font-family="system-ui, sans-serif" font-size="11" font-weight="700" letter-spacing="1.5">⚠ SYNTHETIC CLINICAL SPECIMEN • DEMO ONLY • NO REAL PATIENT DATA</text>
+  
+      <!-- Scattergram Panels (WBC Diff, RBC Vol, PLT) -->
+      <g>
+        <!-- WBC Scatterplot -->
+        <rect x="50" y="120" width="200" height="180" fill="#040711" stroke="#334155" stroke-width="1.5"/>
+        <text x="60" y="140" fill="#38BDF8" font-family="system-ui, sans-serif" font-size="12" font-weight="700">WBC 5-Part Scattergram</text>
+        <!-- Dot Cluster Simulation -->
+        <circle cx="110" cy="240" r="14" fill="#3B82F6" opacity="0.6"/> <!-- Lymphocytes -->
+        <circle cx="150" cy="220" r="10" fill="#10B981" opacity="0.6"/> <!-- Monocytes -->
+        <circle cx="170" cy="180" r="24" fill="#F59E0B" opacity="0.6"/> <!-- Neutrophils -->
+        <circle cx="210" cy="240" r="8" fill="#EC4899" opacity="0.6"/> <!-- Eosinophils -->
+        <text x="60" y="290" fill="#94A3B8" font-family="monospace" font-size="9">Side Scatter (Granularity) vs Fwd</text>
+      </g>
+      <!-- RBC Volume Histogram -->
+      <g>
+        <rect x="280" y="120" width="200" height="180" fill="#040711" stroke="#334155" stroke-width="1.5"/>
+        <text x="290" y="140" fill="#38BDF8" font-family="system-ui, sans-serif" font-size="12" font-weight="700">RBC Volume Histogram</text>
+        <path d="M 290 280 Q 340 280 370 170 Q 400 280 460 280" fill="none" stroke="#EF4444" stroke-width="2"/>
+        <text x="290" y="290" fill="#94A3B8" font-family="monospace" font-size="9">MCV Peak: 88.4 fL (Normal bell)</text>
+      </g>
+      <!-- PLT Histogram -->
+      <g>
+        <rect x="510" y="120" width="240" height="180" fill="#040711" stroke="#334155" stroke-width="1.5"/>
+        <text x="520" y="140" fill="#38BDF8" font-family="system-ui, sans-serif" font-size="12" font-weight="700">Platelet Volume Distribution</text>
+        <path d="M 520 280 Q 550 190 580 230 Q 640 280 720 280" fill="none" stroke="#10B981" stroke-width="2"/>
+        <text x="520" y="290" fill="#94A3B8" font-family="monospace" font-size="9">MPV: 9.8 fL | Normal log-normal</text>
+      </g>
+      <!-- Numerical Quantitative Table -->
+      <g fill="#E2E8F0" font-family="monospace" font-size="11.5">
+        <rect x="50" y="320" width="700" height="220" fill="#0D1527" stroke="#1E293B" stroke-width="1"/>
+        <text x="70" y="345" fill="#94A3B8" font-weight="700">PARAMETER             RESULT       UNIT          REFERENCE RANGE    FLAG</text>
+        <line x1="60" y1="355" x2="740" y2="355" stroke="#334155"/>
+        <text x="70" y="380">Hemoglobin (Hb)       14.2         g/dL          13.0 - 17.0        NORMAL</text>
+        <text x="70" y="405">Total WBC Count       7,450        /uL           4,000 - 10,000     NORMAL</text>
+        <text x="70" y="430">Absolute Neutrophils  4,820        /uL (64.7%)   2,000 - 7,000      NORMAL</text>
+        <text x="70" y="455">Absolute Lymphocytes  2,100        /uL (28.2%)   1,000 - 3,000      NORMAL</text>
+        <text x="70" y="480">Platelet Count        265,000      /uL           150,000 - 450,000  NORMAL</text>
+        <text x="70" y="505">Packed Cell Vol (PCV) 42.5         %             40.0 - 50.0        NORMAL</text>
+        <text x="70" y="530">RBC Count             4.92         mil/uL        4.50 - 5.50        NORMAL</text>
+      </g>
+      
+    <rect x="0" y="560" width="800" height="40" fill="#0D1527" stroke="#1E293B" stroke-width="1"/>
+    <text x="24" y="584" fill="#64748B" font-family="system-ui, sans-serif" font-size="11">AyuSwar AI Synthetic Test Suite • Standards Compliant DICOM/FHIR Render Engine</text>
+    <text x="776" y="584" text-anchor="end" fill="#10B981" font-family="monospace" font-size="11">VERIFIED SYNTHETIC ARTIFACT</text>
+  
+    </svg>

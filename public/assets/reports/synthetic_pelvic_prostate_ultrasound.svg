@@ -1,0 +1,46 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 600" width="800" height="600">
+      
+    <rect width="800" height="600" fill="#0A0F1D"/>
+    <!-- Diagnostic Header Bar -->
+    <rect x="0" y="0" width="800" height="56" fill="#0D1527" stroke="#1E293B" stroke-width="1"/>
+    <text x="24" y="34" fill="#38BDF8" font-family="system-ui, sans-serif" font-size="16" font-weight="700">PELVIC & PROSTATE ULTRASOUND (TRANSABDOMINAL 3.5MHz)</text>
+    <text x="500" y="34" fill="#94A3B8" font-family="monospace" font-size="12">MODALITY: US-PELVIC | ID: SYN-US-2026-04</text>
+    <!-- Watermark Banner -->
+    <rect x="24" y="66" width="752" height="28" rx="4" fill="#1E293B" stroke="#F59E0B" stroke-dasharray="4 4"/>
+    <text x="400" y="85" text-anchor="middle" fill="#FBBF24" font-family="system-ui, sans-serif" font-size="11" font-weight="700" letter-spacing="1.5">⚠ SYNTHETIC CLINICAL SPECIMEN • DEMO ONLY • NO REAL PATIENT DATA</text>
+  
+      <!-- Sector Field -->
+      <path d="M 400 110 L 160 520 A 300 300 0 0 0 640 520 Z" fill="#030712" stroke="#334155" stroke-width="2"/>
+      <!-- Urinary Bladder Anechoic Lumen -->
+      <ellipse cx="400" cy="270" rx="140" ry="80" fill="#090E17" stroke="#475569" stroke-width="1.5"/>
+      <text x="400" y="275" text-anchor="middle" fill="#64748B" font-family="monospace" font-size="11">URINARY BLADDER (ANECHOIC)</text>
+      <!-- Prostate Gland Outline below Bladder Base -->
+      <ellipse cx="400" cy="400" rx="65" ry="45" fill="#1E293B" stroke="#38BDF8" stroke-width="2"/>
+      <circle cx="400" cy="400" r="6" fill="#F59E0B"/>
+      <!-- Measurement Calipers -->
+      <line x1="335" y1="400" x2="465" y2="400" stroke="#F59E0B" stroke-dasharray="2 2"/>
+      <line x1="400" y1="355" x2="400" y2="445" stroke="#F59E0B" stroke-dasharray="2 2"/>
+      <g fill="#FBBF24" font-family="monospace" font-size="10">
+        <text x="475" y="405">D1: 4.2 cm</text>
+        <text x="408" y="445">D2: 3.1 cm</text>
+      </g>
+      <!-- Depth Markers -->
+      <g fill="#64748B" font-family="monospace" font-size="9">
+        <text x="140" y="200">- 5 cm</text>
+        <text x="140" y="300">- 10 cm</text>
+        <text x="140" y="400">- 15 cm</text>
+        <text x="140" y="500">- 20 cm</text>
+      </g>
+      <!-- Telemetry Box -->
+      <g fill="#38BDF8" font-family="monospace" font-size="11">
+        <text x="560" y="140">Transducer: C5-2</text>
+        <text x="560" y="160">Prostate Vol: 22 cc</text>
+        <text x="560" y="180">PVR: 15 mL (Normal)</text>
+        <text x="560" y="200">Capsule: Intact</text>
+      </g>
+      
+    <rect x="0" y="560" width="800" height="40" fill="#0D1527" stroke="#1E293B" stroke-width="1"/>
+    <text x="24" y="584" fill="#64748B" font-family="system-ui, sans-serif" font-size="11">AyuSwar AI Synthetic Test Suite • Standards Compliant DICOM/FHIR Render Engine</text>
+    <text x="776" y="584" text-anchor="end" fill="#10B981" font-family="monospace" font-size="11">VERIFIED SYNTHETIC ARTIFACT</text>
+  
+    </svg>

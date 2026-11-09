@@ -1,0 +1,50 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 600" width="800" height="600">
+      
+    <rect width="800" height="600" fill="#0A0F1D"/>
+    <!-- Diagnostic Header Bar -->
+    <rect x="0" y="0" width="800" height="56" fill="#0D1527" stroke="#1E293B" stroke-width="1"/>
+    <text x="24" y="34" fill="#38BDF8" font-family="system-ui, sans-serif" font-size="16" font-weight="700">ION-EXCHANGE HIGH PERFORMANCE LIQUID CHROMATOGRAPHY (HPLC)</text>
+    <text x="500" y="34" fill="#94A3B8" font-family="monospace" font-size="12">MODALITY: LAB-HPLC-GLYC | ID: SYN-HBA1C-2026-07</text>
+    <!-- Watermark Banner -->
+    <rect x="24" y="66" width="752" height="28" rx="4" fill="#1E293B" stroke="#F59E0B" stroke-dasharray="4 4"/>
+    <text x="400" y="85" text-anchor="middle" fill="#FBBF24" font-family="system-ui, sans-serif" font-size="11" font-weight="700" letter-spacing="1.5">⚠ SYNTHETIC CLINICAL SPECIMEN • DEMO ONLY • NO REAL PATIENT DATA</text>
+  
+      <!-- Chromatogram Graph Window -->
+      <rect x="60" y="120" width="680" height="260" fill="#040711" stroke="#334155" stroke-width="1.5"/>
+      <!-- Gridlines -->
+      <g stroke="#1E293B" stroke-width="0.5">
+        <line x1="60" y1="185" x2="740" y2="185"/><line x1="60" y1="250" x2="740" y2="250"/><line x1="60" y1="315" x2="740" y2="315"/>
+        <line x1="200" y1="120" x2="200" y2="380"/><line x1="340" y1="120" x2="340" y2="380"/><line x1="480" y1="120" x2="480" y2="380"/><line x1="620" y1="120" x2="620" y2="380"/>
+      </g>
+      <!-- HPLC Peaks (HbA1a, HbA1b, HbF, HbA1c, HbA0) -->
+      <path d="M 80 370 
+               L 130 370 Q 140 330 150 370 
+               L 180 370 Q 195 320 210 370 
+               L 240 370 Q 255 350 270 370 
+               L 330 370 Q 360 140 390 370 
+               L 450 370 Q 510 130 570 370 
+               L 720 370" fill="none" stroke="#10B981" stroke-width="2.5"/>
+      <!-- Peak Annotations -->
+      <g fill="#FBBF24" font-family="monospace" font-size="10">
+        <text x="140" y="325">A1a</text>
+        <text x="195" y="315">A1b</text>
+        <text x="250" y="340">HbF</text>
+        <text x="345" y="130" fill="#EF4444" font-weight="700">★ HbA1c (9.8%)</text>
+        <text x="500" y="125" fill="#38BDF8">HbA0 (Major Peak)</text>
+      </g>
+      <!-- Retention Times and Area Data -->
+      <g fill="#E2E8F0" font-family="monospace" font-size="11">
+        <rect x="60" y="400" width="680" height="145" fill="#0D1527" stroke="#1E293B" stroke-width="1"/>
+        <text x="80" y="425" fill="#94A3B8" font-weight="700">PEAK NAME        RETENTION TIME (min)    AREA (%)        CONCENTRATION</text>
+        <line x1="75" y1="435" x2="725" y2="435" stroke="#334155"/>
+        <text x="80" y="460">HbA1a            0.22 min                1.2 %           -</text>
+        <text x="80" y="482">HbA1b            0.34 min                2.4 %           -</text>
+        <text x="80" y="504" fill="#EF4444" font-weight="700">HbA1c (Glycated) 0.68 min                9.8 %           EAG: 235 mg/dL (UNCONTROLLED)</text>
+        <text x="80" y="526">HbA0 (Principal) 1.25 min                84.6 %          -</text>
+      </g>
+      
+    <rect x="0" y="560" width="800" height="40" fill="#0D1527" stroke="#1E293B" stroke-width="1"/>
+    <text x="24" y="584" fill="#64748B" font-family="system-ui, sans-serif" font-size="11">AyuSwar AI Synthetic Test Suite • Standards Compliant DICOM/FHIR Render Engine</text>
+    <text x="776" y="584" text-anchor="end" fill="#10B981" font-family="monospace" font-size="11">VERIFIED SYNTHETIC ARTIFACT</text>
+  
+    </svg>

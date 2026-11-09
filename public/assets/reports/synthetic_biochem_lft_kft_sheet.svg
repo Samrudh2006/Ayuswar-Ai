@@ -1,0 +1,51 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 600" width="800" height="600">
+      
+    <rect width="800" height="600" fill="#0A0F1D"/>
+    <!-- Diagnostic Header Bar -->
+    <rect x="0" y="0" width="800" height="56" fill="#0D1527" stroke="#1E293B" stroke-width="1"/>
+    <text x="24" y="34" fill="#38BDF8" font-family="system-ui, sans-serif" font-size="16" font-weight="700">COMPREHENSIVE METABOLIC PANEL (LFT & KFT DUAL REPORT)</text>
+    <text x="500" y="34" fill="#94A3B8" font-family="monospace" font-size="12">MODALITY: LAB-CMP-LFT-KFT | ID: SYN-CMP-2026-09</text>
+    <!-- Watermark Banner -->
+    <rect x="24" y="66" width="752" height="28" rx="4" fill="#1E293B" stroke="#F59E0B" stroke-dasharray="4 4"/>
+    <text x="400" y="85" text-anchor="middle" fill="#FBBF24" font-family="system-ui, sans-serif" font-size="11" font-weight="700" letter-spacing="1.5">⚠ SYNTHETIC CLINICAL SPECIMEN • DEMO ONLY • NO REAL PATIENT DATA</text>
+  
+      <!-- LFT Box -->
+      <g>
+        <rect x="50" y="120" width="340" height="420" fill="#0D1527" stroke="#1E293B" stroke-width="1"/>
+        <text x="70" y="145" fill="#38BDF8" font-family="system-ui, sans-serif" font-size="12" font-weight="700">LIVER FUNCTION TEST (LFT)</text>
+        <line x1="60" y1="155" x2="380" y2="155" stroke="#334155"/>
+        <g fill="#E2E8F0" font-family="monospace" font-size="10.5">
+          <text x="70" y="180">Total Bilirubin:     0.8 mg/dL    (0.2 - 1.2)</text>
+          <text x="70" y="210">Direct Bilirubin:    0.2 mg/dL    (0.0 - 0.3)</text>
+          <text x="70" y="240">SGOT / AST:          28 U/L       (10 - 40)</text>
+          <text x="70" y="270">SGPT / ALT:          32 U/L       (7 - 56)</text>
+          <text x="70" y="300">Alkaline Phosphatase:78 U/L       (44 - 147)</text>
+          <text x="70" y="330">Total Protein:       7.2 g/dL     (6.0 - 8.3)</text>
+          <text x="70" y="360">Serum Albumin:       4.4 g/dL     (3.5 - 5.0)</text>
+          <text x="70" y="390">A/G Ratio:           1.57         (1.2 - 2.2)</text>
+          <text x="70" y="450" fill="#10B981" font-weight="700">✓ HEPATIC PROFILE: NORMAL INTACT</text>
+        </g>
+      </g>
+      <!-- KFT Box -->
+      <g>
+        <rect x="410" y="120" width="340" height="420" fill="#0D1527" stroke="#1E293B" stroke-width="1"/>
+        <text x="430" y="145" fill="#38BDF8" font-family="system-ui, sans-serif" font-size="12" font-weight="700">KIDNEY FUNCTION TEST (KFT)</text>
+        <line x1="420" y1="155" x2="740" y2="155" stroke="#334155"/>
+        <g fill="#E2E8F0" font-family="monospace" font-size="10.5">
+          <text x="430" y="180">Blood Urea:          26.0 mg/dL   (15 - 40)</text>
+          <text x="430" y="210">Serum Creatinine:    0.92 mg/dL   (0.7 - 1.3)</text>
+          <text x="430" y="240">Uric Acid:           5.4 mg/dL    (3.5 - 7.2)</text>
+          <text x="430" y="270">eGFR (CKD-EPI):      98 mL/min    (&gt; 90)</text>
+          <text x="430" y="300">Serum Sodium (Na+):  141 mEq/L    (136 - 145)</text>
+          <text x="430" y="330">Serum Potassium(K+): 4.2 mEq/L    (3.5 - 5.1)</text>
+          <text x="430" y="360">Chloride (Cl-):      102 mEq/L    (96 - 106)</text>
+          <text x="430" y="390">Calcium:             9.4 mg/dL    (8.8 - 10.2)</text>
+          <text x="430" y="450" fill="#10B981" font-weight="700">✓ RENAL CLEARANCE: NORMAL GFR</text>
+        </g>
+      </g>
+      
+    <rect x="0" y="560" width="800" height="40" fill="#0D1527" stroke="#1E293B" stroke-width="1"/>
+    <text x="24" y="584" fill="#64748B" font-family="system-ui, sans-serif" font-size="11">AyuSwar AI Synthetic Test Suite • Standards Compliant DICOM/FHIR Render Engine</text>
+    <text x="776" y="584" text-anchor="end" fill="#10B981" font-family="monospace" font-size="11">VERIFIED SYNTHETIC ARTIFACT</text>
+  
+    </svg>

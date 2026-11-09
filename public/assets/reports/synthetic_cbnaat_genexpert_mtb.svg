@@ -1,0 +1,40 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 600" width="800" height="600">
+      
+    <rect width="800" height="600" fill="#0A0F1D"/>
+    <!-- Diagnostic Header Bar -->
+    <rect x="0" y="0" width="800" height="56" fill="#0D1527" stroke="#1E293B" stroke-width="1"/>
+    <text x="24" y="34" fill="#38BDF8" font-family="system-ui, sans-serif" font-size="16" font-weight="700">CARTRIDGE BASED NUCLEIC ACID AMPLIFICATION TEST (CBNAAT)</text>
+    <text x="500" y="34" fill="#94A3B8" font-family="monospace" font-size="12">MODALITY: MOL-PCR-MTB | ID: SYN-XPERT-2026-11</text>
+    <!-- Watermark Banner -->
+    <rect x="24" y="66" width="752" height="28" rx="4" fill="#1E293B" stroke="#F59E0B" stroke-dasharray="4 4"/>
+    <text x="400" y="85" text-anchor="middle" fill="#FBBF24" font-family="system-ui, sans-serif" font-size="11" font-weight="700" letter-spacing="1.5">⚠ SYNTHETIC CLINICAL SPECIMEN • DEMO ONLY • NO REAL PATIENT DATA</text>
+  
+      <!-- Real-Time PCR Multi-Channel Cycle Graph -->
+      <rect x="60" y="120" width="680" height="260" fill="#040711" stroke="#334155" stroke-width="1.5"/>
+      <g stroke="#1E293B" stroke-width="0.5">
+        <line x1="60" y1="180" x2="740" y2="180"/><line x1="60" y1="240" x2="740" y2="240"/><line x1="60" y1="300" x2="740" y2="300"/>
+        <line x1="200" y1="120" x2="200" y2="380"/><line x1="360" y1="120" x2="360" y2="380"/><line x1="520" y1="120" x2="520" y2="380"/>
+      </g>
+      <!-- Baseline Noise -->
+      <line x1="80" y1="360" x2="300" y2="360" stroke="#64748B" stroke-width="1.5"/>
+      <!-- Sigmoidal Amplification Curves (Probes A, B, C, D, E & SPC) -->
+      <path d="M 80 360 L 260 360 Q 340 360 380 180 T 480 150 L 720 150" fill="none" stroke="#EF4444" stroke-width="2.5"/> <!-- Probe A -->
+      <path d="M 80 360 L 270 360 Q 350 360 390 190 T 490 160 L 720 160" fill="none" stroke="#F59E0B" stroke-width="2"/> <!-- Probe B -->
+      <path d="M 80 360 L 250 360 Q 330 360 370 200 T 470 170 L 720 170" fill="none" stroke="#10B981" stroke-width="2"/> <!-- SPC -->
+      <text x="490" y="145" fill="#EF4444" font-family="monospace" font-size="10">Probe A (Ct 17.8)</text>
+      <text x="500" y="175" fill="#10B981" font-family="monospace" font-size="10">SPC (Ct 19.2 Valid)</text>
+      <!-- Results Table -->
+      <g fill="#E2E8F0" font-family="monospace" font-size="11">
+        <rect x="60" y="400" width="680" height="145" fill="#0D1527" stroke="#1E293B" stroke-width="1"/>
+        <text x="80" y="425" fill="#94A3B8" font-weight="700">TARGET                   STATUS           CYCLE THRESHOLD (Ct)   RIF RESISTANCE</text>
+        <line x1="75" y1="435" x2="725" y2="435" stroke="#334155"/>
+        <text x="80" y="460" fill="#EF4444" font-weight="700">Mycobacterium TB (MTB)   DETECTED (HIGH)  Ct: 17.8               NOT DETECTED (Sensitive)</text>
+        <text x="80" y="485">Sample Processing Ctrl   PASS (Valid)     Ct: 19.2               -</text>
+        <text x="80" y="510">Interpretation:          Consistent with Pulmonary Tuberculosis; Sensitive to Rifampicin</text>
+      </g>
+      
+    <rect x="0" y="560" width="800" height="40" fill="#0D1527" stroke="#1E293B" stroke-width="1"/>
+    <text x="24" y="584" fill="#64748B" font-family="system-ui, sans-serif" font-size="11">AyuSwar AI Synthetic Test Suite • Standards Compliant DICOM/FHIR Render Engine</text>
+    <text x="776" y="584" text-anchor="end" fill="#10B981" font-family="monospace" font-size="11">VERIFIED SYNTHETIC ARTIFACT</text>
+  
+    </svg>

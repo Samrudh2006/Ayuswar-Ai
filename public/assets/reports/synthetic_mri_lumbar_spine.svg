@@ -1,0 +1,50 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 600" width="800" height="600">
+      
+    <rect width="800" height="600" fill="#0A0F1D"/>
+    <!-- Diagnostic Header Bar -->
+    <rect x="0" y="0" width="800" height="56" fill="#0D1527" stroke="#1E293B" stroke-width="1"/>
+    <text x="24" y="34" fill="#38BDF8" font-family="system-ui, sans-serif" font-size="16" font-weight="700">MAGNETIC RESONANCE IMAGING (LUMBAR SPINE SAGITTAL T2)</text>
+    <text x="500" y="34" fill="#94A3B8" font-family="monospace" font-size="12">MODALITY: MR-LSPINE-T2 | ID: SYN-MRI-2026-05</text>
+    <!-- Watermark Banner -->
+    <rect x="24" y="66" width="752" height="28" rx="4" fill="#1E293B" stroke="#F59E0B" stroke-dasharray="4 4"/>
+    <text x="400" y="85" text-anchor="middle" fill="#FBBF24" font-family="system-ui, sans-serif" font-size="11" font-weight="700" letter-spacing="1.5">⚠ SYNTHETIC CLINICAL SPECIMEN • DEMO ONLY • NO REAL PATIENT DATA</text>
+  
+      <!-- Sagittal Anatomy Layout -->
+      <rect x="250" y="110" width="300" height="430" rx="8" fill="#050811" stroke="#334155" stroke-width="2"/>
+      <!-- Vertebral Bodies (L1 to L5) -->
+      <g fill="#1E293B" stroke="#64748B" stroke-width="1.5">
+        <rect x="340" y="150" width="70" height="36" rx="4"/><text x="320" y="172" fill="#94A3B8" font-family="monospace" font-size="10">L1</text>
+        <rect x="340" y="200" width="70" height="36" rx="4"/><text x="320" y="222" fill="#94A3B8" font-family="monospace" font-size="10">L2</text>
+        <rect x="340" y="250" width="70" height="36" rx="4"/><text x="320" y="272" fill="#94A3B8" font-family="monospace" font-size="10">L3</text>
+        <rect x="340" y="300" width="70" height="36" rx="4"/><text x="320" y="322" fill="#94A3B8" font-family="monospace" font-size="10">L4</text>
+        <rect x="335" y="350" width="70" height="36" rx="4"/><text x="315" y="372" fill="#94A3B8" font-family="monospace" font-size="10">L5</text>
+        <!-- Sacrum -->
+        <polygon points="330,400 410,400 370,470" fill="#1E293B" stroke="#64748B" stroke-width="1.5"/>
+        <text x="310" y="425" fill="#94A3B8" font-family="monospace" font-size="10">S1</text>
+      </g>
+      <!-- Intervertebral Discs (Hydrated T2 hyperintense) -->
+      <g fill="#38BDF8" opacity="0.6">
+        <ellipse cx="375" cy="192" rx="30" ry="5"/>
+        <ellipse cx="375" cy="242" rx="30" ry="5"/>
+        <ellipse cx="375" cy="292" rx="30" ry="5"/>
+        <ellipse cx="372" cy="342" rx="32" ry="5"/>
+        <ellipse cx="370" cy="392" rx="33" ry="5" fill="#F59E0B" opacity="0.9"/> <!-- Desiccated Disc L5-S1 -->
+      </g>
+      <!-- Spinal Cord & Thecal Sac -->
+      <path d="M 425 130 Q 425 280 420 380 Q 415 450 400 480" stroke="#E2E8F0" stroke-width="6" fill="none" opacity="0.8"/>
+      <!-- MRI Sequence Parameters -->
+      <g fill="#38BDF8" font-family="monospace" font-size="11">
+        <text x="40" y="140">Echo Time (TE): 102 ms</text>
+        <text x="40" y="160">Repetition (TR): 3500 ms</text>
+        <text x="40" y="180">Flip Angle: 90 deg</text>
+        <text x="40" y="200">Field Strength: 1.5 Tesla</text>
+        <text x="600" y="140">Slice: 4.0 mm</text>
+        <text x="600" y="160">Matrix: 384 x 256</text>
+        <text x="600" y="180">Orientation: Sagittal</text>
+      </g>
+      
+    <rect x="0" y="560" width="800" height="40" fill="#0D1527" stroke="#1E293B" stroke-width="1"/>
+    <text x="24" y="584" fill="#64748B" font-family="system-ui, sans-serif" font-size="11">AyuSwar AI Synthetic Test Suite • Standards Compliant DICOM/FHIR Render Engine</text>
+    <text x="776" y="584" text-anchor="end" fill="#10B981" font-family="monospace" font-size="11">VERIFIED SYNTHETIC ARTIFACT</text>
+  
+    </svg>

@@ -1,0 +1,50 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 600" width="800" height="600">
+      
+    <rect width="800" height="600" fill="#0A0F1D"/>
+    <!-- Diagnostic Header Bar -->
+    <rect x="0" y="0" width="800" height="56" fill="#0D1527" stroke="#1E293B" stroke-width="1"/>
+    <text x="24" y="34" fill="#38BDF8" font-family="system-ui, sans-serif" font-size="16" font-weight="700">CLINICAL URINALYSIS & MICROSCOPIC SEDIMENT EXAMINATION</text>
+    <text x="500" y="34" fill="#94A3B8" font-family="monospace" font-size="12">MODALITY: LAB-URI-MIC | ID: SYN-URI-2026-12</text>
+    <!-- Watermark Banner -->
+    <rect x="24" y="66" width="752" height="28" rx="4" fill="#1E293B" stroke="#F59E0B" stroke-dasharray="4 4"/>
+    <text x="400" y="85" text-anchor="middle" fill="#FBBF24" font-family="system-ui, sans-serif" font-size="11" font-weight="700" letter-spacing="1.5">⚠ SYNTHETIC CLINICAL SPECIMEN • DEMO ONLY • NO REAL PATIENT DATA</text>
+  
+      <!-- Circular High-Power Field (HPF) 400x -->
+      <circle cx="250" cy="320" r="190" fill="#030712" stroke="#38BDF8" stroke-width="2"/>
+      <circle cx="250" cy="320" r="190" fill="radial-gradient(circle, #0F172A 0%, #030712 100%)" opacity="0.6"/>
+      <!-- Cellular Elements in Field -->
+      <!-- Squamous Epithelial Cell -->
+      <polygon points="200,240 260,230 280,270 230,290 190,270" fill="#334155" stroke="#94A3B8" stroke-width="1.5"/>
+      <circle cx="235" cy="260" r="6" fill="#64748B"/>
+      <!-- Scattered WBCs (Pyuria) -->
+      <circle cx="160" cy="340" r="9" fill="#1E293B" stroke="#F59E0B" stroke-width="1.5"/><circle cx="160" cy="340" r="3" fill="#F59E0B"/>
+      <circle cx="310" cy="310" r="9" fill="#1E293B" stroke="#F59E0B" stroke-width="1.5"/><circle cx="310" cy="310" r="3" fill="#F59E0B"/>
+      <circle cx="240" cy="380" r="9" fill="#1E293B" stroke="#F59E0B" stroke-width="1.5"/><circle cx="240" cy="380" r="3" fill="#F59E0B"/>
+      <!-- Calcium Oxalate Crystal (Envelope Shape) -->
+      <rect x="290" y="220" width="22" height="22" fill="#0F172A" stroke="#38BDF8" stroke-width="1.5"/>
+      <line x1="290" y1="220" x2="312" y2="242" stroke="#38BDF8"/>
+      <line x1="312" y1="220" x2="290" y2="242" stroke="#38BDF8"/>
+      <!-- Right Side Quantitative Findings -->
+      <g fill="#E2E8F0" font-family="monospace" font-size="11">
+        <rect x="470" y="120" width="280" height="420" fill="#0D1527" stroke="#1E293B" stroke-width="1"/>
+        <text x="490" y="145" fill="#38BDF8" font-family="system-ui, sans-serif" font-size="12" font-weight="700">SEDIMENT MICROSCOPY (400x)</text>
+        <line x1="480" y1="155" x2="740" y2="155" stroke="#334155"/>
+        <text x="490" y="180">Pus Cells (WBC):    15-20 / HPF</text>
+        <text x="490" y="210">Red Blood Cells:    2-4 / HPF</text>
+        <text x="490" y="240">Epithelial Cells:   4-6 / HPF</text>
+        <text x="490" y="270">Casts:              None Seen</text>
+        <text x="490" y="300">Crystals:           CaOx (+) Occasional</text>
+        <text x="490" y="330">Bacteria:           Moderate (++)</text>
+        <line x1="480" y1="355" x2="740" y2="355" stroke="#334155"/>
+        <text x="490" y="380" fill="#F59E0B" font-weight="700">⚠ URINE BIOCHEMISTRY</text>
+        <text x="490" y="410">Leukocyte Esterase: Positive (+)</text>
+        <text x="490" y="440">Nitrite:            Positive (+)</text>
+        <text x="490" y="470">Protein:            Trace (15 mg/dL)</text>
+        <text x="490" y="500" fill="#EF4444" font-weight="700">Impression: Acute UTI</text>
+      </g>
+      
+    <rect x="0" y="560" width="800" height="40" fill="#0D1527" stroke="#1E293B" stroke-width="1"/>
+    <text x="24" y="584" fill="#64748B" font-family="system-ui, sans-serif" font-size="11">AyuSwar AI Synthetic Test Suite • Standards Compliant DICOM/FHIR Render Engine</text>
+    <text x="776" y="584" text-anchor="end" fill="#10B981" font-family="monospace" font-size="11">VERIFIED SYNTHETIC ARTIFACT</text>
+  
+    </svg>
