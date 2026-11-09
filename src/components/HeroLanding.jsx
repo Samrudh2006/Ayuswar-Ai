@@ -2930,7 +2930,7 @@ export default function HeroLanding({
             <div style={{ display: 'flex', flexWrap: 'wrap', alignItems: 'center', justifyContent: 'space-between', gap: '16px', borderTop: '1px solid #D0DFE2', paddingTop: '18px' }}>
               <div style={{ display: 'flex', alignItems: 'center', gap: '10px' }}>
                 <span style={{ fontSize: '13px', color: '#334E57' }}>
-                  Proven Efficacy: <strong>+42% Reduction</strong> in Geriatric Medication Confusion in Rural Cohorts.
+                  Design Goal: <strong>Aimed at reducing</strong> medication confusion for non-reading rural patients (Demo prototype).
                 </span>
               </div>
 

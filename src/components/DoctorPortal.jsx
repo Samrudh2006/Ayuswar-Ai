@@ -2578,7 +2578,7 @@ export default function DoctorPortal({
                             Recent Diagnostic & Lab Reports
                           </h3>
                           <p style={{ fontSize: '12px', color: '#698892', margin: '3px 0 0 0' }}>
-                            NABL accredited medical laboratory investigations & verified digital DICOM scans
+                            Diagnostic laboratory investigations & synthetic DICOM records (Simulated Demo)
                           </p>
                         </div>
                         <span onClick={() => setActiveTab('reports')} style={{ fontSize: '13px', fontWeight: 700, color: '#0F4C5C', cursor: 'pointer', display: 'flex', alignItems: 'center', gap: '4px' }}>

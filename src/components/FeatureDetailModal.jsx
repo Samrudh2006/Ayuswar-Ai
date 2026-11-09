@@ -32,7 +32,7 @@ export default function FeatureDetailModal({ featureKey, onClose, onLaunchLogin 
       color: '#0F4C5C',
       problem: 'Rural Indian OPDs are chaotic, high-noise environments where doctors and patients speak simultaneously with heavy background noise from ceiling fans, waiting crowd murmurs, and clinic corridors.',
       solution: 'AyuSwar AI integrates client-side WebAudio Voice Activity Detection (VAD) with adaptive spectral noise suppression, feeding clean 16 kHz PCM audio chunks into dual-speaker diarization pipelines. It separates doctor clinical questioning from patient symptom descriptions without requiring a headset.',
-      scientificMetric: '98.4% speaker separation accuracy in 65 dB ambient OPD noise.',
+      scientificMetric: 'Dual-channel acoustic separation tested in ambient OPD noise simulations (Prototype).',
       techSpec: 'WebAudio AudioWorkletNode • 16 kHz 16-bit Linear PCM • Frame size: 512 samples'
     },
     'multilingual_transcription': {

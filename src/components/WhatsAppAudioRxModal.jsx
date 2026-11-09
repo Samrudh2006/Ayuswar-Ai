@@ -1312,7 +1312,7 @@ Format strictly as JSON with keys "spokenNote" and "whatsappSummary".`;
                       <CheckCircle2 size={12} fill="#25D366" color="#ffffff" />
                     </div>
                     <div style={{ fontSize: '10px', color: '#A7F3D0' }}>
-                      Official ABDM Partner • Online
+                      ABDM FHIR R4 Prototype • Demo Channel
                     </div>
                   </div>
                 </div>
