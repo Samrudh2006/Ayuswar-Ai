@@ -1,4 +1,4 @@
-import { translate, formatLocalizedDate, formatLocalizedNumber, formatLocalizedCurrency, getLocalizedServerError } from '../i18n/index.js';
+import { translate, normalizeLocale, formatLocalizedDate, formatLocalizedNumber, formatLocalizedCurrency, getLocalizedServerError } from '../i18n/index.js';
 import React, { createContext, useContext, useState, useEffect, useCallback } from 'react';
 
 export const SUPPORTED_LANGUAGES = [
@@ -32,7 +32,7 @@ export const DEFAULT_PATIENT_PROFILE = {
   age: 58,
   gender: 'Female',
   genderLabel: 'Female',
-  language: 'Telugu (తెలుగు)',
+  language: 'English',
   abhaId: '91-4521-8932-1049',
   phone: '+91 98480 22338',
   village: 'Kurnool Rural',
@@ -42,17 +42,19 @@ export const DEFAULT_PATIENT_PROFILE = {
 const AppContext = createContext(null);
 
 export function AppProvider({ children }) {
-  // Shared persistent language selection — default English (en-IN), Telugu (te-IN) available
+  // Shared persistent language selection — default English (en-IN), Indic languages available
   const [selectedLanguage, setSelectedLanguageState] = useState(() => {
     try {
-      return localStorage.getItem('ayuswar_selected_language') || 'en-IN';
+      const saved = localStorage.getItem('ayuswar_selected_language');
+      return saved ? normalizeLocale(saved) : 'en-IN';
     } catch {
       return 'en-IN';
     }
   });
 
   const setSelectedLanguage = useCallback((langCode) => {
-    setSelectedLanguageState(langCode);
+    const valid = normalizeLocale(langCode);
+    setSelectedLanguageState(valid);
     try {
       localStorage.setItem('ayuswar_selected_language', langCode);
     } catch (e) {

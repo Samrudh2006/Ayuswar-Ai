@@ -57,8 +57,8 @@ export default function UnifiedAuthView({ defaultUserType = 'doctor' }) {
   // Sign Up Stepper: 1: Create Account | 2: Verify Contact | 3: Account Ready
   const [signupStep, setSignupStep] = useState(1);
 
-  // Role Type: 'doctor' | 'patient' | 'hospital'
-  const [userType, setUserType] = useState(defaultUserType);
+  // Role Type: 'doctor' | 'patient'
+  const [userType, setUserType] = useState(defaultUserType === 'patient' ? 'patient' : 'doctor');
 
   // Login Form State (Prefilled with authentic 1-tap demo credentials for frictionless access)
   const [identifier, setIdentifier] = useState(() => 
@@ -120,12 +120,9 @@ export default function UnifiedAuthView({ defaultUserType = 'doctor' }) {
     if (type === 'doctor') {
       setIdentifier('dr.priya@kurnoolphc.abdm.in');
       setPassword('DoctorDemo#2026');
-    } else if (type === 'patient') {
+    } else {
       setIdentifier('lakshmi.amma@91-8842-1920-5511');
       setPassword('PatientDemo#2026');
-    } else {
-      setIdentifier('phc.kurnool@abdm.gov.in');
-      setPassword('HospitalDemo#2026');
     }
   };
 
@@ -136,14 +133,10 @@ export default function UnifiedAuthView({ defaultUserType = 'doctor' }) {
       setIdentifier('dr.priya@kurnoolphc.abdm.in');
       setPassword('DoctorDemo#2026');
       setToastMessage('Loaded Demo Doctor (Dr. Priya Sharma, MD)');
-    } else if (role === 'patient') {
+    } else {
       setIdentifier('lakshmi.amma@91-8842-1920-5511');
       setPassword('PatientDemo#2026');
       setToastMessage('Loaded Demo Patient (Lakshmi Amma)');
-    } else {
-      setIdentifier('phc.kurnool@abdm.gov.in');
-      setPassword('HospitalDemo#2026');
-      setToastMessage('Loaded Demo Facility (Kurnool PHC #1402)');
     }
     setTimeout(() => setToastMessage(null), 2500);
   };
@@ -158,21 +151,9 @@ export default function UnifiedAuthView({ defaultUserType = 'doctor' }) {
         mobile: '+91 98480 22338',
         password: 'DoctorSafe@2026',
         confirmPassword: 'DoctorSafe@2026',
-        preferredLanguage: 'Telugu',
+        preferredLanguage: 'English',
         preferredTimezone: '(GMT+05:30) Asia/Kolkata',
         referralCode: 'GNANI-PHC-2026'
-      });
-    } else if (userType === 'hospital') {
-      setSignupForm({
-        fullName: 'Kurnool PHC Sub-Center #14',
-        licenseNumber: 'HFR-ABDM-884920',
-        email: 'subcenter14.kurnool@abdm.gov.in',
-        mobile: '+91 94401 55220',
-        password: 'HospitalSafe@2026',
-        confirmPassword: 'HospitalSafe@2026',
-        preferredLanguage: 'Telugu',
-        preferredTimezone: '(GMT+05:30) Asia/Kolkata',
-        referralCode: 'GNANI-HFR-2026'
       });
     } else {
       setSignupForm({
@@ -182,7 +163,7 @@ export default function UnifiedAuthView({ defaultUserType = 'doctor' }) {
         mobile: '+91 90000 00001',
         password: 'CitizenSafe@2026',
         confirmPassword: 'CitizenSafe@2026',
-        preferredLanguage: 'Telugu',
+        preferredLanguage: 'English',
         preferredTimezone: '(GMT+05:30) Asia/Kolkata',
         referralCode: 'AYUSWAR-CARE'
       });
@@ -206,7 +187,7 @@ export default function UnifiedAuthView({ defaultUserType = 'doctor' }) {
     }
     setIsLoading(true);
 
-    if (userType === 'doctor' || userType === 'hospital') {
+    if (userType === 'doctor') {
       const doctorObj = DOCTOR_REGISTRY.pulmonology || {
         id: 'doc_priya',
         doctorName: 'Dr. Priya Sharma, MD',
@@ -285,12 +266,12 @@ export default function UnifiedAuthView({ defaultUserType = 'doctor' }) {
 
   // Sign-Up Step 3 Complete -> Enter Role Dashboard
   const handleCompleteRegistration = () => {
-    if (userType === 'doctor' || userType === 'hospital') {
+    if (userType === 'doctor') {
       setCurrentDoctor({
         id: 'doc_new',
         doctorName: signupForm.fullName || 'Dr. Ananya Rao',
-        specialty: userType === 'hospital' ? 'Hospital Medical Superintendent' : 'General Medicine & OPD',
-        facility: userType === 'hospital' ? (signupForm.fullName || 'Kurnool PHC Facility') : 'Kurnool District PHC Facility #1402',
+        specialty: 'General Medicine & OPD',
+        facility: 'Kurnool District PHC Facility #1402',
         experience: '8 years',
         hprId: signupForm.licenseNumber || 'dr.ananya@hpr.abdm',
         avatar: '/assets/dr_ananya_avatar.jpg'
@@ -319,7 +300,7 @@ export default function UnifiedAuthView({ defaultUserType = 'doctor' }) {
     setTimeout(() => {
       setIsLoading(false);
       setToastMessage(null);
-      if (userType === 'doctor' || userType === 'hospital') {
+      if (userType === 'doctor') {
         setCurrentDoctor(DOCTOR_REGISTRY.pulmonology);
         navigate('/doctor-portal');
       } else {
@@ -946,7 +927,7 @@ export default function UnifiedAuthView({ defaultUserType = 'doctor' }) {
                   <label style={{ display: 'block', fontSize: '12px', fontWeight: 700, color: '#1E293B', marginBottom: '8px' }}>
                     Account Type <span style={{ color: '#DC2626' }}>*</span>
                   </label>
-                  <div style={{ display: 'grid', gridTemplateColumns: 'repeat(3, 1fr)', gap: '10px' }}>
+                  <div style={{ display: 'grid', gridTemplateColumns: 'repeat(2, 1fr)', gap: '12px' }}>
                     {/* Role 1: Doctor */}
                     <button
                       type="button"
@@ -992,29 +973,6 @@ export default function UnifiedAuthView({ defaultUserType = 'doctor' }) {
                         Patient /<br />Caregiver
                       </div>
                     </button>
-
-                    {/* Role 3: Hospital */}
-                    <button
-                      type="button"
-                      onClick={() => handleUserTypeChange('hospital')}
-                      style={{
-                        padding: '12px 10px',
-                        borderRadius: '10px',
-                        border: userType === 'hospital' ? '2px solid #0F4C5C' : '1.5px solid #D0DFE2',
-                        background: userType === 'hospital' ? '#F0FDFA' : '#FFFFFF',
-                        display: 'flex',
-                        flexDirection: 'column',
-                        alignItems: 'center',
-                        gap: '6px',
-                        cursor: 'pointer',
-                        transition: 'all 150ms ease'
-                      }}
-                    >
-                      <Building2 size={22} color={userType === 'hospital' ? '#0F4C5C' : '#698892'} />
-                      <div style={{ fontSize: '11.5px', fontWeight: 750, color: userType === 'hospital' ? '#0F4C5C' : '#2C4A52', textAlign: 'center', lineHeight: 1.25 }}>
-                        Hospital /<br />Health Centre
-                      </div>
-                    </button>
                   </div>
                 </div>
 
@@ -1039,7 +997,7 @@ export default function UnifiedAuthView({ defaultUserType = 'doctor' }) {
                           data-lpignore="true"
                           value={signupForm.fullName}
                           onChange={(e) => setSignupForm({ ...signupForm, fullName: e.target.value })}
-                          placeholder={userType === 'doctor' ? 'e.g. Dr. Ananya Rao' : (userType === 'hospital' ? 'e.g. Kurnool PHC Facility' : 'e.g. Lakshmi Amma')}
+                          placeholder={userType === 'doctor' ? 'e.g. Dr. Ananya Rao' : 'e.g. Lakshmi Amma'}
                           style={{
                             width: '100%',
                             padding: '10px 12px 10px 36px',
@@ -1061,7 +1019,7 @@ export default function UnifiedAuthView({ defaultUserType = 'doctor' }) {
 
                     <div>
                       <label style={{ display: 'block', fontSize: '11.5px', fontWeight: 700, color: '#2C4A52', marginBottom: '5px' }}>
-                        {userType === 'doctor' ? 'Medical Council / License' : (userType === 'hospital' ? 'Facility Registry (HFR) ID' : 'ABHA Number / Mobile')} <span style={{ color: '#DC2626' }}>*</span>
+                        {userType === 'doctor' ? 'Medical Council / License' : 'ABHA Number / Mobile'} <span style={{ color: '#DC2626' }}>*</span>
                       </label>
                       <div style={{ position: 'relative' }}>
                         <input
@@ -1071,7 +1029,7 @@ export default function UnifiedAuthView({ defaultUserType = 'doctor' }) {
                           data-lpignore="true"
                           value={signupForm.licenseNumber}
                           onChange={(e) => setSignupForm({ ...signupForm, licenseNumber: e.target.value })}
-                          placeholder={userType === 'doctor' ? 'e.g. APMC-2018-88421' : (userType === 'hospital' ? 'e.g. HFR-ABDM-104928' : 'e.g. 91-8842-1920-5511')}
+                          placeholder={userType === 'doctor' ? 'e.g. APMC-2018-88421' : 'e.g. 91-8842-1920-5511'}
                           style={{
                             width: '100%',
                             padding: '10px 12px 10px 36px',
@@ -1635,14 +1593,14 @@ export default function UnifiedAuthView({ defaultUserType = 'doctor' }) {
                         alignItems: 'center',
                         justifyContent: 'center'
                       }}>
-                        {userType === 'doctor' ? <Stethoscope size={18} /> : userType === 'hospital' ? <Building2 size={18} /> : <User size={18} />}
+                        {userType === 'doctor' ? <Stethoscope size={18} /> : <User size={18} />}
                       </div>
                       <div>
                         <div style={{ fontSize: '13px', fontWeight: 800, color: '#081C24' }}>
                           {signupForm.fullName || (userType === 'doctor' ? 'Dr. Ananya Rao' : 'Lakshmi Amma')}
                         </div>
                         <div style={{ fontSize: '11px', color: '#698892' }}>
-                          {userType === 'doctor' ? 'Clinical Lead' : (userType === 'hospital' ? 'Facility Command' : 'Citizen Health Profile')}
+                          {userType === 'doctor' ? 'Clinical Lead' : 'Citizen Health Profile'}
                         </div>
                       </div>
                     </div>
@@ -1661,7 +1619,7 @@ export default function UnifiedAuthView({ defaultUserType = 'doctor' }) {
 
                   <div style={{ display: 'grid', gridTemplateColumns: '1fr 1fr', gap: '10px', fontSize: '12px' }}>
                     <div>
-                      <span style={{ color: '#698892' }}>{userType === 'doctor' ? 'HPR License:' : (userType === 'hospital' ? 'HFR Facility:' : 'ABHA Number:')}</span>
+                      <span style={{ color: '#698892' }}>{userType === 'doctor' ? 'HPR License:' : 'ABHA Number:'}</span>
                       <div style={{ fontWeight: 750, color: '#081C24' }}>{signupForm.licenseNumber || (userType === 'doctor' ? 'APMC-2024-91823' : '91-8842-1920-5511')}</div>
                     </div>
                     <div>
@@ -1675,7 +1633,7 @@ export default function UnifiedAuthView({ defaultUserType = 'doctor' }) {
                     <div>
                       <span style={{ color: '#698892' }}>Designated Workspace:</span>
                       <div style={{ fontWeight: 750, color: '#0F4C5C' }}>
-                        {userType === 'doctor' ? 'Doctor Clinical Console' : (userType === 'hospital' ? 'Hospital Command Center' : 'Patient Health Locker')}
+                        {userType === 'doctor' ? 'Doctor Clinical Console' : 'Patient Health Locker'}
                       </div>
                     </div>
                   </div>
@@ -1707,9 +1665,7 @@ export default function UnifiedAuthView({ defaultUserType = 'doctor' }) {
                   <span>
                     {userType === 'doctor' 
                       ? 'Enter Clinical OPD Workspace' 
-                      : (userType === 'hospital' 
-                        ? 'Enter Hospital Operations Dashboard' 
-                        : 'Enter Patient Health Locker')}
+                      : 'Enter Patient Health Locker'}
                   </span>
                   <ArrowRight size={18} />
                 </button>
@@ -1854,28 +1810,6 @@ export default function UnifiedAuthView({ defaultUserType = 'doctor' }) {
                 >
                   👤 Demo Patient
                 </button>
-                <button
-                  type="button"
-                  onClick={() => handleFillDemoAccount('hospital')}
-                  style={{
-                    padding: '9px 12px',
-                    borderRadius: '8px',
-                    border: userType === 'hospital' && identifier ? '2px solid #0F4C5C' : '1.5px solid #D0DFE2',
-                    background: userType === 'hospital' && identifier ? '#E6F7F8' : '#FFFFFF',
-                    color: '#081C24',
-                    fontSize: '12.5px',
-                    fontWeight: 750,
-                    cursor: 'pointer',
-                    display: 'flex',
-                    alignItems: 'center',
-                    justifyContent: 'center',
-                    gap: '6px',
-                    boxShadow: userType === 'hospital' && identifier ? '0 2px 6px rgba(0, 0, 0, 0.14)' : 'none',
-                    transition: 'all 150ms ease'
-                  }}
-                >
-                  🏥 Demo Facility
-                </button>
               </div>
             </div>
 
@@ -1906,10 +1840,9 @@ export default function UnifiedAuthView({ defaultUserType = 'doctor' }) {
                   >
                     <option value="doctor">Doctor / Clinical Healthcare Lead</option>
                     <option value="patient">Citizen / Patient (ABHA Health Locker)</option>
-                    <option value="hospital">Hospital / Rural Health Centre Command</option>
                   </select>
                   <div style={{ position: 'absolute', left: '14px', top: '13px', pointerEvents: 'none', color: '#0F4C5C' }}>
-                    {userType === 'doctor' ? <Stethoscope size={19} /> : userType === 'hospital' ? <Building2 size={19} /> : <User size={19} />}
+                    {userType === 'doctor' ? <Stethoscope size={19} /> : <User size={19} />}
                   </div>
                   <div style={{ position: 'absolute', right: '14px', top: '15px', pointerEvents: 'none', color: '#698892' }}>
                     <ChevronDown size={16} />
@@ -1930,7 +1863,7 @@ export default function UnifiedAuthView({ defaultUserType = 'doctor' }) {
                     data-lpignore="true"
                     value={identifier}
                     onChange={(e) => setIdentifier(e.target.value)}
-                    placeholder={userType === 'doctor' ? 'e.g. dr.priya@kurnoolphc.abdm.in' : (userType === 'hospital' ? 'e.g. phc.kurnool@abdm.gov.in' : 'e.g. lakshmi.amma@91-8842-1920-5511')}
+                    placeholder={userType === 'doctor' ? 'e.g. dr.priya@kurnoolphc.abdm.in' : 'e.g. lakshmi.amma@91-8842-1920-5511'}
                     style={{
                       width: '100%',
                       padding: '12px 16px 12px 44px',
@@ -2055,9 +1988,7 @@ export default function UnifiedAuthView({ defaultUserType = 'doctor' }) {
                     ? 'Authenticating...' 
                     : (userType === 'doctor' 
                       ? 'Login to Clinical OPD Workspace' 
-                      : userType === 'hospital' 
-                        ? 'Login to Hospital Operations' 
-                        : 'Login to Patient Health Locker')}
+                      : 'Login to Patient Health Locker')}
                 </span>
                 <ArrowRight size={18} />
               </button>

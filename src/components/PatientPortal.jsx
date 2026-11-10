@@ -221,7 +221,7 @@ export default function PatientPortal({
     'English': 'en-IN'
   };
 
-  const selectedLanguage = LANG_TO_NAME[appLang] || 'Telugu';
+  const selectedLanguage = LANG_TO_NAME[appLang] || 'English';
   const setSelectedLanguage = (val) => {
     const code = NAME_TO_LANG[val] || val;
     if (setAppLang) setAppLang(code);
@@ -663,9 +663,6 @@ export default function PatientPortal({
     }
     if (patientProfile?.reportsList) {
       setReportsList(patientProfile.reportsList);
-    }
-    if (patientProfile?.language) {
-      setSelectedLanguage(patientProfile.language);
     }
     if (patientProfile?.assignedDoctor?.doctorName) {
       setNewReportDoctor(patientProfile.assignedDoctor.doctorName);

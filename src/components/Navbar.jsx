@@ -367,7 +367,7 @@ export default function Navbar({
               style={navItemStyle(isTechActive)}
               aria-current={isTechActive ? 'page' : undefined}
             >
-              Technology
+              {t ? t('nav.technology') : 'Technology'}
             </Link>
 
             {/* Clinical Impact / Benchmarks */}
@@ -378,7 +378,7 @@ export default function Navbar({
               style={navItemStyle(isImpactActive)}
               aria-current={isImpactActive ? 'page' : undefined}
             >
-              Clinical Impact
+              {t ? t('nav.clinicalImpact') : 'Clinical Impact'}
             </Link>
 
             {/* Resources Dropdown */}
@@ -577,7 +577,7 @@ export default function Navbar({
                 aria-haspopup="true"
                 title="Login to Doctor OPD Workspace or Patient ABHA Portal"
               >
-                <span>{doctorProfile ? 'Doctor (Active)' : (patientProfile ? 'Patient (Active)' : 'Login')}</span>
+                <span>{doctorProfile ? (t ? t('nav.doctorActive') : 'Doctor (Active)') : (patientProfile ? (t ? t('nav.patientActive') : 'Patient (Active)') : (t ? t('nav.login') : 'Login'))}</span>
                 <ChevronDown size={12} style={{ transform: loginOpen ? 'rotate(180deg)' : 'none', transition: 'transform 0.15s ease' }} />
               </button>
 
@@ -600,7 +600,7 @@ export default function Navbar({
                   >
                     <Stethoscope size={16} color="#0F4C5C" style={{ flexShrink: 0 }} />
                     <div>
-                      <div style={{ fontWeight: 650, color: '#091E26' }}>Doctor Login</div>
+                      <div style={{ fontWeight: 650, color: '#091E26' }}>{t ? t('nav.doctorLogin') : 'Doctor Login'}</div>
                       <div style={{ fontSize: '0.72rem', color: '#698892' }}>Clinical OPD workspace</div>
                     </div>
                   </button>
@@ -622,7 +622,7 @@ export default function Navbar({
                   >
                     <Users size={16} color="#0F4C5C" style={{ flexShrink: 0 }} />
                     <div>
-                      <div style={{ fontWeight: 650, color: '#091E26' }}>Patient Login</div>
+                      <div style={{ fontWeight: 650, color: '#091E26' }}>{t ? t('nav.patientLogin') : 'Patient Login'}</div>
                       <div style={{ fontSize: '0.72rem', color: '#698892' }}>ABHA Citizen Portal</div>
                     </div>
                   </button>

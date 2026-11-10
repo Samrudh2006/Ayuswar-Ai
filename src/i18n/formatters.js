@@ -9,9 +9,16 @@ import { TRANSLATIONS } from './translations.js';
  * Maps standard BCP 47 language tags
  */
 export function normalizeLocale(locale) {
-  if (!locale) return 'en-IN';
+  if (!locale || typeof locale !== 'string') return 'en-IN';
   if (TRANSLATIONS[locale]) return locale;
-  const prefix = locale.split('-')[0].toLowerCase();
+  const lower = locale.toLowerCase().trim();
+  if (lower.startsWith('te') || lower.includes('telugu') || lower.includes('తెలుగు')) return 'te-IN';
+  if (lower.startsWith('hi') || lower.includes('hindi') || lower.includes('हिन्दी') || lower.includes('हिंदी')) return 'hi-IN';
+  if (lower.startsWith('ta') || lower.includes('tamil') || lower.includes('தமிழ்')) return 'ta-IN';
+  if (lower.startsWith('kn') || lower.includes('kannada') || lower.includes('ಕನ್ನಡ')) return 'kn-IN';
+  if (lower.startsWith('mr') || lower.includes('marathi') || lower.includes('मराठी')) return 'mr-IN';
+  if (lower.startsWith('en') || lower.includes('english')) return 'en-IN';
+  const prefix = lower.split('-')[0];
   const match = Object.keys(TRANSLATIONS).find(k => k.startsWith(prefix));
   return match || 'en-IN';
 }

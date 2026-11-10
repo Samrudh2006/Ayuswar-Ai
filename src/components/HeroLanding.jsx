@@ -294,11 +294,11 @@ export default function HeroLanding({
   }, [trustDomainMode, isGovAutoPaused]);
 
   const features = [
-    { id: 0, title: 'Ambient Voice Listening', icon: Mic, desc: 'Dual-speaker ambient capture with speaker diarization in chaotic OPDs' },
-    { id: 1, title: 'Multilingual Transcription', icon: Languages, desc: 'Gnani Indic Voice Integration (Prisma ASR + Timbre TTS). Multilingual transcription in Telugu, Hindi, Tenglish' },
-    { id: 2, title: 'Acoustic Biomarkers', icon: Activity, desc: 'Real-time DSP extraction of wheeze, cough spectral index & respiratory strain' },
-    { id: 3, title: 'Prescription Scanner', icon: Scan, desc: 'In-browser optical inspection of physical medicine blister strips & paper Rx via Tesseract OCR' },
-    { id: 4, title: 'Regional Voice Instructions', icon: Volume2, desc: 'Gnani Timbre voice synthesis converting clinical dosage regimens into patient regional dialects' }
+    { id: 0, title: t ? t('landing.featAmbient') : 'Ambient Voice Listening', icon: Mic, desc: 'Dual-speaker ambient capture with speaker diarization in chaotic OPDs' },
+    { id: 1, title: t ? t('landing.featTranscription') : 'Multilingual Transcription', icon: Languages, desc: 'Gnani Indic Voice Integration (Prisma ASR + Timbre TTS). Multilingual transcription in Telugu, Hindi, Tenglish' },
+    { id: 2, title: t ? t('landing.featBiomarkers') : 'Acoustic Biomarkers', icon: Activity, desc: 'Real-time DSP extraction of wheeze, cough spectral index & respiratory strain' },
+    { id: 3, title: t ? t('landing.featScanner') : 'Prescription Scanner', icon: Scan, desc: 'In-browser optical inspection of physical medicine blister strips & paper Rx via Tesseract OCR' },
+    { id: 4, title: t ? t('landing.featVoiceInstructions') : 'Regional Voice Instructions', icon: Volume2, desc: 'Gnani Timbre voice synthesis converting clinical dosage regimens into patient regional dialects' }
   ];
 
   const indicLanguages = [
@@ -891,7 +891,7 @@ export default function HeroLanding({
                 title="Watch 2-Minute End-to-End Clinical Journey"
               >
                 <span style={{ width: '8px', height: '8px', borderRadius: '50%', background: '#FEF08A', boxShadow: 'none' }}></span>
-                <span>2-Min Live Clinical Walkthrough</span>
+                <span>{t ? t('landing.walkthroughBtn') : '2-Min Live Clinical Walkthrough'}</span>
               </button>
 
               <button
@@ -917,7 +917,7 @@ export default function HeroLanding({
                 title="Launch Vocal Biomarker & Acoustic Signal Lab"
               >
                 
-                <span>Vocal Biomarker AI Lab</span>
+                <span>{t ? t('landing.vocalLabBtn') : 'Vocal Biomarker AI Lab'}</span>
                 <span style={{ fontSize: '10px', background: '#D4AF37', color: '#081C24', padding: '1px 6px', borderRadius: '10px', fontWeight: 900 }}>DEMO</span>
               </button>
 
@@ -952,7 +952,7 @@ export default function HeroLanding({
                 title="Install AyuSwar AI PWA (Progressive Web App) on your device"
               >
                 
-                <span>Install PWA App</span>
+                <span>{t ? t('landing.installPwaBtn') : 'Install PWA App'}</span>
                 <span style={{ fontSize: '10px', background: 'rgba(0, 0, 0, 0.08)', color: '#0F4C5C', padding: '1px 6px', borderRadius: '10px', fontWeight: 900 }}>FAST</span>
               </button>
             </div>
@@ -1142,10 +1142,10 @@ export default function HeroLanding({
         <div style={{ textAlign: 'left', maxWidth: '780px', margin: '0 0 28px 0' }}>
           
           <h2 style={{ fontSize: '34px', color: '#081C24', marginBottom: '12px' }}>
-            Why Indian Healthcare Cannot Rely on Typing or English
+            {t ? t('landing.sec2Title') : 'Why Indian Healthcare Cannot Rely on Typing or English'}
           </h2>
           <p style={{ fontSize: '15px', color: '#5A7184', lineHeight: 1.55 }}>
-            In primary health centers across rural India, doctors are overwhelmed by patient volume while citizens are locked out of their own medical records by language and literacy barriers.
+            {t ? t('landing.sec2Subtitle') : 'In primary health centers across rural India, doctors are overwhelmed by patient volume while citizens are locked out of their own medical records by language and literacy barriers.'}
           </p>
 
 
@@ -1293,10 +1293,10 @@ export default function HeroLanding({
           <div style={{ textAlign: 'left', maxWidth: '780px', margin: '0 0 30px 0' }}>
             
             <h2 style={{ fontSize: '34px', color: '#081C24', marginBottom: '10px' }}>
-              From Ambient Doctor-Patient Spoken Words to Color-Coded Audio-Rx
+              {t ? t('landing.sec3Title') : 'From Ambient Doctor-Patient Spoken Words to Color-Coded Audio-Rx'}
             </h2>
             <p style={{ fontSize: '15px', color: '#5A7184', lineHeight: 1.55 }}>
-              A zero-touch voice engine with Gnani voice integration (Prisma ASR + Timbre TTS), operating synchronously in the background without altering clinical workflow.
+              {t ? t('landing.sec3Subtitle') : 'A zero-touch voice engine with Gnani voice integration (Prisma ASR + Timbre TTS), operating synchronously in the background without altering clinical workflow.'}
             </p>
           </div>
 
@@ -1329,10 +1329,10 @@ export default function HeroLanding({
                   </div>
                 <div>
                   <div style={{ fontSize: '11px', fontWeight: 800, textTransform: 'uppercase', letterSpacing: '1px', color: '#D4AF37' }}>
-                    Closed-Loop Neural Bus Architecture
+                    {t ? t('landing.sec3Badge') : 'Closed-Loop Neural Bus Architecture'}
                   </div>
                   <div style={{ fontSize: '18px', fontWeight: 800, color: '#F8FAFC' }}>
-                    Physical Signal Flow: Acoustic Ingestion → DSP → Semantic Chip → Spoken Rx
+                    {t ? t('landing.sec3Flow') : 'Physical Signal Flow: Acoustic Ingestion → DSP → Semantic Chip → Spoken Rx'}
                   </div>
                 </div>
               </div>
@@ -1395,10 +1395,10 @@ export default function HeroLanding({
                   16 kHz DSP Waveform
                 </span>
                 {[
-                  { id: 0, label: '1. Ambient Mic' },
-                  { id: 1, label: '2. Neural Diarization' },
-                  { id: 2, label: '3. FHIR R4 Bundling' },
-                  { id: 3, label: '4. Doctor Verified' }
+                  { id: 0, label: t ? t('landing.step1') : '1. Ambient Mic' },
+                  { id: 1, label: t ? t('landing.step2') : '2. Neural Diarization' },
+                  { id: 2, label: t ? t('landing.step3') : '3. FHIR R4 Bundling' },
+                  { id: 3, label: t ? t('landing.step4') : '4. Doctor Verified' }
                 ].map((s) => {
                   const isCur = circuitNodeIndex === s.id;
                   return (
