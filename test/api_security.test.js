@@ -106,6 +106,44 @@ console.log('--- RUNNING PHASE 1: API BOUNDARY SECURITY VERIFICATION TESTS ---')
   console.log('✓ Test 5 Passed: [Static Contract] Client UI and localStorage verified free of API key storage.');
 }
 
+// Test 6: Zero Provider Secrets in Client Source and Built Bundles
+{
+  const clientSrcDir = 'src';
+  const walkDir = (dir) => {
+    let files = [];
+    for (const item of fs.readdirSync(dir, { withFileTypes: true })) {
+      const fullPath = `${dir}/${item.name}`;
+      if (item.isDirectory()) {
+        files = files.concat(walkDir(fullPath));
+      } else if (/\.(jsx?|tsx?|html)$/.test(item.name)) {
+        files.push(fullPath);
+      }
+    }
+    return files;
+  };
+
+  const clientFiles = walkDir(clientSrcDir);
+  for (const f of clientFiles) {
+    const content = fs.readFileSync(f, 'utf8');
+    assert.strictEqual(/gsk_[a-zA-Z0-9]{20,}/.test(content), false, `Client file ${f} must not contain Groq secret key`);
+    assert.strictEqual(/vach_[a-zA-Z0-9_]{30,}/.test(content), false, `Client file ${f} must not contain Gnani secret key`);
+    assert.strictEqual(content.includes('process.env.GROQ_API_KEY'), false, `Client file ${f} must not access process.env.GROQ_API_KEY directly`);
+    assert.strictEqual(content.includes('process.env.GNANI_API_KEY'), false, `Client file ${f} must not access process.env.GNANI_API_KEY directly`);
+  }
+
+  // Also verify dist assets if built
+  if (fs.existsSync('dist/assets')) {
+    const distFiles = fs.readdirSync('dist/assets').filter(n => n.endsWith('.js'));
+    for (const df of distFiles) {
+      const distContent = fs.readFileSync(`dist/assets/${df}`, 'utf8');
+      assert.strictEqual(/gsk_[a-zA-Z0-9]{20,}/.test(distContent), false, `Built bundle dist/assets/${df} must not leak Groq secret token`);
+      assert.strictEqual(/vach_[a-zA-Z0-9_]{30,}/.test(distContent), false, `Built bundle dist/assets/${df} must not leak Gnani secret token`);
+    }
+  }
+
+  console.log('✓ Test 6 Passed: [Security Audit] Zero provider secrets or server credentials present in client source or built bundle.');
+}
+
 console.log('======================================================================');
-console.log('ALL 5 PHASE 1 API BOUNDARY SECURITY TESTS PASSED! 🎉');
+console.log('ALL 6 PHASE 1 API BOUNDARY SECURITY TESTS PASSED! 🎉');
 console.log('======================================================================');
