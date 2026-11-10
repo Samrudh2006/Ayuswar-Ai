@@ -1,3 +1,4 @@
+import { translate, formatLocalizedDate, formatLocalizedNumber, formatLocalizedCurrency, getLocalizedServerError } from '../i18n/index.js';
 import React, { createContext, useContext, useState, useEffect, useCallback } from 'react';
 
 export const SUPPORTED_LANGUAGES = [
@@ -186,8 +187,41 @@ export function AppProvider({ children }) {
     }
   }, [isDemoMode]);
 
+  // Keep document html lang synchronized with selectedLanguage
+  useEffect(() => {
+    if (typeof document !== 'undefined') {
+      document.documentElement.lang = selectedLanguage;
+      document.documentElement.dir = 'ltr';
+    }
+  }, [selectedLanguage]);
+
+  const t = useCallback((key, params) => {
+    return translate(key, selectedLanguage, params);
+  }, [selectedLanguage]);
+
+  const formatDate = useCallback((date, options) => {
+    return formatLocalizedDate(date, selectedLanguage, options);
+  }, [selectedLanguage]);
+
+  const formatNumber = useCallback((num, options) => {
+    return formatLocalizedNumber(num, selectedLanguage, options);
+  }, [selectedLanguage]);
+
+  const formatCurrency = useCallback((amount) => {
+    return formatLocalizedCurrency(amount, selectedLanguage);
+  }, [selectedLanguage]);
+
+  const getServerError = useCallback((codeOrStatus) => {
+    return getLocalizedServerError(codeOrStatus, selectedLanguage);
+  }, [selectedLanguage]);
+
   const value = {
     selectedLanguage,
+    t,
+    formatDate,
+    formatNumber,
+    formatCurrency,
+    getServerError,
     setSelectedLanguage,
     isDemoMode,
     toggleDemoMode,
@@ -221,4 +255,9 @@ export function useApp() {
     throw new Error('useApp must be used within an AppProvider');
   }
   return context;
+}
+
+export function useTranslation() {
+  const { t, selectedLanguage, formatDate, formatNumber, formatCurrency, getServerError } = useApp();
+  return { t, locale: selectedLanguage, formatDate, formatNumber, formatCurrency, getServerError };
 }

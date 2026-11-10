@@ -825,6 +825,28 @@ export default function SanjivaniEmergencyModal({ isOpen, onClose }) {
               <span>{isCopilotOpen ? 'Close Copilot' : '🚨 108 AI Copilot'}</span>
             </button>
 
+            <Link
+              to="/emergency"
+              onClick={onClose}
+              style={{
+                background: '#0B172E',
+                border: '1px solid #1E3B68',
+                color: '#38BDF8',
+                padding: '5px 10px',
+                borderRadius: '8px',
+                textDecoration: 'none',
+                display: 'inline-flex',
+                alignItems: 'center',
+                gap: '5px',
+                fontSize: '10.5px',
+                fontWeight: 700
+              }}
+              title="Open Standalone Emergency GIS & Clinical Triage View"
+            >
+              <Navigation size={12} />
+              <span>GIS & Triage View</span>
+            </Link>
+
             <button
               className="sanjivani-audit-btn"
               onClick={() => setShowAuditTrail(!showAuditTrail)}

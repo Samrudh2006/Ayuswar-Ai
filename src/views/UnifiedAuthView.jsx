@@ -27,7 +27,7 @@ import {
   KeyRound, 
   RotateCcw 
 } from 'lucide-react';
-import { useApp } from '../context/AppContext';
+import { useApp, SUPPORTED_LANGUAGES } from '../context/AppContext';
 import { DOCTOR_REGISTRY } from '../data/clinicalRegistry';
 import { DEMO_PATIENTS } from '../data/demoData';
 
@@ -49,7 +49,7 @@ import { DEMO_PATIENTS } from '../data/demoData';
  */
 export default function UnifiedAuthView({ defaultUserType = 'doctor' }) {
   const navigate = useNavigate();
-  const { setCurrentDoctor, setCurrentPatient } = useApp();
+  const { setCurrentDoctor, setCurrentPatient, selectedLanguage, setSelectedLanguage, t } = useApp();
 
   // Mode: 'login' | 'signup'
   const [authMode, setAuthMode] = useState('login');
@@ -194,6 +194,16 @@ export default function UnifiedAuthView({ defaultUserType = 'doctor' }) {
   // Submit Login Handler with Role-Aware Redirection
   const handleLoginSubmit = (e) => {
     e?.preventDefault();
+    if (!identifier || !identifier.trim()) {
+      setToastMessage(userType === 'doctor' ? (t ? t('auth.errHprRequired') : 'Please enter a valid HPR ID') : (t ? t('auth.errAbhaRequired') : 'Please enter a valid ABHA ID'));
+      setTimeout(() => setToastMessage(null), 3000);
+      return;
+    }
+    if (!password || !password.trim()) {
+      setToastMessage(t ? t('auth.errPinRequired') : 'Please enter your password or security PIN');
+      setTimeout(() => setToastMessage(null), 3000);
+      return;
+    }
     setIsLoading(true);
 
     if (userType === 'doctor' || userType === 'hospital') {
@@ -675,10 +685,43 @@ export default function UnifiedAuthView({ defaultUserType = 'doctor' }) {
             )}
           </div>
 
-          {/* Highlighted Back to Home Button */}
-          <button
-            type="button"
-            onClick={() => navigate('/')}
+          <div style={{ display: 'flex', alignItems: 'center', gap: '8px' }}>
+            <div style={{
+              display: 'inline-flex',
+              alignItems: 'center',
+              gap: '6px',
+              padding: '6px 12px',
+              borderRadius: '24px',
+              border: '1.5px solid #0D9488',
+              background: '#F0FDFA'
+            }}>
+              <Globe size={14} color="#0D9488" />
+              <select
+                value={selectedLanguage}
+                onChange={(e) => setSelectedLanguage(e.target.value)}
+                aria-label="Select Interface Language"
+                style={{
+                  background: 'transparent',
+                  border: 'none',
+                  fontSize: '12px',
+                  fontWeight: 750,
+                  color: '#0F766E',
+                  cursor: 'pointer',
+                  outline: 'none'
+                }}
+              >
+                {SUPPORTED_LANGUAGES.map((l) => (
+                  <option key={l.code} value={l.code}>
+                    {l.vernacular} ({l.label})
+                  </option>
+                ))}
+              </select>
+            </div>
+
+            {/* Highlighted Back to Home Button */}
+            <button
+              type="button"
+              onClick={() => navigate('/')}
             style={{
               display: 'inline-flex',
               alignItems: 'center',
@@ -699,6 +742,7 @@ export default function UnifiedAuthView({ defaultUserType = 'doctor' }) {
             <span>Back to Home</span>
             <ArrowRight size={14} color="#5EEAD4" />
           </button>
+          </div>
         </div>
 
         {/* Center Form Container - Generous width eliminating side whitespace */}

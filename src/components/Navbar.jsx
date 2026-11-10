@@ -36,6 +36,7 @@ export default function Navbar({
   const {
     selectedLanguage,
     setSelectedLanguage,
+    t,
     isDemoMode,
     toggleDemoMode,
     doctorProfile,
@@ -269,7 +270,7 @@ export default function Navbar({
               style={navItemStyle(currentPath === '/')}
               aria-current={currentPath === '/' ? 'page' : undefined}
             >
-              Home
+              {t ? t('nav.home') : 'Home'}
             </Link>
 
             {/* Solutions Dropdown */}
@@ -288,7 +289,7 @@ export default function Navbar({
                 aria-haspopup="true"
                 aria-current={isSolutionsActive ? 'true' : undefined}
               >
-                <span>Solutions</span>
+                <span>{t ? t('nav.solutions') : 'Solutions'}</span>
                 <ChevronDown size={14} style={{ transform: solutionsOpen ? 'rotate(180deg)' : 'none', transition: 'transform 0.15s ease' }} />
               </button>
 
@@ -304,8 +305,8 @@ export default function Navbar({
                   >
                     <Stethoscope size={17} color="#0e7490" style={{ flexShrink: 0, marginTop: 2 }} />
                     <div>
-                      <div style={{ fontWeight: 650, color: '#091E26', whiteSpace: 'nowrap' }}>OPD Ambient Scribe</div>
-                      <div style={{ fontSize: '0.75rem', color: '#698892', marginTop: 1 }}>Vernacular consultation drafting</div>
+                      <div style={{ fontWeight: 650, color: '#091E26', whiteSpace: 'nowrap' }}>{t ? t('nav.opdScribe') : 'OPD Ambient Scribe'}</div>
+                      <div style={{ fontSize: '0.75rem', color: '#698892', marginTop: 1 }}>{t ? t('nav.opdScribeDesc') : 'Vernacular consultation drafting'}</div>
                     </div>
                   </Link>
 
@@ -319,8 +320,8 @@ export default function Navbar({
                   >
                     <Scan size={17} color="#0e7490" style={{ flexShrink: 0, marginTop: 2 }} />
                     <div>
-                      <div style={{ fontWeight: 650, color: '#091E26', whiteSpace: 'nowrap' }}>Blister Strip Scanner</div>
-                      <div style={{ fontSize: '0.75rem', color: '#698892', marginTop: 1 }}>OCR & PMBJP generic pricing</div>
+                      <div style={{ fontWeight: 650, color: '#091E26', whiteSpace: 'nowrap' }}>{t ? t('nav.scanner') : 'Blister Strip Scanner'}</div>
+                      <div style={{ fontSize: '0.75rem', color: '#698892', marginTop: 1 }}>{t ? t('nav.scannerDesc') : 'OCR & PMBJP generic pricing'}</div>
                     </div>
                   </Link>
 
@@ -334,8 +335,8 @@ export default function Navbar({
                   >
                     <Volume2 size={17} color="#0e7490" style={{ flexShrink: 0, marginTop: 2 }} />
                     <div>
-                      <div style={{ fontWeight: 650, color: '#091E26', whiteSpace: 'nowrap' }}>Vernacular Audio-Rx Studio</div>
-                      <div style={{ fontSize: '0.75rem', color: '#698892', marginTop: 1 }}>Spoken dosage instructions</div>
+                      <div style={{ fontWeight: 650, color: '#091E26', whiteSpace: 'nowrap' }}>{t ? t('nav.audioRx') : 'Vernacular Audio-Rx Studio'}</div>
+                      <div style={{ fontSize: '0.75rem', color: '#698892', marginTop: 1 }}>{t ? t('nav.audioRxDesc') : 'Spoken dosage instructions'}</div>
                     </div>
                   </Link>
 
@@ -349,31 +350,11 @@ export default function Navbar({
                   >
                     <Activity size={17} color="#0e7490" style={{ flexShrink: 0, marginTop: 2 }} />
                     <div>
-                      <div style={{ fontWeight: 650, color: '#091E26', whiteSpace: 'nowrap' }}>Acoustic Biomarker Lab</div>
-                      <div style={{ fontSize: '0.75rem', color: '#698892', marginTop: 1 }}>Non-diagnostic audio DSP features</div>
+                      <div style={{ fontWeight: 650, color: '#091E26', whiteSpace: 'nowrap' }}>{t ? t('nav.acousticLab') : 'Acoustic Biomarker Lab'}</div>
+                      <div style={{ fontSize: '0.75rem', color: '#698892', marginTop: 1 }}>{t ? t('nav.acousticLabDesc') : 'Non-diagnostic audio DSP features'}</div>
                     </div>
                   </Link>
 
-                  <Link
-                    to="/emergency"
-                    onClick={() => setSolutionsOpen(false)}
-                    onMouseEnter={() => {
-                      preloadModule('/emergency');
-                      preloadModule('sanjivani_modal');
-                    }}
-                    onFocus={() => {
-                      preloadModule('/emergency');
-                      preloadModule('sanjivani_modal');
-                    }}
-                    style={dropdownItemStyle(currentPath === '/emergency')}
-                    role="menuitem"
-                  >
-                    <PhoneCall size={17} color="#dc2626" style={{ flexShrink: 0, marginTop: 2 }} />
-                    <div>
-                      <div style={{ fontWeight: 650, color: '#dc2626', whiteSpace: 'nowrap' }}>Sanjivani-108 Emergency GIS</div>
-                      <div style={{ fontSize: '0.75rem', color: '#698892', marginTop: 1 }}>Live ambulance telemetry & CPR metronome</div>
-                    </div>
-                  </Link>
                 </div>
               )}
             </div>
@@ -420,7 +401,7 @@ export default function Navbar({
                 aria-haspopup="true"
                 aria-current={isResourcesActive ? 'true' : undefined}
               >
-                <span>Resources</span>
+                <span>{t ? t('nav.resources') : 'Resources'}</span>
                 <ChevronDown size={14} style={{ transform: resourcesOpen ? 'rotate(180deg)' : 'none', transition: 'transform 0.15s ease' }} />
               </button>
 
@@ -436,7 +417,7 @@ export default function Navbar({
                   >
                     <Languages size={17} color="#0e7490" style={{ flexShrink: 0, marginTop: 2 }} />
                     <div>
-                      <div style={{ fontWeight: 650, color: '#091E26', whiteSpace: 'nowrap' }}>Indic Language Matrix</div>
+                      <div style={{ fontWeight: 650, color: '#091E26', whiteSpace: 'nowrap' }}>{t ? t('nav.languageMatrix') : 'Indic Language Matrix'}</div>
                       <div style={{ fontSize: '0.75rem', color: '#698892', marginTop: 1 }}>ASR & TTS provider status</div>
                     </div>
                   </Link>
@@ -451,7 +432,7 @@ export default function Navbar({
                   >
                     <BookOpen size={17} color="#0e7490" style={{ flexShrink: 0, marginTop: 2 }} />
                     <div>
-                      <div style={{ fontWeight: 650, color: '#091E26', whiteSpace: 'nowrap' }}>Clinical Knowledge & Lexicon</div>
+                      <div style={{ fontWeight: 650, color: '#091E26', whiteSpace: 'nowrap' }}>{t ? t('nav.clinicalKnowledge') : 'Clinical Knowledge & Lexicon'}</div>
                       <div style={{ fontSize: '0.75rem', color: '#698892', marginTop: 1 }}>ICD-10 taxonomy & colloquial phrases</div>
                     </div>
                   </Link>
@@ -854,9 +835,59 @@ export default function Navbar({
                   <div style={{ fontWeight: 750, color: currentPath === '/' ? '#0F4C5C' : '#091E26' }}>Home Landing</div>
                 </Link>
                 
+                {/* Dedicated Sanjivani 108 Emergency Banner in Mobile Navigation */}
+                <div style={{ marginTop: 8, marginBottom: 8, padding: '0 4px' }}>
+                  <button
+                    type="button"
+                    onClick={() => {
+                      setMobileMenuOpen(false);
+                      if (onOpenSanjivani) onOpenSanjivani();
+                      else navigate('/sanjivani');
+                    }}
+                    style={{
+                      width: '100%',
+                      display: 'flex',
+                      alignItems: 'center',
+                      justifyContent: 'space-between',
+                      padding: '10px 14px',
+                      borderRadius: 10,
+                      background: 'linear-gradient(135deg, #DC2626 0%, #991B1B 100%)',
+                      color: '#ffffff',
+                      border: 'none',
+                      boxShadow: '0 2px 8px rgba(220, 38, 38, 0.35)',
+                      cursor: 'pointer'
+                    }}
+                    aria-label="Launch Sanjivani-108 Emergency Console"
+                  >
+                    <div style={{ display: 'flex', alignItems: 'center', gap: 10 }}>
+                      <PhoneCall size={18} color="#ffffff" />
+                      <div style={{ textAlign: 'left' }}>
+                        <div style={{ fontWeight: 800, fontSize: '0.85rem' }}>{t ? t('nav.sanjivani') : 'Sanjivani-108 Emergency'}</div>
+                        <div style={{ fontSize: '0.675rem', opacity: 0.9 }}>{t ? t('nav.sanjivaniDesc') : 'Simulated ambulance telemetry & triage'}</div>
+                      </div>
+                    </div>
+                    <span style={{ fontSize: '0.65rem', background: 'rgba(255,255,255,0.2)', padding: '2px 6px', borderRadius: 4, fontWeight: 700 }}>108 / 112</span>
+                  </button>
+                  <Link
+                    to="/emergency"
+                    onClick={() => setMobileMenuOpen(false)}
+                    style={{
+                      display: 'flex',
+                      alignItems: 'center',
+                      justifyContent: 'space-between',
+                      padding: '6px 10px',
+                      fontSize: '0.725rem',
+                      color: '#DC2626',
+                      textDecoration: 'none',
+                      fontWeight: 700
+                    }}
+                  >
+                    <span>{t ? t('nav.emergencyGisLink') : 'Emergency GIS & Triage View (/emergency)'}</span>
+                  </Link>
+                </div>
                 {/* Solutions Section */}
                 <div style={{ fontWeight: 800, fontSize: '0.725rem', color: '#0F4C5C', textTransform: 'uppercase', letterSpacing: '0.06em', marginTop: 4, display: 'flex', alignItems: 'center', gap: 6 }}>
-                  <span>Clinical Solutions (5)</span>
+                  <span>{t ? t('nav.clinicalSolutionsCount') : 'Clinical Solutions (4)'}</span>
                 </div>
                 
                 <Link to="/solutions/opd_ambient_scribe" onClick={() => setMobileMenuOpen(false)} style={dropdownItemStyle(currentPath === '/solutions/opd_ambient_scribe')}>
@@ -891,13 +922,6 @@ export default function Navbar({
                   </div>
                 </Link>
 
-                <Link to="/emergency" onClick={() => setMobileMenuOpen(false)} style={dropdownItemStyle(isEmergencyActive)}>
-                  <PhoneCall size={18} color="#DC2626" style={{ flexShrink: 0, marginTop: 2 }} />
-                  <div>
-                    <div style={{ fontWeight: 700, color: '#DC2626', fontSize: '0.825rem' }}>Sanjivani-108 Emergency GIS</div>
-                    <div style={{ fontSize: '0.7rem', color: '#698892' }}>Live ambulance telemetry & CPR</div>
-                  </div>
-                </Link>
 
                 {/* Technology Section */}
                 <div style={{ fontWeight: 800, fontSize: '0.725rem', color: '#0F4C5C', textTransform: 'uppercase', letterSpacing: '0.06em', marginTop: 4, display: 'flex', alignItems: 'center', gap: 6 }}>
@@ -907,7 +931,7 @@ export default function Navbar({
                 <Link to="/technology" onClick={() => setMobileMenuOpen(false)} style={dropdownItemStyle(isTechActive)}>
                   <Layers size={18} color="#0F4C5C" style={{ flexShrink: 0, marginTop: 2 }} />
                   <div>
-                    <div style={{ fontWeight: 700, color: '#091E26', fontSize: '0.825rem' }}>Technology & Architecture</div>
+                    <div style={{ fontWeight: 700, color: '#091E26', fontSize: '0.825rem' }}>{t ? t('nav.technology') : 'Technology & Architecture'}</div>
                     <div style={{ fontSize: '0.7rem', color: '#698892' }}>Deep-Tech pipeline HLD & terminal</div>
                   </div>
                 </Link>
@@ -915,7 +939,7 @@ export default function Navbar({
                 <Link to="/benchmarks" onClick={() => setMobileMenuOpen(false)} style={dropdownItemStyle(isImpactActive)}>
                   <BarChart3 size={18} color="#10B981" style={{ flexShrink: 0, marginTop: 2 }} />
                   <div>
-                    <div style={{ fontWeight: 700, color: '#091E26', fontSize: '0.825rem' }}>Clinical Impact & Validation</div>
+                    <div style={{ fontWeight: 700, color: '#091E26', fontSize: '0.825rem' }}>{t ? t('nav.clinicalImpact') : 'Clinical Impact & Validation'}</div>
                     <div style={{ fontSize: '0.7rem', color: '#698892' }}>24 QA test suite & workflow model</div>
                   </div>
                 </Link>

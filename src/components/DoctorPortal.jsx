@@ -1,4 +1,6 @@
 import React, { useState, useMemo, useEffect, useRef } from 'react';
+import { useApp, SUPPORTED_LANGUAGES } from '../context/AppContext';
+import { Globe } from 'lucide-react';
 import { useSearchParams } from 'react-router-dom';
 import { 
   Users, 
@@ -235,6 +237,7 @@ export default function DoctorPortal({
   appointmentsQueue = [],
   onAcceptAppointment
 }) {
+  const { selectedLanguage, setSelectedLanguage, t } = useApp();
   const [searchParams, setSearchParams] = useSearchParams();
   const tabFromUrl = searchParams.get('tab');
   const validDoctorTabs = ['dashboard', 'opd_queue', 'reports', 'prescriptions', 'clinical_library', 'settings'];
@@ -1759,6 +1762,39 @@ export default function DoctorPortal({
 
           {/* Controls: Sleek Voice Nav, Offline Status, Settings */}
           <div style={{ display: 'flex', alignItems: 'center', gap: '8px', position: 'relative' }}>
+            {/* Synchronized Interface Language Selector */}
+            <div style={{
+              display: 'inline-flex',
+              alignItems: 'center',
+              gap: '6px',
+              padding: '6px 12px',
+              borderRadius: '10px',
+              border: '1px solid #D0DFE2',
+              background: '#F8FAFC'
+            }}>
+              <Globe size={14} color="#0F4C5C" />
+              <select
+                value={selectedLanguage}
+                onChange={(e) => setSelectedLanguage(e.target.value)}
+                aria-label="Select Clinical Workstation Interface Language"
+                style={{
+                  background: 'transparent',
+                  border: 'none',
+                  fontSize: '12px',
+                  fontWeight: 750,
+                  color: '#081C24',
+                  cursor: 'pointer',
+                  outline: 'none'
+                }}
+              >
+                {SUPPORTED_LANGUAGES.map((l) => (
+                  <option key={l.code} value={l.code}>
+                    {l.vernacular} ({l.label})
+                  </option>
+                ))}
+              </select>
+            </div>
+
             {/* Hands-Free Doctor Voice Navigation Button (Sleek 38px Icon Button) */}
             <button
               onClick={() => {

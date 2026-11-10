@@ -1,4 +1,5 @@
 import React, { useState, useRef, useEffect } from 'react';
+import { useApp } from '../context/AppContext';
 import { useNavigate, Link } from 'react-router-dom';
 import {
   Mic,
@@ -49,6 +50,7 @@ export default function HeroLanding({
   onOpenPatientAuthModal,
   onSelectModule
 }) {
+  const { t, selectedLanguage } = useApp();
   const navigate = useNavigate();
   const [activeFeature, setActiveFeature] = useState(0);
   const [selectedFeatureModalKey, setSelectedFeatureModalKey] = useState(null);
@@ -708,7 +710,7 @@ export default function HeroLanding({
                 <span style={{ width: '3px', height: '16px', background: '#0F4C5C', borderRadius: '2px' }}></span>
                 <span style={{ width: '3px', height: '8px', background: '#0F4C5C', borderRadius: '2px' }}></span>
               </span>
-              VOICE AI FOR BHARAT
+              {t ? t('landing.badge') : 'VOICE AI FOR BHARAT'}
             </div>
 
             {/* Giant Title: Voice-First Health Screening for India with Kinetic Typography */}
@@ -789,7 +791,7 @@ export default function HeroLanding({
               maxWidth: '560px',
               marginBottom: '28px'
             }}>
-              <strong style={{ color: '#081C24', fontWeight: 700 }}>AyuSwar AI</strong> triages OPD patients faster with instant pre-consultation summaries and ambient clinical listening across Telugu, Hindi, and English.
+              {t ? t('landing.heroSubtitle') : '<strong style={{ color: \'#081C24\', fontWeight: 700 }}>AyuSwar AI</strong> triages OPD patients faster with instant pre-consultation summaries and ambient clinical listening across Telugu, Hindi, and English.'}
             </p>
 
             {/* 5 Distinct Feature Pills */}

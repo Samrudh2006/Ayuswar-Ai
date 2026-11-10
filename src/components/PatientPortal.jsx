@@ -1,4 +1,6 @@
 import React, { useState, useEffect, useRef } from 'react';
+import { useApp, SUPPORTED_LANGUAGES } from '../context/AppContext';
+import { Globe } from 'lucide-react';
 import { useSearchParams } from 'react-router-dom';
 import { 
   Home, 
@@ -198,8 +200,32 @@ export default function PatientPortal({
     setTimeout(() => setPlannedNotice(null), 3500);
   };
 
-  // Chronotherapy Timing & Spoken Voice Prescription State
-  const [selectedLanguage, setSelectedLanguage] = useState(patientProfile?.language || 'Telugu');
+  // Connect to shared global AppContext locale
+  const { selectedLanguage: appLang, setSelectedLanguage: setAppLang, t } = useApp();
+
+  const LANG_TO_NAME = {
+    'te-IN': 'Telugu',
+    'hi-IN': 'Hindi',
+    'ta-IN': 'Tamil',
+    'kn-IN': 'Kannada',
+    'mr-IN': 'Marathi',
+    'en-IN': 'English'
+  };
+
+  const NAME_TO_LANG = {
+    'Telugu': 'te-IN',
+    'Hindi': 'hi-IN',
+    'Tamil': 'ta-IN',
+    'Kannada': 'kn-IN',
+    'Marathi': 'mr-IN',
+    'English': 'en-IN'
+  };
+
+  const selectedLanguage = LANG_TO_NAME[appLang] || 'Telugu';
+  const setSelectedLanguage = (val) => {
+    const code = NAME_TO_LANG[val] || val;
+    if (setAppLang) setAppLang(code);
+  };
   const [isPlayingAudio, setIsPlayingAudio] = useState(false);
   const [activePillSlot, setActivePillSlot] = useState('morning');
   const [dailyPillChecked, setDailyPillChecked] = useState({
@@ -4044,6 +4070,10 @@ export default function PatientPortal({
                     >
                       <option value="Telugu">తెలుగు (Telugu)</option>
                       <option value="Hindi">हिन्दी (Hindi)</option>
+                      <option value="Tamil">தமிழ் (Tamil)</option>
+                      <option value="Kannada">ಕನ್ನಡ (Kannada)</option>
+                      <option value="Marathi">मराठी (Marathi)</option>
+                      <option value="English">English (India)</option>
                     </select>
                   </div>
                 </div>
