@@ -502,10 +502,22 @@ export default function LiveScribeSessionModal({
     }, 1200);
   };
 
+  // Close on Escape key
+  useEffect(() => {
+    if (!isOpen) return;
+    const handleKeyDown = (e) => {
+      if (e.key === 'Escape' && onClose) {
+        onClose();
+      }
+    };
+    window.addEventListener('keydown', handleKeyDown);
+    return () => window.removeEventListener('keydown', handleKeyDown);
+  }, [isOpen, onClose]);
+
   if (!isOpen) return null;
 
   return (
-    <div style={{
+    <div role="region" aria-label="Live Scribe Studio Overlay" style={{
       position: 'fixed',
       top: 0,
       left: 0,
@@ -520,7 +532,7 @@ export default function LiveScribeSessionModal({
       padding: '20px',
       animation: 'fadeIn 0.2s ease-out'
     }}>
-      <div style={{
+      <div role="dialog" aria-modal="true" aria-labelledby="livescribe-modal-title" style={{
         background: '#ffffff',
         width: '100%',
         maxWidth: '1200px',
@@ -558,7 +570,7 @@ export default function LiveScribeSessionModal({
 
             <div>
               <div style={{ display: 'flex', alignItems: 'center', gap: '10px' }}>
-                <h2 style={{ fontSize: '18px', fontWeight: 800, margin: 0, letterSpacing: '-0.3px', fontFamily: 'var(--font-main)' }}>
+                <h2 id="livescribe-modal-title" style={{ fontSize: '18px', fontWeight: 800, margin: 0, letterSpacing: '-0.3px', fontFamily: 'var(--font-main)' }}>
                   Live Ambient Voice Scribe Studio
                 </h2>
                 <span style={{
@@ -583,7 +595,7 @@ export default function LiveScribeSessionModal({
             {/* Physical Mic vs Simulated Stream Toggle */}
             <div style={{ display: 'flex', background: 'rgba(0,0,0,0.25)', padding: '3px', borderRadius: '10px', border: '1px solid rgba(255,255,255,0.15)' }}>
               <button
-                onClick={() => setMicMode('ambient_sim')}
+                aria-label="Simulated ambient audio stream" onClick={() => setMicMode('ambient_sim')}
                 style={{
                   padding: '5px 12px',
                   borderRadius: '7px',
@@ -599,7 +611,7 @@ export default function LiveScribeSessionModal({
               </button>
 
               <button
-                onClick={() => setMicMode('physical_mic')}
+                aria-label="Physical live microphone" onClick={() => setMicMode('physical_mic')}
                 style={{
                   padding: '5px 12px',
                   borderRadius: '7px',
@@ -647,7 +659,7 @@ export default function LiveScribeSessionModal({
             </div>
 
             <button
-              onClick={() => setIsRecording(!isRecording)}
+              aria-label={isRecording ? "Pause ambient recording" : "Resume ambient recording"} onClick={() => setIsRecording(!isRecording)}
               style={{
                 display: 'flex',
                 alignItems: 'center',
@@ -697,6 +709,7 @@ export default function LiveScribeSessionModal({
 
             <button
               onClick={onClose}
+              aria-label="Close Live Scribe Studio"
               style={{
                 width: '36px',
                 height: '36px',

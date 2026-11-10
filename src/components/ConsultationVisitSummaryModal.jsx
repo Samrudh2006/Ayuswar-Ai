@@ -1,4 +1,4 @@
-import React, { useState } from 'react';
+import React, { useState, useEffect } from 'react';
 import { Download, X, CheckCircle2, Clock } from 'lucide-react';
 import AuthenticQrCode from './AuthenticQrCode';
 import { escapeHtml } from '../utils/escapeHtml';
@@ -15,6 +15,15 @@ export default function ConsultationVisitSummaryModal({
   initialApproved = false
 }) {
   const [isDemoApproved, setIsDemoApproved] = useState(initialApproved);
+
+  useEffect(() => {
+    if (!isModal || !isOpen || !onClose) return;
+    const handleKeyDown = (e) => {
+      if (e.key === 'Escape') onClose();
+    };
+    window.addEventListener('keydown', handleKeyDown);
+    return () => window.removeEventListener('keydown', handleKeyDown);
+  }, [isModal, isOpen, onClose]);
 
   if (!summary || (!isOpen && isModal)) return null;
 
@@ -318,7 +327,7 @@ export default function ConsultationVisitSummaryModal({
 
   const cardContent = (
     <div
-      className="visit-summary-card"
+      className="visit-summary-card" role={isModal ? "dialog" : undefined} aria-modal={isModal ? "true" : undefined} aria-labelledby="visit-summary-modal-title"
       style={{
         background: '#ffffff',
         borderRadius: '20px',
@@ -341,6 +350,7 @@ export default function ConsultationVisitSummaryModal({
         {isModal && onClose && (
           <button
             onClick={onClose}
+            aria-label="Close visit summary modal"
             style={{
               position: 'absolute',
               top: '16px',
@@ -371,7 +381,7 @@ export default function ConsultationVisitSummaryModal({
         }}>
           AYUSWAR &#9670; AI
         </div>
-        <h2 style={{
+        <h2 id="visit-summary-modal-title" style={{
           fontSize: '24px',
           fontWeight: 850,
           color: '#ffffff',
@@ -659,7 +669,7 @@ export default function ConsultationVisitSummaryModal({
           </div>
 
           <button
-            onClick={handlePrintPdf}
+            onClick={handlePrintPdf} aria-label="Print or save PDF summary"
             style={{
               background: '#0F4C5C',
               color: '#ffffff',
