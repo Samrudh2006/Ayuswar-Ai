@@ -208,8 +208,8 @@ export default function FloatingAssistant({
     } catch {
       if (activeSpeechGenRef.current !== currentGen) return;
       const fallback = effectiveRole === 'receptionist'
-        ? "Namaste! Welcome to AyuSwar Hospital. Token #14 assigned with Dr. Ananya Sharma. Wait time ~8 mins."
-        : "I have recorded your symptom. Dr. Priya has been notified and your vitals are stable.";
+        ? "Namaste! Welcome to AyuSwar Hospital reception. OPD tokens are issued Monday to Saturday, 9:00 AM – 2:00 PM."
+        : "AyuSwar Assistant is currently operating offline. Please consult the attending doctor at your local PHC for medical advice. For emergencies, dial 108 or 112 immediately.";
       setCurrentAiReply(fallback);
       if (isAiVoiceEnabled && !isMuted) {
         speakOutLoud(fallback, currentGen);
@@ -355,7 +355,16 @@ export default function FloatingAssistant({
               console.warn('Gnani STT recorder init:', recErr);
             }
           })
-          .catch(micErr => console.warn('Microphone permission:', micErr));
+          .catch(micErr => {
+            console.warn('Microphone permission:', micErr);
+            setIsMeSpeaking(false);
+            if (timerRef.current) {
+              clearInterval(timerRef.current);
+              timerRef.current = null;
+            }
+            setCurrentAiReply("Microphone access was denied. Please allow microphone permission in your browser or type your query below.");
+            setAssistantState('expanded');
+          });
       }
 
       const SpeechRecognition = window.SpeechRecognition || window.webkitSpeechRecognition;
@@ -374,6 +383,15 @@ export default function FloatingAssistant({
 
           recognition.onerror = (e) => {
             console.warn('Speech recognition warning:', e);
+            if (e.error === 'not-allowed' || e.error === 'service-not-allowed') {
+              setIsMeSpeaking(false);
+              if (timerRef.current) {
+                clearInterval(timerRef.current);
+                timerRef.current = null;
+              }
+              setCurrentAiReply("Microphone access was denied. Please allow microphone permission in your browser or type your query below.");
+              setAssistantState('expanded');
+            }
           };
 
           recognition.start();

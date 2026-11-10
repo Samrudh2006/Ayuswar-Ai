@@ -667,12 +667,22 @@ export default function PatientPortal({
     }
   }, [patientProfile]);
 
-  const handlePlayVoicePrescription = (customText) => {
-    if (isPlayingAudio) {
+  const [activeAudioSlotId, setActiveAudioSlotId] = useState(null);
+  const [audioFeedbackToast, setAudioFeedbackToast] = useState(null);
+
+  const handlePlayVoicePrescription = (customText, slotId = 'default') => {
+    if (isPlayingAudio && activeAudioSlotId === slotId) {
       speechService.stopAudio();
       setIsPlayingAudio(false);
+      setActiveAudioSlotId(null);
     } else {
+      if (isPlayingAudio) {
+        speechService.stopAudio();
+      }
       setIsPlayingAudio(true);
+      setActiveAudioSlotId(slotId);
+      setAudioFeedbackToast(null);
+
       const textToSpeak = customText || (selectedLanguage === 'Telugu' 
         ? currentPill.teluguAudioText 
         : currentPill.hindiAudioText);
@@ -681,8 +691,17 @@ export default function PatientPortal({
       speechService.speak(textToSpeak, {
         langCode,
         rate: 0.92,
-        onEnd: () => setIsPlayingAudio(false),
-        onError: () => setIsPlayingAudio(false)
+        isDemo: false,
+        onEnd: () => {
+          setIsPlayingAudio(false);
+          setActiveAudioSlotId(null);
+        },
+        onError: () => {
+          setIsPlayingAudio(false);
+          setActiveAudioSlotId(null);
+          setAudioFeedbackToast('Spoken audio is currently unavailable in this browser. Please read the dosage instructions above.');
+          setTimeout(() => setAudioFeedbackToast(null), 6000);
+        }
       });
     }
   };
@@ -715,6 +734,13 @@ export default function PatientPortal({
         },
         onError: () => {
           setIsOpdMicListening(false);
+          setChatMessages(prev => [
+            ...prev,
+            {
+              sender: 'ai',
+              text: 'Could not hear speech clearly. Please check microphone permission and try speaking again, or type your query below.'
+            }
+          ]);
         },
         onStatusChange: ({ isListening }) => {
           setIsOpdMicListening(isListening);
@@ -722,7 +748,13 @@ export default function PatientPortal({
       });
     } catch {
       setIsOpdMicListening(false);
-      alert('Please grant microphone permission to speak to OPD Assistant.');
+      setChatMessages(prev => [
+        ...prev,
+        {
+          sender: 'ai',
+          text: 'Microphone access was denied. Please allow microphone permission in your browser or type your query below.'
+        }
+      ]);
     }
   };
 
@@ -748,9 +780,9 @@ export default function PatientPortal({
       });
 
       // Speak reply aloud with barge-in support
-      await speechService.speak(aiReply, { langCode: targetLang });
+      await speechService.speak(aiReply, { langCode: targetLang, isDemo: false });
     } catch {
-      const fallbackReply = "AyuSwar AI has recorded your query. Stay comfortable, drink plenty of fluids, and your care team led by Dr. Priya has been informed.";
+      const fallbackReply = "AyuSwar AI guidance: OPD consultations run Monday to Saturday, 9:00 AM – 2:00 PM at your local PHC. For personalized clinical advice, please consult your doctor. In an emergency, dial 108 or 112 immediately.";
       setChatMessages(prev => {
         const updated = [...prev];
         updated[updated.length - 1] = { 
@@ -759,7 +791,7 @@ export default function PatientPortal({
         };
         return updated;
       });
-      await speechService.speak(fallbackReply, { langCode: targetLang });
+      await speechService.speak(fallbackReply, { langCode: targetLang, isDemo: false });
     }
   };
 
@@ -3413,11 +3445,14 @@ export default function PatientPortal({
 
                     <div className="patient-report-actions-row" style={{ display: 'flex', alignItems: 'center', gap: '10px' }}>
                       <button
-                        onClick={() => handlePlayVoicePrescription(selectedLanguage === 'Telugu' ? rep.spokenTelugu : rep.spokenHindi)}
+                        onClick={() => handlePlayVoicePrescription(
+                          selectedLanguage === 'Telugu' ? rep.spokenTelugu : rep.spokenHindi,
+                          `report-${rep.id || rep.title}`
+                        )}
                         style={{
-                          background: 'rgba(0, 0, 0, 0.07)',
+                          background: isPlayingAudio && activeAudioSlotId === `report-${rep.id || rep.title}` ? '#0F4C5C' : 'rgba(0, 0, 0, 0.07)',
                           border: '1.5px solid #0F4C5C',
-                          color: '#0F4C5C',
+                          color: isPlayingAudio && activeAudioSlotId === `report-${rep.id || rep.title}` ? '#ffffff' : '#0F4C5C',
                           padding: '8px 16px',
                           borderRadius: '10px',
                           fontSize: '12px',
@@ -3429,7 +3464,11 @@ export default function PatientPortal({
                         }}
                       >
                         <Volume2 size={15} />
-                        <span>🔊 Hear in {selectedLanguage}</span>
+                        <span>
+                          {isPlayingAudio && activeAudioSlotId === `report-${rep.id || rep.title}`
+                            ? '⏹ Stop Audio'
+                            : `🔊 Hear in ${selectedLanguage}`}
+                        </span>
                       </button>
 
                       <button
@@ -4313,6 +4352,21 @@ export default function PatientPortal({
                 );
               })()}
 
+              {audioFeedbackToast && (
+                <div style={{
+                  padding: '10px 14px',
+                  borderRadius: '10px',
+                  background: '#FEF3C7',
+                  border: '1px solid #F59E0B',
+                  color: '#92400E',
+                  fontSize: '12.5px',
+                  fontWeight: 700,
+                  marginBottom: '10px'
+                }}>
+                  ℹ️ {audioFeedbackToast}
+                </div>
+              )}
+
               {/* Slot Cards List */}
               <div style={{ display: 'flex', flexDirection: 'column', gap: '14px' }}>
                 {chronotherapySchedule.map(slot => {
@@ -4413,9 +4467,12 @@ export default function PatientPortal({
                       </div>
 
                       <button
-                        onClick={() => handlePlayVoicePrescription(selectedLanguage === 'Telugu' ? slot.teluguAudioText : slot.hindiAudioText)}
+                        onClick={() => handlePlayVoicePrescription(
+                          selectedLanguage === 'Telugu' ? slot.teluguAudioText : slot.hindiAudioText,
+                          slot.id
+                        )}
                         style={{
-                          background: slot.color,
+                          background: isPlayingAudio && activeAudioSlotId === slot.id ? '#0F4C5C' : slot.color,
                           color: '#ffffff',
                           border: 'none',
                           borderRadius: '24px',
@@ -4429,7 +4486,11 @@ export default function PatientPortal({
                         }}
                       >
                         <Volume2 size={15} />
-                        <span>Play Spoken Dosage</span>
+                        <span>
+                          {isPlayingAudio && activeAudioSlotId === slot.id
+                            ? 'Playing Dosage... Tap to Stop'
+                            : 'Play Spoken Dosage'}
+                        </span>
                       </button>
                     </div>
                   );

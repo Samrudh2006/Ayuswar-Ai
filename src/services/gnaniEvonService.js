@@ -22,6 +22,7 @@
  */
 
 import { queryGroqApi, getGroqApiKey } from './aiBrainService.js';
+import { recordDiagnosticStage } from '../utils/diagnosticLogger.js';
 
 export const EVON_MODEL_METADATA = {
   modelId: 'gnani/gnani-evon-v3.3-30B-A3B',
@@ -93,40 +94,99 @@ export async function checkEvonStatus() {
   }
 }
 
+let evonServerKnownUnconfigured = false;
+
 /**
  * Dispatches query exclusively through the secure server-side route (/api/evon/chat).
  * Throws an explicit error if Evon is unconfigured or unreachable.
  * NEVER returns simulated or hardcoded responses presented as Evon output.
  */
 export async function queryEvonServer(prompt, systemInstruction = '', options = {}) {
-  const response = await fetch('/api/evon/chat', {
-    method: 'POST',
-    headers: { 'Content-Type': 'application/json' },
-    body: JSON.stringify({
-      prompt,
-      systemInstruction,
-      maxTokens: options.maxTokens || 450,
-      temperature: options.temperature || 0.2
-    })
-  });
+  const startTime = Date.now();
 
-  if (!response.ok) {
-    const errorData = await response.json().catch(() => ({}));
-    const err = new Error(errorData.error || `Evon server route returned HTTP ${response.status}`);
-    err.status = response.status;
-    err.data = errorData;
-    throw err;
+  // Fast-degradation if previously reported unconfigured by server
+  if (evonServerKnownUnconfigured && !options.forceCheck) {
+    recordDiagnosticStage({
+      stage: 'evon_chat',
+      outcomeCode: 'FAST_FALLBACK_UNCONFIGURED',
+      elapsedMs: 0,
+      component: 'gnaniEvonService'
+    });
+    const fastErr = new Error('Evon server route is unconfigured (cached).');
+    fastErr.isFallback = true;
+    fastErr.cached = true;
+    throw fastErr;
   }
 
-  const data = await response.json();
-  if (data.isFallback || data.fallbackRequired || !data.text) {
-    const err = new Error(data.error || 'Evon server returned fallback or unconfigured state.');
-    err.isFallback = true;
-    err.data = data;
+  const timeoutMs = options.timeoutMs || 12000;
+  const timeoutSignal = AbortSignal.timeout(timeoutMs);
+  const signal = options.signal
+    ? AbortSignal.any([options.signal, timeoutSignal])
+    : timeoutSignal;
+
+  try {
+    const response = await fetch('/api/evon/chat', {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify({
+        prompt,
+        systemInstruction,
+        maxTokens: options.maxTokens || 450,
+        temperature: options.temperature || 0.2
+      }),
+      signal
+    });
+
+    const elapsedMs = Date.now() - startTime;
+
+    if (!response.ok) {
+      const errorData = await response.json().catch(() => ({}));
+      recordDiagnosticStage({
+        stage: 'evon_chat',
+        outcomeCode: response.status,
+        elapsedMs,
+        component: 'gnaniEvonService'
+      });
+      const err = new Error(errorData.error || `Evon server route returned HTTP ${response.status}`);
+      err.status = response.status;
+      err.data = errorData;
+      throw err;
+    }
+
+    const data = await response.json();
+    if (data.isFallback || data.fallbackRequired || !data.text) {
+      evonServerKnownUnconfigured = true;
+      recordDiagnosticStage({
+        stage: 'evon_chat',
+        outcomeCode: 'UNCONFIGURED_FALLBACK',
+        elapsedMs,
+        component: 'gnaniEvonService'
+      });
+      const err = new Error(data.error || 'Evon server returned fallback or unconfigured state.');
+      err.isFallback = true;
+      err.data = data;
+      throw err;
+    }
+
+    recordDiagnosticStage({
+      stage: 'evon_chat',
+      outcomeCode: 200,
+      elapsedMs,
+      component: 'gnaniEvonService'
+    });
+
+    return parseEvonReasoningOutput(data.text, data.model || EVON_MODEL_METADATA.modelId);
+  } catch (err) {
+    const elapsedMs = Date.now() - startTime;
+    const isTimeout = err.name === 'TimeoutError' || err.message?.includes('timeout');
+    recordDiagnosticStage({
+      stage: 'evon_chat',
+      outcomeCode: isTimeout ? 'TIMEOUT' : (err.status || 'ERROR'),
+      elapsedMs,
+      component: 'gnaniEvonService'
+    });
     throw err;
   }
-
-  return parseEvonReasoningOutput(data.text, data.model || EVON_MODEL_METADATA.modelId);
 }
 
 /**

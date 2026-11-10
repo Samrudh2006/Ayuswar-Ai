@@ -13,6 +13,9 @@
 
 import { queryEvonServer, EVON_MODEL_METADATA } from './gnaniEvonService.js';
 import { retrieveGroundedClinicalKnowledge } from '../data/clinicalRagKnowledgeBase.js';
+import { recordDiagnosticStage } from '../utils/diagnosticLogger.js';
+
+let groqServerKnownUnconfigured = false;
 
 // Immediately purge legacy secret fields from localStorage without touching unrelated user state
 try {
@@ -74,16 +77,29 @@ export async function askAyuSwarBrain(prompt, role = 'receptionist', context = {
   // Pre-fetch Grounded RAG Knowledge
   const ragMatch = retrieveGroundedClinicalKnowledge(cleanPrompt, role);
 
+  // Handle greetings and basic orientation cleanly
+  const lower = cleanPrompt.toLowerCase();
+  const isGreeting = /^(hi|hello|hey|namaste|namaskaram|vanakkam|who are you|help|start)\b/i.test(lower.trim());
+  if (isGreeting) {
+    if (isTelugu) {
+      return "నమస్కారం! నేను ఆయుస్వర్ సహాయకుడిని. ఓపీడీ వేళలు, మందుల వేళలు లేదా అత్యవసర సేవల గురించి నన్ను అడగవచ్చు. అత్యవసర పరిస్థితుల్లో 108 లేదా 112 కు కాల్ చేయండి.";
+    }
+    if (isHindi) {
+      return "नमस्ते! मैं आयुस्वर स्वास्थ्य सहायक हूँ। ओपीडी समय, दवा के समय या आपातकालीन सेवाओं के बारे में मुझसे पूछ सकते हैं। आपात स्थिति में 108 या 112 पर कॉल करें।";
+    }
+    return "Namaste! I am the AyuSwar Health Assistant. You can ask me about OPD clinic hours, prescription timings, or emergency guidance. For medical emergencies, call 108 or 112 immediately.";
+  }
+
   // Strict RAG enforcement for Floating Assistant & Conversational QA
   if (context?.source === 'floating_assistant' || context?.strictRag === true) {
     if (!ragMatch || !ragMatch.answer) {
       if (isTelugu) {
-        return "క్షమించండి, ఈ సమాచారం ఆయుస్వర్ ధృవీకరించిన క్లినికల్ మెమరీ లో అందుబాటులో లేదు. వివరాల కోసం దయచేసి సంబంధిత వైద్యులను లేదా హాస్పిటల్ డెస్క్‌ను సంప్రదించండి.";
+        return "ఆయుస్వర్ సహాయకుడి సమాచారం: ఓపీడీ సమయాలు సోమవారం నుండి శనివారం ఉదయం 9:00 నుండి మధ్యాహ్నం 2:00 వరకు. రోగి సందేహాలు లేదా నిర్దిష్ట పరీక్షల కోసం దయచేసి ప్రాథమిక ఆరోగ్య కేంద్రం వైద్యులను సంప్రదించండి. అత్యవసరమైతే 108 లేదా 112 కు కాల్ చేయండి.";
       }
       if (isHindi) {
-        return "माफ़ कीजिये, यह सवाल आयुस्वर सत्यापित क्लिनिकल ज्ञानकोष में नहीं मिला। कृपया अस्पताल रिसेप्शन या डॉक्टर से संपर्क करें।";
+        return "आयुस्वर सहायक जानकारी: ओपीडी परामर्श सोमवार से शनिवार सुबह 9:00 से दोपहर 2:00 बजे तक उपलब्ध हैं। व्यक्तिगत चिकित्सा सलाह के लिए कृपया अपने प्राथमिक स्वास्थ्य केंद्र के डॉक्टर से संपर्क करें। आपात स्थिति में 108 या 112 पर कॉल करें।";
       }
-      return "This question is outside the verified AyuSwar clinical memory store. The answer was not found in the hospital knowledge base. Please consult the attending physician or front desk.";
+      return "AyuSwar Hospital Guidance: Primary Health Centre OPD consultations run Monday to Saturday, 9:00 AM – 2:00 PM. For personalized clinical diagnoses or specific tests, please consult the attending doctor at your local clinic. For emergencies, dial 108 or 112 immediately.";
     }
 
     // Grounded match found: If Groq is available, synthesize a natural answer strictly from RAG context
@@ -126,31 +142,23 @@ export async function askAyuSwarBrain(prompt, role = 'receptionist', context = {
     }
   }
 
-  // 2. Cloudflare Workers AI Edge Reasoner Fallback (Llama 3.1 8B on Cloudflare Edge GPUs)
-  try {
-    const cfRes = await fetch('/api/cf-ai/chat', {
-      method: 'POST',
-      headers: { 'Content-Type': 'application/json' },
-      body: JSON.stringify({
-        prompt: cleanPrompt,
-        system: getSystemPromptForRole(role, enrichedContext)
-      })
-    });
-    if (cfRes.ok) {
-      const cfData = await cfRes.json();
-      if (cfData.response) return cfData.response;
-    }
-  } catch (cfErr) {
-    // Cloudflare edge AI pass-through to deterministic memory
-  }
-
   // 2. Safe deterministic fallback if network unavailable
+  recordDiagnosticStage({
+    stage: 'local_rules',
+    outcomeCode: 'DETERMINISTIC_FALLBACK',
+    elapsedMs: 0,
+    component: 'aiBrainService'
+  });
+
   if (ragMatch?.answer) {
     return ragMatch.answer;
   }
 
   if (isTelugu) {
-    return "క్షమించండి, సర్వర్ అందుబాటులో లేదు మరియు ఈ సమాచారం క్లినికల్ మెమరీ లో దొరకలేదు. దయచేసి హెల్ప్‌లైన్ 108 / 112 ను సంప్రదించండి.";
+    return "ఆయుస్వర్ అసిస్టెంట్ మార్గదర్శకత్వం: క్లౌడ్ రీజనింగ్ ప్రస్తుతం అందుబాటులో లేదు. దయచేసి మీ సందేహాన్ని టైప్ చేయండి లేదా హాస్పిటల్ హెల్ప్‌డెస్క్‌ను సంప్రదించండి. అత్యవసర పరిస్థితుల్లో 108 లేదా 112 కు కాల్ చేయండి.";
+  }
+  if (isHindi) {
+    return "आयुस्वर सहायक मार्गदर्शन: क्लाउड रीज़निंग वर्तमान में उपलब्ध नहीं है। कृपया अपना प्रश्न टाइप करें या अस्पताल रिसेप्शन से संपर्क करें। आपात स्थिति में 108 या 112 पर कॉल करें।";
   }
   return generateSafeDemonstrationResponse(cleanPrompt, role, enrichedContext);
 }
@@ -172,6 +180,17 @@ export function setGroqApiKey(_key) {
 }
 
 export async function queryGroqApi(prompt, systemInstruction = '', preferredModel = 'llama-3.3-70b-versatile', maxTokens = 650) {
+  if (groqServerKnownUnconfigured) {
+    recordDiagnosticStage({
+      stage: 'groq',
+      outcomeCode: 'FAST_FALLBACK_UNCONFIGURED',
+      elapsedMs: 0,
+      component: 'aiBrainService'
+    });
+    return null;
+  }
+
+  const startTime = Date.now();
   try {
     const res = await fetch('/api/groq/chat', {
       method: 'POST',
@@ -187,13 +206,45 @@ export async function queryGroqApi(prompt, systemInstruction = '', preferredMode
       signal: AbortSignal.timeout(12000)
     });
 
+    const elapsedMs = Date.now() - startTime;
+
     if (res.ok) {
       const data = await res.json();
+      if (data && data.status === 'UNCONFIGURED') {
+        groqServerKnownUnconfigured = true;
+        recordDiagnosticStage({
+          stage: 'groq',
+          outcomeCode: 'UNCONFIGURED_FALLBACK',
+          elapsedMs,
+          component: 'aiBrainService'
+        });
+        return null;
+      }
       if (data && data.text && data.text.trim()) {
+        recordDiagnosticStage({
+          stage: 'groq',
+          outcomeCode: 200,
+          elapsedMs,
+          component: 'aiBrainService'
+        });
         return data.text.trim();
       }
+    } else {
+      recordDiagnosticStage({
+        stage: 'groq',
+        outcomeCode: res.status,
+        elapsedMs,
+        component: 'aiBrainService'
+      });
     }
   } catch (err) {
+    const elapsedMs = Date.now() - startTime;
+    recordDiagnosticStage({
+      stage: 'groq',
+      outcomeCode: err.name === 'TimeoutError' ? 'TIMEOUT' : 'ERROR',
+      elapsedMs,
+      component: 'aiBrainService'
+    });
     console.warn('Server Groq proxy query failed:', err.message);
   }
   return null;

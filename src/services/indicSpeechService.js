@@ -13,6 +13,7 @@
  */
 import { cleanTextForSpeech, getBestVoice } from '../utils/speechSanitizer.js';
 import { clinicalVad } from './clinicalVadEngine.js';
+import { recordDiagnosticStage } from '../utils/diagnosticLogger.js';
 
 /**
  * Global Sovereign Audio Mutex Coordinator
@@ -376,6 +377,7 @@ export class IndicSpeechService {
     this.gnaniAvailable = null;
     this.gnaniStatusData = null;
     this.lastGnaniSuccessTime = null;
+    this._gnaniTtsDisabled = false;
 
     // Acoustic Echo Cancellation & Loopback Suppressor State
     this.currentlySpeakingText = '';
@@ -945,6 +947,14 @@ export class IndicSpeechService {
 
   /**
    * Synthesize Vernacular Speech (TTS) with Timbre v2.5 / Fallback
+   * 
+   * Safety Contract (Task 2 Item 2):
+   * - Static sample WAVs (Narayana Rao / Aarav Kumar) may play ONLY in an explicit
+   *   demo mode (options.isDemo === true) and are visibly labeled as demo recordings.
+   * - For real content requests (e.g., individual prescription dosage, assistant responses):
+   *   The execution order is: Live TTS -> Browser SpeechSynthesis of ACTUAL text -> Visible "Audio Unavailable" status.
+   * - Never play an unrelated canned patient prescription for an individual patient dosage!
+   * - Fast degradation: Unconfigured status degrades in 0ms (no 15s freeze).
    */
   async speak(text, options = {}) {
     if (!text || typeof window === 'undefined') return;
@@ -953,11 +963,12 @@ export class IndicSpeechService {
     const onEnd = options.onEnd || (() => {});
     const onError = options.onError || (() => {});
     const onTimeUpdate = options.onTimeUpdate || null;
+    const isDemo = options.isDemo === true;
 
     // Always sanitize text to strip markdown, asterisks, emojis, and bullet points
     let cleanSpeechText = cleanTextForSpeech(text);
     if (!cleanSpeechText) {
-      cleanSpeechText = options.fallbackText || 'నారాయణ రావు గారు, వినండి: ఈ ఆకుపచ్చ రంగు మాత్ర ఉదయం టిఫిన్ తర్వాత ఒకటి వేసుకోవాలి. ఈ నీలం రంగు మాత్ర రాత్రి భోజనం తర్వాత ఒకటి వేసుకోవాలి. కూరల్లో ఉప్పు బాగా తగ్గించండి.';
+      cleanSpeechText = options.fallbackText || 'నారాయణ రావు గారు, వినండి: ఈ ఆకుపచ్చ రంగు మాత్ర ఉదయం టిఫిన్ తర్వాత ఒకటి వేసుకోవాలి.';
     }
 
     let langCode = options.langCode || this.currentLanguage || 'en-IN';
@@ -977,7 +988,9 @@ export class IndicSpeechService {
     const ttsController = new AbortController();
     this.inFlightTtsController = ttsController;
 
-    const timeoutSignal = AbortSignal.timeout(options.timeoutMs || 15000);
+    // Fast degradation: default timeout 2500ms instead of 15000ms
+    const timeoutMs = options.timeoutMs || 2500;
+    const timeoutSignal = AbortSignal.timeout(timeoutMs);
     const combinedSignal = options.signal 
       ? AbortSignal.any([options.signal, ttsController.signal, timeoutSignal])
       : AbortSignal.any([ttsController.signal, timeoutSignal]);
@@ -991,78 +1004,133 @@ export class IndicSpeechService {
     this.setConversationState('SPEAKING');
 
     // 1. Dynamic Live Synthesis with Gnani Timbre Proxy (/api/gnani/tts)
-    try {
-      const langObj = INDIC_LANGUAGES.find(l => l.code === langCode);
-      const voiceName = options.voice || langObj?.defaultVoice || 'Nalini';
-      const modelName = options.model || (GNANI_TIMBRE_V3_VOICES.includes(voiceName) ? 'timbre-v3.0' : 'timbre-v2.5');
-
-      const response = await fetch('/api/gnani/tts', {
-        method: 'POST',
-        headers: { 'Content-Type': 'application/json' },
-        body: JSON.stringify({
-          text: cleanSpeechText,
-          language: langCode,
-          voice: voiceName,
-          model: modelName,
-          speed: 1.0,
-          audio_config: {
-            sample_rate: 24000,
-            num_channels: 1,
-            sample_width: 2,
-            encoding: 'linear_pcm',
-            container: 'wav'
-          }
-        }),
-        signal: combinedSignal
-      });
-
-      if (this.sessionGeneration !== currentTurnGeneration || combinedSignal.aborted) {
-        return;
-      }
-
-      if (response.ok) {
-        const arrayBuffer = await response.arrayBuffer();
-        if (this.sessionGeneration !== currentTurnGeneration || combinedSignal.aborted) {
-          return;
-        }
-        this.activeProvider = 'gnani_tts_live';
-        this.lastGnaniSuccessTime = Date.now();
-        return await this.playAudioBuffer(arrayBuffer, { rate: options.rate || rate, onStart, onEnd, onError, onTimeUpdate });
-      }
-    } catch (err) {
-      if (err.name === 'AbortError' || combinedSignal.aborted) {
-        return;
-      }
-      console.warn('Gnani dynamic TTS fallback to sample recording:', err);
-    }
-
-    if (this.sessionGeneration !== currentTurnGeneration || combinedSignal.aborted) {
-      return;
-    }
-
-    // 2. Fallback to Pre-generated Sample Recording
-    // When live server inference is unavailable, play packaged sample WAV honestly labelled as sample audio.
-    const lower = cleanSpeechText.toLowerCase();
-    let sampleAudioUrl = null;
-    if (lower.includes('నారాయణ') || lower.includes('ఎకోస్ప్రిన్') || lower.includes('మెట్‌ఫార్మిన్') || lower.includes('ఉప్పు బాగా తగ్గించండి')) {
-      sampleAudioUrl = '/audio/gnani_telugu_rx_narayana_rao.wav';
-    } else if (lower.includes('జలుబు') || lower.includes('దగ్గు') || lower.includes('గొంతు') || lower.includes('జ్వరం') || lower.includes('ఆకుపచ్చ దగ్గు సిరప్')) {
-      sampleAudioUrl = '/audio/gnani_telugu_rx_respiratory.wav';
-    } else if (lower.includes('आरव') || lower.includes('बुखार') || lower.includes('सिरप') || langCode.startsWith('hi')) {
-      sampleAudioUrl = '/audio/gnani_hindi_rx_aarav_kumar.wav';
-    } else if (langCode.startsWith('te')) {
-      sampleAudioUrl = '/audio/gnani_telugu_rx_narayana_rao.wav';
-    }
-
-    if (sampleAudioUrl) {
-      this.activeProvider = 'gnani_timbre_native';
+    if (!this._gnaniTtsDisabled && !options.skipGnani) {
+      const gnaniStartTime = Date.now();
       try {
+        const langObj = INDIC_LANGUAGES.find(l => l.code === langCode);
+        const voiceName = options.voice || langObj?.defaultVoice || 'Nalini';
+        const modelName = options.model || (GNANI_TIMBRE_V3_VOICES.includes(voiceName) ? 'timbre-v3.0' : 'timbre-v2.5');
+
+        const response = await fetch('/api/gnani/tts', {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify({
+            text: cleanSpeechText,
+            language: langCode,
+            voice: voiceName,
+            model: modelName,
+            speed: 1.0,
+            audio_config: {
+              sample_rate: 24000,
+              num_channels: 1,
+              sample_width: 2,
+              encoding: 'linear_pcm',
+              container: 'wav'
+            }
+          }),
+          signal: combinedSignal
+        });
+
         if (this.sessionGeneration !== currentTurnGeneration || combinedSignal.aborted) {
           return;
         }
-        return await this.playAudioUrl(sampleAudioUrl, { rate: options.rate || rate, onStart, onEnd, onError, onTimeUpdate });
-      } catch (sampleErr) {
-        console.warn('Sample recording fallback failed, trying Web Speech:', sampleErr);
+
+        const elapsedMs = Date.now() - gnaniStartTime;
+
+        if (response.ok) {
+          const arrayBuffer = await response.arrayBuffer();
+          if (this.sessionGeneration !== currentTurnGeneration || combinedSignal.aborted) {
+            return;
+          }
+          this.activeProvider = 'gnani_tts_live';
+          this.lastGnaniSuccessTime = Date.now();
+          recordDiagnosticStage({
+            stage: 'gnani_tts',
+            outcomeCode: 200,
+            elapsedMs,
+            component: 'indicSpeechService'
+          });
+          return await this.playAudioBuffer(arrayBuffer, { rate: options.rate || rate, onStart, onEnd, onError, onTimeUpdate });
+        } else {
+          // If 503 (server credentials unset), cache failure to degrade instantly in 0ms on subsequent turns
+          if (response.status === 503) {
+            this._gnaniTtsDisabled = true;
+          }
+          recordDiagnosticStage({
+            stage: 'gnani_tts',
+            outcomeCode: response.status,
+            elapsedMs,
+            component: 'indicSpeechService'
+          });
+        }
+      } catch (err) {
+        if (err.name === 'AbortError' || combinedSignal.aborted) {
+          return;
+        }
+        const isTimeout = err.name === 'TimeoutError' || err.message?.includes('timeout');
+        recordDiagnosticStage({
+          stage: 'gnani_tts',
+          outcomeCode: isTimeout ? 'TIMEOUT' : 'ERROR',
+          elapsedMs: Date.now() - gnaniStartTime,
+          component: 'indicSpeechService'
+        });
+        console.warn('Gnani dynamic TTS unavailable; degrading to fallback:', err.message);
+      }
+    } else {
+      recordDiagnosticStage({
+        stage: 'gnani_tts',
+        outcomeCode: 'FAST_FALLBACK_UNCONFIGURED',
+        elapsedMs: 0,
+        component: 'indicSpeechService'
+      });
+    }
+
+    if (this.sessionGeneration !== currentTurnGeneration || combinedSignal.aborted) {
+      return;
+    }
+
+    // 2. Sample WAV Fallback (CRITICAL SAFETY: ONLY allowed in explicit demo mode)
+    if (isDemo === true) {
+      const lower = cleanSpeechText.toLowerCase();
+      let sampleAudioUrl = null;
+      if (lower.includes('నారాయణ') || lower.includes('ఎకోస్ప్రిన్') || lower.includes('మెట్‌ఫార్మిన్') || lower.includes('ఉప్పు బాగా తగ్గించండి')) {
+        sampleAudioUrl = '/audio/gnani_telugu_rx_narayana_rao.wav';
+      } else if (lower.includes('జలుబు') || lower.includes('దగ్గు') || lower.includes('గొంతు') || lower.includes('జ్వరం') || lower.includes('ఆకుపచ్చ దగ్గు సిరప్')) {
+        sampleAudioUrl = '/audio/gnani_telugu_rx_respiratory.wav';
+      } else if (lower.includes('आरव') || lower.includes('बुखार') || lower.includes('सिरप') || langCode.startsWith('hi')) {
+        sampleAudioUrl = '/audio/gnani_hindi_rx_aarav_kumar.wav';
+      } else if (langCode.startsWith('te')) {
+        sampleAudioUrl = '/audio/gnani_telugu_rx_narayana_rao.wav';
+      }
+
+      if (sampleAudioUrl) {
+        this.activeProvider = 'sample_recording';
+        recordDiagnosticStage({
+          stage: 'sample_wav',
+          outcomeCode: 'DEMO_SELECTED',
+          elapsedMs: 0,
+          component: 'indicSpeechService'
+        });
+        try {
+          if (this.sessionGeneration !== currentTurnGeneration || combinedSignal.aborted) {
+            return;
+          }
+          return await this.playAudioUrl(sampleAudioUrl, {
+            rate: options.rate || rate,
+            onStart: (info) => onStart({ ...info, provider: 'demo_recording', isDemoSample: true }),
+            onEnd,
+            onError,
+            onTimeUpdate
+          });
+        } catch (sampleErr) {
+          recordDiagnosticStage({
+            stage: 'sample_wav',
+            outcomeCode: 'SAMPLE_ERROR',
+            elapsedMs: 0,
+            component: 'indicSpeechService'
+          });
+          console.warn('Sample recording playback failed, falling through to browser speech:', sampleErr);
+        }
       }
     }
 
@@ -1070,75 +1138,108 @@ export class IndicSpeechService {
       return;
     }
 
-    // 2. Visible Browser Web Speech Fallback
+    // 3. Browser Speech Synthesis of ACTUAL text (Deterministic & Honest)
     if (options.strictGnani && options.suppressBrowserFallback) {
-      console.warn('Strict Gnani mode active: suppressing Edge browser voice fallback.');
+      console.warn('Strict Gnani mode active: suppressing browser voice fallback.');
       this.isSpeaking = false;
       this.lastSpeechEndTime = Date.now();
       if (this.conversationState === 'SPEAKING') {
         this.setConversationState('LISTENING');
       }
-      onError('Gnani TTS did not complete; Edge browser voice suppressed per strict Gnani setting.');
+      onError('Gnani TTS did not complete; browser voice suppressed per strict Gnani setting.');
       return;
     }
 
     this.activeProvider = 'browser_fallback';
-    if ('speechSynthesis' in window) {
-      window.speechSynthesis.cancel();
-      const utterance = new SpeechSynthesisUtterance(cleanSpeechText);
-      utterance.lang = langCode;
-      utterance.rate = rate;
-      utterance.pitch = pitch;
+    if (typeof window !== 'undefined' && 'speechSynthesis' in window) {
+      try {
+        window.speechSynthesis.cancel();
+        const utterance = new SpeechSynthesisUtterance(cleanSpeechText);
+        utterance.lang = langCode;
+        utterance.rate = rate;
+        utterance.pitch = pitch;
 
-      const voices = window.speechSynthesis.getVoices();
-      const bestVoice = getBestVoice(voices, langCode);
-      if (bestVoice) {
-        utterance.voice = bestVoice;
-      }
+        // Keep persistent reference on window to prevent Chromium/Edge V8 GC bug
+        window._ayuswarActiveUtterance = utterance;
 
-      return new Promise((resolve) => {
-        utterance.onstart = () => {
-          this.isSpeaking = true;
-          this.setConversationState('SPEAKING');
-          onStart({ provider: 'browser_fallback' });
-        };
+        const voices = window.speechSynthesis.getVoices();
+        const bestVoice = getBestVoice(voices, langCode);
+        if (bestVoice) {
+          utterance.voice = bestVoice;
+        }
 
-        utterance.onend = () => {
-          this.lastSpeechEndTime = Date.now();
-          // Echo settling cooldown
-          setTimeout(() => {
+        return new Promise((resolve) => {
+          let resolved = false;
+          const speechStartTime = Date.now();
+
+          const complete = (status) => {
+            if (resolved) return;
+            resolved = true;
+            window._ayuswarActiveUtterance = null;
+            this.lastSpeechEndTime = Date.now();
             this.isSpeaking = false;
             if (this.conversationState === 'SPEAKING') {
               this.setConversationState('LISTENING');
             }
-            onEnd();
+            recordDiagnosticStage({
+              stage: 'browser_fallback',
+              outcomeCode: status,
+              elapsedMs: Date.now() - speechStartTime,
+              component: 'indicSpeechService'
+            });
             this.ensureRecognitionActive();
             resolve();
-          }, 200);
+          };
+
+          utterance.onstart = () => {
+            this.isSpeaking = true;
+            this.setConversationState('SPEAKING');
+            onStart({ provider: 'browser_voice', isDemo: false, label: 'Browser Voice' });
+          };
+
+          utterance.onend = () => {
+            setTimeout(() => {
+              complete('OK');
+              onEnd();
+            }, 120);
+          };
+
+          utterance.onerror = (e) => {
+            complete('SPEECH_ERROR');
+            onError(e?.error || 'Browser speech synthesis error');
+          };
+
+          // Watchdog timer: estimate duration based on words + 4s buffer
+          const words = cleanSpeechText.split(/\s+/).length;
+          const watchdogMs = Math.max(3500, Math.round((words / 2.2) * 1000) + 4000);
           setTimeout(() => {
-            if (!this.isSpeaking) {
-              this.currentlySpeakingText = '';
-              this.currentlySpeakingWords = [];
+            if (!resolved && this.isSpeaking) {
+              complete('WATCHDOG_COMPLETED');
+              onEnd();
             }
-          }, 1500);
-        };
+          }, watchdogMs);
 
-        utterance.onerror = (e) => {
-          this.isSpeaking = false;
-          this.lastSpeechEndTime = Date.now();
-          if (this.conversationState === 'SPEAKING') {
-            this.setConversationState('LISTENING');
-          }
-          onError(e?.error || 'Speech synthesis error');
-          this.ensureRecognitionActive();
-          resolve();
-        };
-
-        window.speechSynthesis.speak(utterance);
-      });
+          window.speechSynthesis.speak(utterance);
+        });
+      } catch (synthErr) {
+        this.isSpeaking = false;
+        recordDiagnosticStage({
+          stage: 'browser_fallback',
+          outcomeCode: 'SYNTHESIS_THREW',
+          elapsedMs: 0,
+          component: 'indicSpeechService'
+        });
+        onError(synthErr?.message || 'Speech synthesis failed to initialize');
+      }
     } else {
       this.isSpeaking = false;
       this.lastSpeechEndTime = Date.now();
+      recordDiagnosticStage({
+        stage: 'browser_fallback',
+        outcomeCode: 'SPEECH_UNSUPPORTED',
+        elapsedMs: 0,
+        component: 'indicSpeechService'
+      });
       onError('Web Speech Synthesis is not supported in this browser.');
     }
   }
@@ -1382,6 +1483,13 @@ export class IndicSpeechService {
 
       recognition.onstart = () => {
         this.isRecognitionRunning = true;
+        recordDiagnosticStage({
+          stage: 'stt_mic',
+          micState: 'granted',
+          recognizer: 'web_speech',
+          outcomeCode: 'LISTENING',
+          component: 'indicSpeechService'
+        });
         onStatusChange({ isListening: true, langCode, provider: 'browser_fallback' });
       };
 
@@ -1398,6 +1506,13 @@ export class IndicSpeechService {
         }
 
         const spoken = (interim || final).trim();
+        recordDiagnosticStage({
+          stage: 'stt_result',
+          recognizer: 'web_speech',
+          outcomeCode: spoken ? 'TRANSCRIPT_RECEIVED' : 'EMPTY_RESULT',
+          hasTranscript: Boolean(spoken),
+          component: 'indicSpeechService'
+        });
         if (!spoken) return;
 
         // Half-Duplex Echo Blanking (Clinical Telephony Shield):
@@ -1431,6 +1546,13 @@ export class IndicSpeechService {
 
       recognition.onerror = (event) => {
         this.isRecognitionRunning = false;
+        recordDiagnosticStage({
+          stage: 'stt_mic',
+          micState: event.error === 'not-allowed' ? 'denied' : 'unknown',
+          recognizer: 'web_speech',
+          outcomeCode: event.error || 'ERROR',
+          component: 'indicSpeechService'
+        });
         let userMessage = event.error;
         if (event.error === 'not-allowed') {
           userMessage = 'Microphone permission denied. Please grant microphone access in browser settings.';

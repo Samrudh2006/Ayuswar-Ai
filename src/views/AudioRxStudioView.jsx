@@ -1483,61 +1483,51 @@ Patient: Narayana Rao | Age: 62y | Gender: Male | Lang: te-IN
             </p>
 
             <div style={{ display: 'flex', flexDirection: 'column', gap: '10px', width: '100%', boxSizing: 'border-box' }}>
-              <div style={{
-                display: 'grid',
-                gridTemplateColumns: 'repeat(auto-fit, minmax(min(100%, 180px), 1fr))',
-                gap: '8px',
-                width: '100%',
-                boxSizing: 'border-box',
-                alignItems: 'center'
-              }}>
-                <input
-                  type="tel"
-                  value={recipientPhone}
-                  onChange={(e) => setRecipientPhone(e.target.value)}
-                  placeholder="Patient 10-Digit Mobile Number"
-                  aria-label="Patient mobile number for WhatsApp prescription"
-                  style={{
-                    width: '100%',
-                    minWidth: 0,
-                    boxSizing: 'border-box',
-                    padding: '11px 14px',
-                    borderRadius: '10px',
-                    border: '1.5px solid #86EFAC',
-                    background: '#FFFFFF',
-                    fontSize: '13.5px',
-                    fontWeight: 600,
-                    color: '#081C24',
-                    outline: 'none'
-                  }}
-                />
-                <button
-                  onClick={handleRealWhatsAppDispatch}
-                  aria-label="Send audio prescription on WhatsApp"
-                  style={{
-                    width: '100%',
-                    minWidth: 0,
-                    boxSizing: 'border-box',
-                    padding: '11px 16px',
-                    borderRadius: '10px',
-                    border: 'none',
-                    background: '#16A34A',
-                    color: '#FFFFFF',
-                    fontSize: '13px',
-                    fontWeight: 800,
-                    cursor: 'pointer',
-                    display: 'flex',
-                    alignItems: 'center',
-                    justifyContent: 'center',
-                    gap: '6px',
-                    whiteSpace: 'nowrap',
-                    boxShadow: '0 4px 12px rgba(22, 163, 74, 0.3)'
-                  }}
-                >
-                  <Share2 size={15} />
-                  <span>Send on WhatsApp</span>
-                </button>
-              </div>
+              <input
+                type="tel"
+                value={recipientPhone}
+                onChange={(e) => setRecipientPhone(e.target.value)}
+                placeholder="Patient 10-Digit Mobile Number"
+                aria-label="Patient mobile number for WhatsApp prescription"
+                style={{
+                  width: '100%',
+                  minWidth: 0,
+                  boxSizing: 'border-box',
+                  padding: '11px 14px',
+                  borderRadius: '10px',
+                  border: '1.5px solid #86EFAC',
+                  background: '#FFFFFF',
+                  fontSize: '13.5px',
+                  fontWeight: 600,
+                  color: '#081C24',
+                  outline: 'none'
+                }}
+              />
+              <button
+                onClick={handleRealWhatsAppDispatch}
+                aria-label="Send audio prescription on WhatsApp"
+                style={{
+                  width: '100%',
+                  minWidth: 0,
+                  boxSizing: 'border-box',
+                  padding: '11px 16px',
+                  borderRadius: '10px',
+                  border: 'none',
+                  background: '#16A34A',
+                  color: '#FFFFFF',
+                  fontSize: '13.5px',
+                  fontWeight: 800,
+                  cursor: 'pointer',
+                  display: 'flex',
+                  alignItems: 'center',
+                  justifyContent: 'center',
+                  gap: '8px',
+                  boxShadow: '0 4px 12px rgba(22, 163, 74, 0.3)'
+                }}
+              >
+                <Share2 size={16} style={{ flexShrink: 0 }} />
+                <span>Send on WhatsApp</span>
+              </button>
 
               <div style={{
                 display: 'grid',
