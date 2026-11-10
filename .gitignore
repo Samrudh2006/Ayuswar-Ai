@@ -53,3 +53,7 @@ FINAL_SCORECARD.md
 
 *.traineddata
 .puppeteer*
+
+# Private Verification Evidence & Archives
+evidence/
+*.zip
