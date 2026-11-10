@@ -1174,6 +1174,16 @@ export class IndicSpeechService {
           }
         }
 
+        // Pre-compute word boundaries for live synchronized karaoke tracking
+        const words = cleanSpeechText.split(/\s+/).filter(Boolean);
+        const wordOffsets = [];
+        let curOffset = 0;
+        for (const w of words) {
+          const idx = cleanSpeechText.indexOf(w, curOffset);
+          wordOffsets.push(idx >= 0 ? idx : curOffset);
+          curOffset = (idx >= 0 ? idx : curOffset) + w.length;
+        }
+
         return new Promise((resolve) => {
           let resolved = false;
           const speechStartTime = Date.now();
@@ -1201,6 +1211,23 @@ export class IndicSpeechService {
             this.isSpeaking = true;
             this.setConversationState('SPEAKING');
             onStart({ provider: 'browser_voice', isDemo: false, label: 'Browser Voice' });
+          };
+
+          utterance.onboundary = (event) => {
+            if (typeof onTimeUpdate === 'function' && words.length > 0) {
+              const charIdx = event.charIndex || 0;
+              let wordIdx = 0;
+              for (let i = 0; i < wordOffsets.length; i++) {
+                if (charIdx >= wordOffsets[i]) {
+                  wordIdx = i;
+                } else {
+                  break;
+                }
+              }
+              const progress = Math.min(0.99, (wordIdx + 1) / words.length);
+              const estDuration = watchdogMs;
+              onTimeUpdate(progress * estDuration, estDuration);
+            }
           };
 
           utterance.onend = () => {

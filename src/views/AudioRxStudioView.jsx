@@ -419,23 +419,41 @@ export default function AudioRxStudioView() {
     const tokens = currentScript.tokens;
     let idx = 0;
 
-    // Start Karaoke Timer
-    const wordIntervalMs = Math.round(5500 / tokens.length);
+    // Pacing timer fallback for smooth visual token progression
+    const estimatedDurationMs = Math.max(7000, Math.round((tokens.length / 2.0) * 1000));
+    const wordIntervalMs = Math.round(estimatedDurationMs / Math.max(1, tokens.length));
     karaokeTimerRef.current = setInterval(() => {
       idx++;
       if (idx < tokens.length) {
         setKaraokeActiveIndex(idx);
         setActivePillHighlight(tokens[idx].pill);
       } else {
-        handleStopAudio();
+        if (karaokeTimerRef.current) {
+          clearInterval(karaokeTimerRef.current);
+          karaokeTimerRef.current = null;
+        }
       }
     }, wordIntervalMs);
 
-    // Trigger Speech via Unified Service
+    // Trigger Speech via Unified Service with onTimeUpdate for exact acoustic alignment
     speechService.speak(currentScript.fullText, {
       langCode: activeLang,
       voice: selectedGnaniVoice,
       rate: 0.92,
+      onTimeUpdate: (currentTimeMs, durationMs) => {
+        if (durationMs > 0 && tokens.length > 0) {
+          if (karaokeTimerRef.current) {
+            clearInterval(karaokeTimerRef.current);
+            karaokeTimerRef.current = null;
+          }
+          const progress = Math.min(0.99, currentTimeMs / durationMs);
+          const activeIdx = Math.floor(progress * tokens.length);
+          setKaraokeActiveIndex(activeIdx);
+          if (tokens[activeIdx]?.pill) {
+            setActivePillHighlight(tokens[activeIdx].pill);
+          }
+        }
+      },
       onEnd: () => handleStopAudio(),
       onError: () => handleStopAudio()
     });

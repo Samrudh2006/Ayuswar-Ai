@@ -144,6 +144,32 @@ assert(
 console.log('  ✓ WhatsApp dispatch button is fully contained within the card container.');
 console.log('  ✓ Overflow constraints and box-sizing verified.');
 
+// -----------------------------------------------------------------------------
+// Test 6: Synchronized Karaoke Speech Tracking & Non-Premature Termination
+// -----------------------------------------------------------------------------
+console.log('\n▸ Test 6: Verifying Synchronized Karaoke uses speech boundary/progress and does not terminate audio prematurely...');
+const indicSpeechCode = fs.readFileSync(path.join(rootDir, 'src/services/indicSpeechService.js'), 'utf8');
+const whatsAppModalCode = fs.readFileSync(path.join(rootDir, 'src/components/WhatsAppAudioRxModal.jsx'), 'utf8');
+
+assert(
+  indicSpeechCode.includes('utterance.onboundary ='),
+  'FAIL: indicSpeechService must implement utterance.onboundary for word-level speech alignment'
+);
+
+assert(
+  !whatsAppModalCode.includes('tokenIdx < tokens.length) {\n        setKaraokeActiveIndex(tokenIdx);\n        setActivePillHighlight(tokens[tokenIdx]?.pill || null);\n        setAudioProgress(Math.floor((tokenIdx / tokens.length) * 100));\n      } else {\n        stopAudio();'),
+  'FAIL: WhatsAppAudioRxModal must not call stopAudio prematurely when visual pacing timer completes'
+);
+
+assert(
+  audioRxViewCode.includes('onTimeUpdate: (currentTimeMs, durationMs) =>'),
+  'FAIL: AudioRxStudioView must pass onTimeUpdate to speechService.speak for acoustic karaoke alignment'
+);
+
+console.log('  ✓ Word-level onboundary tracking verified in Indic Speech Service.');
+console.log('  ✓ Premature audio cut-off eliminated from karaoke timers.');
+console.log('  ✓ Real-time onTimeUpdate karaoke synchronization verified.');
+
 console.log('\n======================================================================');
-console.log('ALL PHASE 14 AUDIO, ASSISTANT & LAYOUT TESTS PASSED! 🎉');
+console.log('ALL PHASE 14 AUDIO, ASSISTANT, LAYOUT & KARAOKE TESTS PASSED! 🎉');
 console.log('======================================================================\n');

@@ -418,11 +418,24 @@ Format strictly as JSON with keys "spokenNote" and "whatsappSummary".`;
       channel: 'opd_audio_rx',
       langCode: currentRx.langCode,
       rate: audioPlaybackRate,
+      onTimeUpdate: (currentTimeMs, durationMs) => {
+        if (durationMs > 0 && tokens.length > 0) {
+          if (karaokeTimerRef.current) {
+            clearInterval(karaokeTimerRef.current);
+            karaokeTimerRef.current = null;
+          }
+          const progress = Math.min(0.99, currentTimeMs / durationMs);
+          const activeIdx = Math.floor(progress * tokens.length);
+          setKaraokeActiveIndex(activeIdx);
+          setActivePillHighlight(tokens[activeIdx]?.pill || null);
+          setAudioProgress(Math.floor(progress * 100));
+        }
+      },
       onEnd: () => stopAudio(),
       onError: () => stopAudio()
     });
 
-    // Interval for visual word token progression
+    // Pacing interval fallback for visual word token progression
     const intervalTime = Math.max(250, Math.floor(750 / audioPlaybackRate));
     karaokeTimerRef.current = setInterval(() => {
       tokenIdx++;
@@ -431,7 +444,10 @@ Format strictly as JSON with keys "spokenNote" and "whatsappSummary".`;
         setActivePillHighlight(tokens[tokenIdx]?.pill || null);
         setAudioProgress(Math.floor((tokenIdx / tokens.length) * 100));
       } else {
-        stopAudio();
+        if (karaokeTimerRef.current) {
+          clearInterval(karaokeTimerRef.current);
+          karaokeTimerRef.current = null;
+        }
       }
     }, intervalTime);
   };
