@@ -1105,7 +1105,7 @@ Format strictly as JSON with keys "spokenNote" and "whatsappSummary".`;
             </div>
 
             {/* Direct WhatsApp Action Buttons */}
-            <div style={{ display: 'flex', gap: '12px', marginTop: 'auto' }}>
+            <div style={{ display: 'flex', gap: '12px', marginTop: 'auto', flexWrap: 'wrap' }}>
               <button
                 onClick={handleRedirectToWhatsApp}
                 style={{
