@@ -10,6 +10,8 @@ import React from 'react';
 
 export const ROUTE_IMPORTERS = {
   // Primary Public & Feature Routes
+  '/about': () => import('../views/AboutView'),
+  '/team': () => import('../views/AboutView'),
   '/technology': () => import('../views/ArchitectureView'),
   '/benchmarks': () => import('../views/ClinicalBenchmarkView'),
   '/language-matrix': () => import('../views/IndicLanguageMatrixView'),
@@ -118,6 +120,7 @@ export function initAllRoutesPreload() {
     '/scanner',
     '/audio-rx',
     '/acoustic-lab',
+    '/about',
     '/technology',
     '/benchmarks',
     '/language-matrix',

@@ -1,5 +1,5 @@
 import React, { useState } from 'react';
-import { Routes, Route, Navigate, useNavigate, useLocation } from 'react-router-dom';
+import { Routes, Route, Navigate, useNavigate, useLocation, Link } from 'react-router-dom';
 import Navbar from './components/Navbar';
 const HeroLanding = lazyWithRetry(() => import('./components/HeroLanding'));
 import FloatingAssistant from './components/FloatingAssistant';
@@ -482,7 +482,7 @@ export default function App() {
             <span style={{ opacity: 0.5 }}>•</span>
             <span>Built by <a href="https://github.com/Samrudh2006" target="_blank" rel="author noopener noreferrer" style={{ color: '#D4AF37', textDecoration: 'underline' }}>Samrudh</a> (Aditya University)</span>
             <span style={{ opacity: 0.5 }}>•</span>
-            <a href="/about" style={{ color: '#D4AF37', textDecoration: 'underline' }}>About & Team</a>
+            <Link to="/about" style={{ color: '#D4AF37', textDecoration: 'underline' }}>About & Team</Link>
           </div>
         </footer>
       )}

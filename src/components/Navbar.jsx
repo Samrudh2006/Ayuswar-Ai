@@ -436,6 +436,21 @@ export default function Navbar({
                       <div style={{ fontSize: '0.75rem', color: '#698892', marginTop: 1 }}>ICD-10 taxonomy & colloquial phrases</div>
                     </div>
                   </Link>
+
+                  <Link
+                    to="/about"
+                    onClick={() => setResourcesOpen(false)}
+                    onMouseEnter={() => preloadModule('/about')}
+                    onFocus={() => preloadModule('/about')}
+                    style={dropdownItemStyle(currentPath === '/about')}
+                    role="menuitem"
+                  >
+                    <User size={17} color="#0e7490" style={{ flexShrink: 0, marginTop: 2 }} />
+                    <div>
+                      <div style={{ fontWeight: 650, color: '#091E26', whiteSpace: 'nowrap' }}>About & Team</div>
+                      <div style={{ fontSize: '0.75rem', color: '#698892', marginTop: 1 }}>Creator, Aditya University & governance</div>
+                    </div>
+                  </Link>
                 </div>
               )}
             </div>
@@ -944,9 +959,9 @@ export default function Navbar({
                   </div>
                 </Link>
 
-                {/* Resources Section (2 Things) */}
+                {/* Resources Section (3 Modules) */}
                 <div style={{ fontWeight: 800, fontSize: '0.725rem', color: '#0F4C5C', textTransform: 'uppercase', letterSpacing: '0.06em', marginTop: 4, display: 'flex', alignItems: 'center', gap: 6 }}>
-                  <span>Resources (2 Modules)</span>
+                  <span>Resources & About</span>
                 </div>
 
                 <Link to="/language-matrix" onClick={() => setMobileMenuOpen(false)} style={dropdownItemStyle(currentPath === '/language-matrix')}>
@@ -962,6 +977,14 @@ export default function Navbar({
                   <div>
                     <div style={{ fontWeight: 700, color: '#091E26', fontSize: '0.825rem' }}>Clinical Knowledge & Lexicon</div>
                     <div style={{ fontSize: '0.7rem', color: '#698892' }}>ICD-10 taxonomy & colloquial phrases</div>
+                  </div>
+                </Link>
+
+                <Link to="/about" onClick={() => setMobileMenuOpen(false)} style={dropdownItemStyle(currentPath === '/about')}>
+                  <User size={18} color="#0F4C5C" style={{ flexShrink: 0, marginTop: 2 }} />
+                  <div>
+                    <div style={{ fontWeight: 700, color: '#091E26', fontSize: '0.825rem' }}>About Creator & Consortium</div>
+                    <div style={{ fontSize: '0.7rem', color: '#698892' }}>Satya Samrudh, Aditya University</div>
                   </div>
                 </Link>
               </div>

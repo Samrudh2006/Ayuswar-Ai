@@ -3828,6 +3828,9 @@ export default function HeroLanding({
               <a href="tel:112" style={{ color: '#FCA5A5', textDecoration: 'none', fontWeight: 800, display: 'flex', alignItems: 'center', gap: '4px' }}>
                 112 National Emergency
               </a>
+              <Link to="/about" style={{ color: '#FEF08A', textDecoration: 'none', fontWeight: 750 }}>
+                About Creator & Team
+              </Link>
               <a href="https://github.com/Samrudh2006/Ayuswar-Ai" target="_blank" rel="noopener noreferrer" style={{ color: '#FEF08A', textDecoration: 'none', fontWeight: 750 }}>
                 GitHub Open Source Code
               </a>
@@ -3855,14 +3858,17 @@ export default function HeroLanding({
             © 2026 AyuSwar AI. Built with precision for Bharat.
           </div>
           <div style={{ display: 'flex', gap: '20px', flexWrap: 'wrap' }}>
+            <Link to="/about" style={{ color: '#FFFFFF', fontWeight: 600, textDecoration: 'none' }}>
+              About & Team
+            </Link>
+            <Link to="/technology" style={{ color: '#FFFFFF', fontWeight: 600, textDecoration: 'none' }}>
+              ABDM Architecture
+            </Link>
             <Link to="/privacy" style={{ color: '#FFFFFF', fontWeight: 600, textDecoration: 'none' }}>
               Privacy Policy (DPDP Act)
             </Link>
             <Link to="/terms" style={{ color: '#FFFFFF', fontWeight: 600, textDecoration: 'none' }}>
               Terms of Clinical Use
-            </Link>
-            <Link to="/technology" style={{ color: '#FFFFFF', fontWeight: 600, textDecoration: 'none' }}>
-              ABDM Architecture
             </Link>
           </div>
         </div>
