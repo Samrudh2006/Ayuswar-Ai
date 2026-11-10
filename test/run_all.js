@@ -30,7 +30,7 @@ const suites = [
   { name: 'Phase 8: Gnani Indic Voice Pipeline', file: 'test/gnani_pipeline.test.js', count: 6 },
   { name: 'Phase 9: Acoustic DSP Physical Tone Gates', file: 'test/stage2_acoustic_verify.test.js', count: 8 },
   { name: 'Phase 10: Advanced Telephony & Clinical VAD', file: 'test/advanced_telephony_vad.test.js', count: 4 },
-  { name: 'Phase 11: Hero Flow Turn-Taking & Mutex Isolation', file: 'test/turn_taking_hero_flow.test.js', count: 7 }
+  { name: 'Phase 11: Hero Flow Turn-Taking & Mutex Isolation', file: 'test/turn_taking_hero_flow.test.js', count: 8 }
 ];
 
 console.clear();

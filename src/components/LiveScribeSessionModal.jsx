@@ -22,7 +22,8 @@ import {
   Download,
   Layers,
   Globe,
-  ArrowRight
+  ArrowRight,
+  Edit3
 } from 'lucide-react';
 import WhatsAppAudioRxModal from './WhatsAppAudioRxModal';
 import { CLINICAL_ENCOUNTERS } from '../data/clinicalEncounters';
@@ -31,6 +32,7 @@ import { reasonClinicalNoteWithEvon, EVON_MODEL_METADATA } from '../services/gna
 import { speechService } from '../services/indicSpeechService';
 import { resolveIndicVernacular } from '../data/indicVernacularOntology';
 import EvonStatusChip from './EvonStatusChip';
+import { clinicalOfflineStorage } from '../services/clinicalOfflineStorage';
 
 /**
  * LiveScribeSessionModal Component
@@ -79,6 +81,10 @@ export default function LiveScribeSessionModal({
   const [hasGnaniSttTranscribed, setHasGnaniSttTranscribed] = useState(false);
   const [isTranscribingChunk, setIsTranscribingChunk] = useState(false);
   const [lastSttError, setLastSttError] = useState(null);
+  const [editingDialogueIndex, setEditingDialogueIndex] = useState(-1);
+  const [editingDialogueText, setEditingDialogueText] = useState('');
+  const sessionGenerationRef = useRef(0);
+  const abortControllerRef = useRef(null);
 
   const dialogueIntervalRef = useRef(null);
   const micIntervalRef = useRef(null);
@@ -87,6 +93,30 @@ export default function LiveScribeSessionModal({
   const audioStreamRef = useRef(null);
   const chunkIntervalRef = useRef(null);
   const recordedChunksRef = useRef([]);
+
+  // Clean session isolation on patient switch or modal open
+  useEffect(() => {
+    sessionGenerationRef.current++;
+    if (abortControllerRef.current) {
+      try { abortControllerRef.current.abort(); } catch {}
+      abortControllerRef.current = null;
+    }
+    setDialogueList([]);
+    setLiveTranscriptInterim('');
+    setCurrentStep(0);
+    setIsRecording(false);
+    setIsRxSigned(false);
+    setShowWhatsAppModal(false);
+    setEvonReasoning(null);
+    setIsReasoningWithEvon(false);
+    setShowEvonDrawer(false);
+    setHasGnaniSttTranscribed(false);
+    setIsTranscribingChunk(false);
+    setLastSttError(null);
+    setEditingDialogueIndex(-1);
+    setEditingDialogueText('');
+    speechService.stopSpeaking();
+  }, [isOpen, safePatient?.id]);
 
   // Check Gnani operational status on mount
   useEffect(() => {
@@ -216,8 +246,19 @@ export default function LiveScribeSessionModal({
     setIsTranscribingChunk(true);
     setLastSttError(null);
     const targetLang = encFromList?.langCode || (safePatient?.language?.toLowerCase().includes('hindi') ? 'hi-IN' : 'te-IN');
+    const thisGen = sessionGenerationRef.current;
+    
+    if (abortControllerRef.current) {
+      try { abortControllerRef.current.abort(); } catch {}
+    }
+    abortControllerRef.current = new AbortController();
+
     try {
-      const res = await speechService.transcribeAudioWithGnani(blob, targetLang);
+      const res = await speechService.transcribeAudioWithGnani(blob, targetLang, {
+        signal: abortControllerRef.current.signal,
+        timeoutMs: 8000
+      });
+      if (sessionGenerationRef.current !== thisGen) return;
       if (res && res.transcript && res.transcript.trim()) {
         setHasGnaniSttTranscribed(true);
         setDialogueList(prev => [...prev, {
@@ -226,14 +267,17 @@ export default function LiveScribeSessionModal({
           text: res.transcript.trim(),
           isGnaniLive: true
         }]);
-      } else if (res?.fallbackRequired) {
+      } else if (res?.fallbackRequired && !res?.aborted) {
         // Gnani unavailable or key unset, keep fallback active
       }
     } catch (err) {
+      if (sessionGenerationRef.current !== thisGen) return;
       console.warn('Gnani STT chunk error:', err);
-      setLastSttError(err.message);
+      setLastSttError(err.message || 'STT transcription request timed out or was interrupted.');
     } finally {
-      setIsTranscribingChunk(false);
+      if (sessionGenerationRef.current === thisGen) {
+        setIsTranscribingChunk(false);
+      }
     }
   };
 
@@ -411,26 +455,50 @@ export default function LiveScribeSessionModal({
 
   const handleRunEvonReasoning = async () => {
     setIsReasoningWithEvon(true);
+    const thisGen = sessionGenerationRef.current;
     const transcriptText = dialogueList.map(d => `${d.speaker}: ${d.text}`).join('\n') || 
       'నమస్కారం డాక్టర్, 4 రోజుల నుంచి ఛాతీలో బరువుగా ఉంది, మెట్లు ఎక్కితే ఆయాసం వస్తోంది.';
     try {
       const res = await reasonClinicalNoteWithEvon(transcriptText, patientData);
+      if (sessionGenerationRef.current !== thisGen) return;
       setEvonReasoning(res);
       setShowEvonDrawer(true);
     } catch (err) {
+      if (sessionGenerationRef.current !== thisGen) return;
       console.warn('Evon reasoning error:', err);
     } finally {
-      setIsReasoningWithEvon(false);
+      if (sessionGenerationRef.current === thisGen) {
+        setIsReasoningWithEvon(false);
+      }
     }
   };
 
-  const handleSignPrescription = () => {
+  const handleSignPrescription = async () => {
     setIsSynthesizingRx(true);
+    const encounterRecord = {
+      id: safePatient?.id || `ENC-${Date.now()}`,
+      patientName: safePatient?.name || 'Patient',
+      age: safePatient?.age,
+      gender: safePatient?.gender,
+      dialogueList: [...dialogueList],
+      vitals: encounterData?.vitals || {},
+      prescriptions: encounterData?.prescriptions || [],
+      biomarkers: encounterData?.biomarkers || {},
+      notes: dialogueList.map(d => `${d.speaker}: ${d.text}`).join('\n'),
+      evonReasoning: evonReasoning || null,
+      signedAt: new Date().toISOString(),
+      timestamp: Date.now()
+    };
+    try {
+      await clinicalOfflineStorage.saveEncounter(encounterRecord);
+    } catch (e) {
+      console.warn('Failed to save encounter to offline storage:', e);
+    }
     setTimeout(() => {
       setIsSynthesizingRx(false);
       setIsRxSigned(true);
       setShowWhatsAppModal(true);
-      if (onCompleteEncounter) onCompleteEncounter(safePatient);
+      if (onCompleteEncounter) onCompleteEncounter(safePatient, encounterRecord);
     }, 1200);
   };
 
@@ -952,9 +1020,72 @@ export default function LiveScribeSessionModal({
                       </div>
                       <span style={{ fontSize: '9.5px', opacity: 0.7 }}>00:0{idx * 4 + 2}</span>
                     </div>
-                    <div style={{ fontSize: '13px', lineHeight: 1.5, fontWeight: 550 }}>
-                      {item.text}
+                    <div style={{ display: 'flex', alignItems: 'center', justifyContent: 'flex-end', marginTop: '-4px', marginBottom: '4px' }}>
+                      <button
+                        onClick={() => {
+                          setEditingDialogueIndex(idx);
+                          setEditingDialogueText(item.text);
+                        }}
+                        style={{
+                          background: 'transparent',
+                          border: 'none',
+                          color: isDoc ? '#94A3B8' : '#64748B',
+                          cursor: 'pointer',
+                          display: 'flex',
+                          alignItems: 'center',
+                          gap: '3px',
+                          fontSize: '10px',
+                          padding: '2px 4px',
+                          borderRadius: '4px'
+                        }}
+                        title="Edit clinical dialogue turn"
+                      >
+                        <Edit3 size={11} />
+                        <span>Edit</span>
+                      </button>
                     </div>
+
+                    {editingDialogueIndex === idx ? (
+                      <div style={{ display: 'flex', flexDirection: 'column', gap: '6px', marginTop: '4px' }}>
+                        <textarea
+                          value={editingDialogueText}
+                          onChange={(e) => setEditingDialogueText(e.target.value)}
+                          style={{
+                            width: '100%',
+                            padding: '6px 8px',
+                            borderRadius: '6px',
+                            border: '1px solid #38BDF8',
+                            fontSize: '12.5px',
+                            background: isDoc ? '#0D1527' : '#FFFFFF',
+                            color: isDoc ? '#FFFFFF' : '#1E293B',
+                            fontFamily: 'inherit',
+                            resize: 'vertical',
+                            minHeight: '48px'
+                          }}
+                        />
+                        <div style={{ display: 'flex', gap: '6px', justifyContent: 'flex-end' }}>
+                          <button
+                            onClick={() => setEditingDialogueIndex(-1)}
+                            style={{ padding: '3px 8px', fontSize: '11px', borderRadius: '4px', border: '1px solid #64748B', background: 'transparent', color: isDoc ? '#94A3B8' : '#64748B', cursor: 'pointer' }}
+                          >
+                            Cancel
+                          </button>
+                          <button
+                            onClick={() => {
+                              setDialogueList(prev => prev.map((d, i) => i === idx ? { ...d, text: editingDialogueText.trim() } : d));
+                              setEditingDialogueIndex(-1);
+                            }}
+                            style={{ padding: '3px 10px', fontSize: '11px', borderRadius: '4px', border: 'none', background: '#10B981', color: '#FFFFFF', fontWeight: 700, cursor: 'pointer' }}
+                          >
+                            Save Edit
+                          </button>
+                        </div>
+                      </div>
+                    ) : (
+                      <div style={{ fontSize: '13px', lineHeight: 1.5, fontWeight: 550 }}>
+                        {item.text}
+                      </div>
+                    )}
                   </div>
                 );
               })}
