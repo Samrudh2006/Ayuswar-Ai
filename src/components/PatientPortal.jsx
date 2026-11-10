@@ -589,7 +589,8 @@ export default function PatientPortal({
       color: '#D97706',
       bg: 'rgba(217, 119, 6, 0.1)',
       teluguAudioText: 'ఉదయం లేవగానే పరగడుపున ఈ పసుపు రంగు టాబ్లెట్ ఒక గ్లాసు నీళ్లతో వేసుకోండి.',
-      hindiAudioText: 'सुबह उठते ही खाली पेट यह पीली गोली एक गिलास पानी के साथ लें।'
+      hindiAudioText: 'सुबह उठते ही खाली पेट यह पीली गोली एक गिलास पानी के साथ लें।',
+      englishAudioText: 'Take this yellow tablet first thing in the morning on an empty stomach with a glass of water.'
     },
     {
       id: 'morning',
@@ -601,7 +602,8 @@ export default function PatientPortal({
       color: '#0F4C5C',
       bg: 'rgba(0, 0, 0, 0.07)',
       teluguAudioText: 'ఉదయం టిఫిన్ తిన్న తర్వాత ఈ ఇన్హేలర్ రెండు పఫ్స్ తీసుకోండి, తర్వాత నోరు పుక్కిలించండి.',
-      hindiAudioText: 'सुबह नाश्ते के बाद इस इन्हेलर के दो पफ लें, और फिर कुल्ला करें।'
+      hindiAudioText: 'सुबह नाश्ते के बाद इस इन्हेलर के दो पफ लें, और फिर कुल्ला करें।',
+      englishAudioText: 'Take two puffs of this inhaler after breakfast in the morning, then rinse your mouth thoroughly.'
     },
     {
       id: 'afternoon',
@@ -613,7 +615,8 @@ export default function PatientPortal({
       color: '#3B82F6',
       bg: 'rgba(59, 130, 246, 0.1)',
       teluguAudioText: 'మధ్యాహ్నం భోజనం చేసిన తర్వాత ఈ ఎరుపు రంగు క్యాప్సూల్ ఒకసారి వేసుకోండి.',
-      hindiAudioText: 'दोपहर खाने के बाद यह लाल कैप्सूल एक बार लें।'
+      hindiAudioText: 'दोपहर खाने के बाद यह लाल कैप्सूल एक बार लें।',
+      englishAudioText: 'Take this red capsule once in the afternoon after having your lunch.'
     },
     {
       id: 'evening',
@@ -625,7 +628,8 @@ export default function PatientPortal({
       color: '#D97706',
       bg: 'rgba(217, 119, 6, 0.1)',
       teluguAudioText: 'సాయంత్రం వేళల్లో వేడి నీళ్ల ఆవిరి పట్టండి మరియు గొంతు నొప్పి తగ్గడానికి ఈ మాత్ర చప్పరించండి.',
-      hindiAudioText: 'शाम के समय गर्म पानी की भाप लें और गले की राहत के लिए यह गोली चूसें।'
+      hindiAudioText: 'शाम के समय गर्म पानी की भाप लें और गले की राहत के लिए यह गोली चूसें।',
+      englishAudioText: 'In the evening, take steam inhalation and dissolve this lozenge slowly for throat soothing.'
     },
     {
       id: 'night',
@@ -637,7 +641,8 @@ export default function PatientPortal({
       color: '#10B981',
       bg: 'rgba(16, 185, 129, 0.1)',
       teluguAudioText: 'రాత్రి భోజనం తర్వాత పడుకోవడానికి ముందు ఈ నీలం రంగు మాత్ర ఒకటి వేసుకోండి.',
-      hindiAudioText: 'रात के खाने के बाद सोने से पहले यह नीली गोली एक बार लें।'
+      hindiAudioText: 'रात के खाने के बाद सोने से पहले यह नीली गोली एक बार लें।',
+      englishAudioText: 'Take this blue tablet once at night after dinner before going to sleep.'
     }
   ]);
 
@@ -685,7 +690,7 @@ export default function PatientPortal({
 
       const textToSpeak = customText || (selectedLanguage === 'Telugu' 
         ? currentPill.teluguAudioText 
-        : currentPill.hindiAudioText);
+        : (selectedLanguage === 'Hindi' ? currentPill.hindiAudioText : (currentPill.englishAudioText || currentPill.teluguAudioText)));
       const langCode = selectedLanguage === 'Telugu' ? 'te-IN' : (selectedLanguage === 'Hindi' ? 'hi-IN' : 'en-IN');
 
       speechService.speak(textToSpeak, {
@@ -4461,14 +4466,14 @@ export default function PatientPortal({
                           </div>
 
                           <div style={{ fontSize: '12px', color: '#006D6D', marginTop: '6px', fontStyle: 'italic' }}>
-                            "{selectedLanguage === 'Telugu' ? slot.teluguAudioText : slot.hindiAudioText}"
+                            "{selectedLanguage === 'Telugu' ? slot.teluguAudioText : (selectedLanguage === 'Hindi' ? slot.hindiAudioText : slot.englishAudioText)}"
                           </div>
                         </div>
                       </div>
 
                       <button
                         onClick={() => handlePlayVoicePrescription(
-                          selectedLanguage === 'Telugu' ? slot.teluguAudioText : slot.hindiAudioText,
+                          selectedLanguage === 'Telugu' ? slot.teluguAudioText : (selectedLanguage === 'Hindi' ? slot.hindiAudioText : slot.englishAudioText),
                           slot.id
                         )}
                         style={{

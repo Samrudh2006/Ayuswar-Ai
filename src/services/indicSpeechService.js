@@ -1154,6 +1154,9 @@ export class IndicSpeechService {
     if (typeof window !== 'undefined' && 'speechSynthesis' in window) {
       try {
         window.speechSynthesis.cancel();
+        if (window.speechSynthesis.paused) {
+          try { window.speechSynthesis.resume(); } catch {}
+        }
         const utterance = new SpeechSynthesisUtterance(cleanSpeechText);
         utterance.lang = langCode;
         utterance.rate = rate;
@@ -1166,6 +1169,9 @@ export class IndicSpeechService {
         const bestVoice = getBestVoice(voices, langCode);
         if (bestVoice) {
           utterance.voice = bestVoice;
+          if (bestVoice.lang) {
+            utterance.lang = bestVoice.lang;
+          }
         }
 
         return new Promise((resolve) => {
@@ -1220,6 +1226,9 @@ export class IndicSpeechService {
           }, watchdogMs);
 
           window.speechSynthesis.speak(utterance);
+          if (window.speechSynthesis.paused) {
+            try { window.speechSynthesis.resume(); } catch {}
+          }
         });
       } catch (synthErr) {
         this.isSpeaking = false;
