@@ -1464,7 +1464,7 @@ Patient: Narayana Rao | Age: 62y | Gender: Male | Lang: te-IN
           </div>
 
           {/* Real WhatsApp Dispatch Engine Box */}
-          <div style={{ background: '#F0FDF4', border: '1.5px solid #86EFAC', borderRadius: '16px', padding: '20px 18px', boxSizing: 'border-box', overflow: 'hidden' }}>
+          <div style={{ background: '#F0FDF4', border: '1.5px solid #86EFAC', borderRadius: '16px', padding: '20px 18px', boxSizing: 'border-box', overflow: 'hidden', width: '100%', maxWidth: '100%' }}>
             <div style={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between', marginBottom: '10px', flexWrap: 'wrap', gap: '8px' }}>
               <div style={{ display: 'flex', alignItems: 'center', gap: '8px', color: '#166534', fontWeight: 800, fontSize: '15px' }}>
                 <MessageSquare size={18} color="#16A34A" />
@@ -1479,8 +1479,15 @@ Patient: Narayana Rao | Age: 62y | Gender: Male | Lang: te-IN
               Sends the patient their spoken prescription, pill color codes, and audio listening link directly to their real WhatsApp app.
             </p>
 
-            <div style={{ display: 'flex', flexDirection: 'column', gap: '10px' }}>
-              <div style={{ display: 'flex', gap: '8px', flexWrap: 'wrap' }}>
+            <div style={{ display: 'flex', flexDirection: 'column', gap: '10px', width: '100%', boxSizing: 'border-box' }}>
+              <div style={{
+                display: 'grid',
+                gridTemplateColumns: 'repeat(auto-fit, minmax(min(100%, 180px), 1fr))',
+                gap: '8px',
+                width: '100%',
+                boxSizing: 'border-box',
+                alignItems: 'center'
+              }}>
                 <input
                   type="tel"
                   value={recipientPhone}
@@ -1488,9 +1495,8 @@ Patient: Narayana Rao | Age: 62y | Gender: Male | Lang: te-IN
                   placeholder="Patient 10-Digit Mobile Number"
                   aria-label="Patient mobile number for WhatsApp prescription"
                   style={{
-                    flex: '1 1 180px',
-                    minWidth: 0,
                     width: '100%',
+                    minWidth: 0,
                     boxSizing: 'border-box',
                     padding: '11px 14px',
                     borderRadius: '10px',
@@ -1506,8 +1512,8 @@ Patient: Narayana Rao | Age: 62y | Gender: Male | Lang: te-IN
                   onClick={handleRealWhatsAppDispatch}
                   aria-label="Send audio prescription on WhatsApp"
                   style={{
-                    flex: '1 1 auto',
-                    minWidth: 'fit-content',
+                    width: '100%',
+                    minWidth: 0,
                     boxSizing: 'border-box',
                     padding: '11px 16px',
                     borderRadius: '10px',
@@ -1530,12 +1536,18 @@ Patient: Narayana Rao | Age: 62y | Gender: Male | Lang: te-IN
                 </button>
               </div>
 
-              <div style={{ display: 'flex', gap: '8px', flexWrap: 'wrap' }}>
+              <div style={{
+                display: 'grid',
+                gridTemplateColumns: 'repeat(auto-fit, minmax(min(100%, 140px), 1fr))',
+                gap: '8px',
+                width: '100%',
+                boxSizing: 'border-box'
+              }}>
                 <button
                   onClick={handleCopyPrescriptionText}
                   aria-label="Copy formatted prescription text"
                   style={{
-                    flex: '1 1 140px',
+                    width: '100%',
                     minWidth: 0,
                     boxSizing: 'border-box',
                     padding: '9px 12px',
@@ -1561,13 +1573,13 @@ Patient: Narayana Rao | Age: 62y | Gender: Male | Lang: te-IN
                   onClick={handleRealWhatsAppDispatch}
                   aria-label="Open WhatsApp Web"
                   style={{
-                    flex: '1 1 140px',
+                    width: '100%',
                     minWidth: 0,
                     boxSizing: 'border-box',
                     padding: '9px 12px',
                     borderRadius: '8px',
                     border: '1px solid #86EFAC',
-                    background: '#E8F5E9',
+                    background: '#FFFFFF',
                     color: '#166534',
                     fontSize: '12px',
                     fontWeight: 700,
@@ -1575,21 +1587,20 @@ Patient: Narayana Rao | Age: 62y | Gender: Male | Lang: te-IN
                     display: 'flex',
                     alignItems: 'center',
                     justifyContent: 'center',
-                    gap: '4px',
+                    gap: '6px',
                     whiteSpace: 'nowrap'
                   }}
                 >
-                  <ExternalLink size={13} />
+                  <ExternalLink size={14} />
                   <span>Open WhatsApp Web</span>
                 </button>
               </div>
-
-              {whatsAppToast && (
-                <div style={{ marginTop: '6px', padding: '10px', background: '#DCFCE7', borderRadius: '8px', fontSize: '12px', color: '#166534', fontWeight: 700, display: 'flex', alignItems: 'center', gap: '6px' }}>
-                  <CheckCircle2 size={16} />
-                  <span>WhatsApp dispatch opened for {recipientPhone}. Prescription sent successfully!</span>
-                </div>
-              )}
+            {whatsAppToast && (
+              <div style={{ marginTop: '10px', padding: '10px', background: '#DCFCE7', borderRadius: '8px', fontSize: '12px', color: '#166534', fontWeight: 700, display: 'flex', alignItems: 'center', gap: '6px' }}>
+                <CheckCircle2 size={16} />
+                <span>WhatsApp dispatch opened for {recipientPhone}. Prescription sent successfully!</span>
+              </div>
+            )}
             </div>
           </div>
 
