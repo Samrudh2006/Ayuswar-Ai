@@ -4,6 +4,14 @@
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=5.0, viewport-fit=cover, interactive-widget=resizes-content" />
     <meta http-equiv="X-UA-Compatible" content="IE=edge" />
+    <script>
+      (function() {
+        try {
+          var saved = localStorage.getItem('ayuswar_selected_language');
+          if (saved) { document.documentElement.lang = saved; }
+        } catch (e) {}
+      })();
+    </script>
 
     <!-- Core SEO & Entity Meta Tags -->
     <title>AyuSwar AI: Sovereign Indic Clinical Voice Scribe</title>

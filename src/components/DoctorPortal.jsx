@@ -1476,12 +1476,12 @@ export default function DoctorPortal({
           {/* Navigation Items (Exact Lucide Icons & Sizing Matching User Design) */}
           <nav style={{ display: 'flex', flexDirection: 'column', gap: '8px', width: '100%' }}>
             {[
-              { id: 'dashboard', label: 'Dashboard', icon: LayoutGrid },
-              { id: 'opd_queue', label: 'OPD Queue & Patients', icon: Users },
-              { id: 'reports', label: 'Reports & Lab', icon: FlaskConical },
-              { id: 'prescriptions', label: 'Prescriptions', icon: ClipboardPlus },
-              { id: 'clinical_library', label: 'Clinical Library', icon: BookOpenCheck },
-              { id: 'settings', label: 'Settings', icon: Settings }
+              { id: 'dashboard', label: t ? t('doctor.dashboard', 'Dashboard') : 'Dashboard', icon: LayoutGrid },
+              { id: 'opd_queue', label: t ? t('doctor.opdQueue') : 'OPD Queue & Patients', icon: Users },
+              { id: 'reports', label: t ? t('doctor.reports', 'Reports & Lab') : 'Reports & Lab', icon: FlaskConical },
+              { id: 'prescriptions', label: t ? t('doctor.prescriptions', 'Prescriptions') : 'Prescriptions', icon: ClipboardPlus },
+              { id: 'clinical_library', label: t ? t('doctor.library', 'Clinical Library') : 'Clinical Library', icon: BookOpenCheck },
+              { id: 'settings', label: t ? t('doctor.settings', 'Settings') : 'Settings', icon: Settings }
             ].map(item => {
               const Icon = item.icon;
               const isActive = activeTab === item.id || (item.id === 'opd_queue' && (activeTab === 'patients' || activeTab === 'appointments' || activeTab === 'opd_queue'));
@@ -2072,7 +2072,7 @@ export default function DoctorPortal({
                           Good Morning, {doctorName ? doctorName.split(',')[0] : 'Dr. Priya Sharma'}
                         </h1>
                         <span className="ayuswar-accent-badge">
-                          Clinician Seva Portal
+                          {t ? t('doctor.attendingClinician') : 'Clinician Seva Portal'}
                         </span>
                         <span style={{ fontSize: '10.5px', background: '#FEF3C7', color: '#92400E', border: '1px solid #FCD34D', padding: '2px 8px', borderRadius: '12px', fontWeight: 750 }}>
                           Sample data
@@ -2916,7 +2916,7 @@ export default function DoctorPortal({
                 <div>
                   <div style={{ display: 'flex', alignItems: 'center', gap: '10px' }}>
                     <h2 style={{ fontSize: '22px', fontWeight: 800, color: '#081C24', fontFamily: 'var(--font-main)', margin: 0 }}>
-                      OPD Queue & Patients
+                      {t ? t('doctor.opdQueue') : 'OPD Queue & Patients'}
                     </h2>
                     <SampleDataChip />
                   </div>

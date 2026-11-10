@@ -107,7 +107,12 @@ export const TRANSLATIONS = {
     'auth.errOtpInvalid': 'Invalid OTP code. For demo, use 123456.',
 
     // Doctor Portal & Scribe
+    'doctor.dashboard': 'Dashboard',
     'doctor.opdQueue': 'OPD Consultation Queue',
+    'doctor.reports': 'Reports & Lab',
+    'doctor.prescriptions': 'Prescriptions',
+    'doctor.library': 'Clinical Library',
+    'doctor.settings': 'Settings',
     'doctor.attendingClinician': 'Attending Clinician',
     'doctor.ambientScribeTitle': 'Live Ambient Voice Scribe Studio',
     'doctor.recordingActive': 'Live Ambient Streaming',
@@ -273,7 +278,12 @@ export const TRANSLATIONS = {
     'auth.errOtpInvalid': 'తప్పుడు ఓటీపీ కోడ్. డెమో కోసం 123456 ఉపయోగించండి.',
 
     // Doctor Portal & Scribe
+    'doctor.dashboard': 'డ్యాష్‌బోర్డ్',
     'doctor.opdQueue': 'ఓపీడీ సంప్రదింపుల వరుస',
+    'doctor.reports': 'నివేదికలు & ల్యాబ్',
+    'doctor.prescriptions': 'ప్రిస్క్రిప్షన్లు',
+    'doctor.library': 'క్లినికల్ లైబ్రరీ',
+    'doctor.settings': 'సెట్టింగ్‌లు',
     'doctor.attendingClinician': 'హాజరైన వైద్యులు',
     'doctor.ambientScribeTitle': 'లైవ్ యాంబియంట్ వాయిస్ స్క్రైబ్ స్టూడియో',
     'doctor.recordingActive': 'ప్రత్యక్ష వాతావరణ రికార్డింగ్',
@@ -439,7 +449,12 @@ export const TRANSLATIONS = {
     'auth.errOtpInvalid': 'अमान्य ओटीपी कोड। डेमो के लिए 123456 का उपयोग करें।',
 
     // Doctor Portal & Scribe
+    'doctor.dashboard': 'डैशबोर्ड',
     'doctor.opdQueue': 'ओपीडी परामर्श कतार',
+    'doctor.reports': 'रिपोर्ट्स एवं लैब',
+    'doctor.prescriptions': 'दवा पर्चियां',
+    'doctor.library': 'क्लिनिकल लाइब्रेरी',
+    'doctor.settings': 'सेटिंग्स',
     'doctor.attendingClinician': 'उपस्थित चिकित्सक',
     'doctor.ambientScribeTitle': 'लाइव एम्बिएंट वॉइस स्क्राइब स्टूडियो',
     'doctor.recordingActive': 'लाइव परिवेश रिकॉर्डिंग सक्रिय',
@@ -605,7 +620,12 @@ export const TRANSLATIONS = {
     'auth.errOtpInvalid': 'தவறான ஓடிபி குறியீடு. டெமோவிற்கு 123456 பயன்படுத்தவும்.',
 
     // Doctor Portal & Scribe
+    'doctor.dashboard': 'டாஷ்போர்டு',
     'doctor.opdQueue': 'ஓபிடி மருத்துவ வரிசை',
+    'doctor.reports': 'அறிக்கைகள் & ஆய்வகம்',
+    'doctor.prescriptions': 'மருந்து பரிந்துரைகள்',
+    'doctor.library': 'மருத்துவ நூலகம்',
+    'doctor.settings': 'அமைப்புகள்',
     'doctor.attendingClinician': 'பங்கேற்கும் மருத்துவர்',
     'doctor.ambientScribeTitle': 'நேரலை சுற்றுப்புற குரல் ஸ்க்ரைப் ஸ்டுடியோ',
     'doctor.recordingActive': 'நேரலை குரல் பதிவு செயலில் உள்ளது',
@@ -771,7 +791,12 @@ export const TRANSLATIONS = {
     'auth.errOtpInvalid': 'ತಪ್ಪಾದ ಒಟಿಪಿ ಕೋಡ್. ಡೆಮೊಗಾಗಿ 123456 ಬಳಸಿ.',
 
     // Doctor Portal & Scribe
+    'doctor.dashboard': 'ಡ್ಯಾಶ್‌ಬೋರ್ಡ್',
     'doctor.opdQueue': 'ಒಪಿಡಿ ಸಮಾಲೋಚನೆ ಸಾಲು',
+    'doctor.reports': 'ವರದಿಗಳು ಮತ್ತು ಲ್ಯಾಬ್',
+    'doctor.prescriptions': 'ಔಷಧಿ ಚೀಟಿಗಳು',
+    'doctor.library': 'ಕ್ಲಿನಿಕಲ್ ಲೈಬ್ರರಿ',
+    'doctor.settings': 'ಸೆಟ್ಟಿಂಗ್‌ಗಳು',
     'doctor.attendingClinician': 'ಹಾಜರಾದ ವೈದ್ಯರು',
     'doctor.ambientScribeTitle': 'ಲೈವ್ ಆಂಬಿಯೆಂಟ್ ಧ್ವನಿ ಸ್ಕ್ರೈಬ್ ಸ್ಟುಡಿಯೋ',
     'doctor.recordingActive': 'ಲೈವ್ ಧ್ವನಿ ರೆಕಾರ್ಡಿಂಗ್ ಸಕ್ರಿಯವಾಗಿದೆ',
@@ -937,7 +962,12 @@ export const TRANSLATIONS = {
     'auth.errOtpInvalid': 'अवैध ओटीपी कोड. डेमोसाठी 123456 वापरा.',
 
     // Doctor Portal & Scribe
+    'doctor.dashboard': 'डॅशबोर्ड',
     'doctor.opdQueue': 'ओपीडी सल्लामसलत रांग',
+    'doctor.reports': 'अहवाल आणि प्रयोगशाळा',
+    'doctor.prescriptions': 'औषध प्रिस्क्रिप्शन',
+    'doctor.library': 'क्लिनिकल लायब्ररी',
+    'doctor.settings': 'सेटिंग्ज',
     'doctor.attendingClinician': 'उपस्थित डॉक्टर',
     'doctor.ambientScribeTitle': 'लाइव्ह अ‍ॅम्बियंट व्हॉइस स्क्राइब स्टुडिओ',
     'doctor.recordingActive': 'लाइव्ह ध्वनीमुद्रण सक्रिय',

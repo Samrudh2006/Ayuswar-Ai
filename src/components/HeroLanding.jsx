@@ -724,18 +724,26 @@ export default function HeroLanding({
               textWrap: 'balance',
               marginBottom: '18px'
             }}>
-              <span className="kinetic-word" style={{ animationDelay: '0.08s', marginRight: '0.28em' }}>Voice-First</span>
-              <span className="kinetic-word" style={{ animationDelay: '0.2s', marginRight: '0.28em' }}>Health</span>
-              <span className="kinetic-word" style={{ animationDelay: '0.32s' }}>Screening</span>
-              <br />
-              <span className="kinetic-word" style={{
-                color: '#091E26',
-                fontWeight: 800,
-                animationDelay: '0.45s',
-                display: 'inline-block'
-              }}>
-                for India.
-              </span>
+              {selectedLanguage && selectedLanguage !== 'en-IN' ? (
+                <span className="kinetic-word" style={{ animationDelay: '0.08s', display: 'inline-block' }}>
+                  {t('landing.heroTitle')}
+                </span>
+              ) : (
+                <>
+                  <span className="kinetic-word" style={{ animationDelay: '0.08s', marginRight: '0.28em' }}>Voice-First</span>
+                  <span className="kinetic-word" style={{ animationDelay: '0.2s', marginRight: '0.28em' }}>Health</span>
+                  <span className="kinetic-word" style={{ animationDelay: '0.32s' }}>Screening</span>
+                  <br />
+                  <span className="kinetic-word" style={{
+                    color: '#091E26',
+                    fontWeight: 800,
+                    animationDelay: '0.45s',
+                    display: 'inline-block'
+                  }}>
+                    {t('landing.heroTitle') ? 'for India.' : 'for Bharat.'}
+                  </span>
+                </>
+              )}
             </h1>
 
             {/* Dynamic Real-Time Typing Animation Pill */}
