@@ -173,7 +173,61 @@ console.log('--- RUNNING PHASE 11: HERO FLOW TURN-TAKING & ROBUSTNESS TESTS ---'
   console.log('✓ Test 5 Passed: Prescription DSC signing is strictly idempotent with zero duplicate state.');
 }
 
+// 6. In-Flight Barge-In Interruption & Mutex Reset
+{
+  const speechService = new IndicSpeechService();
+  speechService.isSpeaking = true;
+  speechService.setConversationState('SPEAKING');
+  speechService.inFlightTtsController = new AbortController();
+  const priorGeneration = speechService.sessionGeneration;
+
+  let bargeInFired = false;
+  speechService.activeSessionCallbacks = {
+    onBargeIn: ({ reason }) => {
+      if (reason === 'user_bargein') bargeInFired = true;
+    }
+  };
+
+  // User starts speaking (barge-in event)
+  speechService.interruptAssistant('user_bargein');
+
+  assert.strictEqual(speechService.isSpeaking, false, 'isSpeaking must immediately drop to false on barge-in');
+  assert.strictEqual(speechService.conversationState, 'LISTENING', 'Conversation state must switch cleanly to LISTENING');
+  assert.strictEqual(speechService.sessionGeneration > priorGeneration, true, 'Session generation must advance on interrupt');
+  assert.strictEqual(bargeInFired, true, 'onBargeIn callback must be invoked with user_bargein reason');
+
+  console.log('✓ Test 6 Passed: In-flight speech barge-in aborts active requests and recovers state to LISTENING.');
+}
+
+// 7. Strict Honest Provider Label Transitions (No Spoofed Live States)
+{
+  const speechService = new IndicSpeechService();
+
+  // Test Case A: Native sample playback
+  speechService.activeProvider = 'gnani_timbre_native';
+  speechService.lastGnaniSuccessTime = Date.now(); // Even if earlier ping was successful
+  speechService.gnaniAvailable = true;
+  const sampleInfo = speechService.getProviderInfo();
+  assert.strictEqual(sampleInfo.isGnani, false, 'Sample recording must NOT report isGnani=true');
+  assert.ok(sampleInfo.label.includes('Sample recording'), 'Sample recording label must be explicit');
+  assert.ok(!sampleInfo.label.includes('LIVE via Server'), 'Sample audio must not claim live server synthesis');
+
+  // Test Case B: Browser Web Speech fallback
+  speechService.activeProvider = 'browser_fallback';
+  const fallbackInfo = speechService.getProviderInfo();
+  assert.strictEqual(fallbackInfo.isGnani, false, 'Browser fallback must NOT report isGnani=true');
+  assert.ok(fallbackInfo.label.includes('Browser speech fallback'), 'Browser fallback label must be explicit');
+
+  // Test Case C: Verified live synthesis
+  speechService.activeProvider = 'gnani_tts_live';
+  const liveInfo = speechService.getProviderInfo();
+  assert.strictEqual(liveInfo.isGnani, true, 'Live synthesis must report isGnani=true');
+  assert.ok(liveInfo.label.includes('LIVE via Server'), 'Live synthesis label must contain LIVE');
+
+  console.log('✓ Test 7 Passed: Provider labels strictly track active playback source without spoofing live status.');
+}
+
 console.log('======================================================================');
-console.log('ALL 5 HERO FLOW TURN-TAKING & ROBUSTNESS TESTS PASSED! 🎉');
+console.log('ALL 7 HERO FLOW TURN-TAKING & ROBUSTNESS TESTS PASSED! 🎉');
 console.log('======================================================================');
 

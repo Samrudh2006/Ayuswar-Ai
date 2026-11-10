@@ -382,6 +382,11 @@ export class IndicSpeechService {
     this.currentlySpeakingWords = [];
     this.lastSpeechEndTime = 0;
 
+    // In-flight request controllers & session generation guards
+    this.inFlightTtsController = null;
+    this.inFlightSttController = null;
+    this.sessionGeneration = 0;
+
     // Register with Global Audio Coordinator for single-channel mutex
     globalAudioCoordinator.registerChannel('speech_service', () => this.stopSpeaking());
   }
@@ -485,21 +490,23 @@ export class IndicSpeechService {
   }
 
   getProviderInfo() {
-    const isLive = Boolean(this.activeProvider === 'gnani_tts_live' || (this.gnaniAvailable && this.lastGnaniSuccessTime));
+    const isExplicitFallback = this.activeProvider === 'browser_fallback';
+    const isSampleAudio = this.activeProvider === 'gnani_timbre_native' || this.activeProvider === 'gnani_tts_static';
+    const isLive = !isExplicitFallback && !isSampleAudio && Boolean(this.activeProvider === 'gnani_tts_live' || (this.gnaniAvailable && this.lastGnaniSuccessTime));
     const isUnavailable = Boolean(this.gnaniStatusData && this.gnaniStatusData.status === 'UNAVAILABLE');
     const isUnconfigured = !this.gnaniAvailable && !isUnavailable;
 
     let displayLabel = 'Browser speech fallback (Web Speech API)';
-    if (this.activeProvider === 'gnani_tts_live' || isLive) {
+    if (isLive) {
       displayLabel = 'Live Gnani Timbre (LIVE via Server)';
-    } else if (this.activeProvider === 'gnani_timbre_native' || this.activeProvider === 'gnani_tts_static') {
-      displayLabel = 'Sample recording (pre-generated)';
+    } else if (isSampleAudio) {
+      displayLabel = 'Sample recording (pre-generated Gnani Timbre)';
     } else if (isUnavailable) {
-      displayLabel = 'Gnani.ai Indic Voice (Configured - Upstream Server Error)';
+      displayLabel = 'Gnani Indic Voice (Server Error - Using Browser Fallback)';
     }
 
     return {
-      provider: isLive ? 'gnani_live' : (isUnavailable ? 'gnani_unavailable' : 'browser_fallback'),
+      provider: isLive ? 'gnani_live' : (isSampleAudio ? 'gnani_sample' : (isUnavailable ? 'gnani_unavailable' : 'browser_fallback')),
       isGnani: isLive,
       status: isLive ? 'LIVE' : (isUnavailable ? 'UNAVAILABLE' : 'UNCONFIGURED'),
       hasCredentials: Boolean(this.gnaniAvailable),
@@ -507,9 +514,11 @@ export class IndicSpeechService {
       label: displayLabel,
       notes: isLive
         ? 'Real-time Indic neural speech verified from Gnani server.'
-        : isUnavailable
-          ? 'Gnani server credentials configured, but upstream returned an error. Using safe browser speech fallback.'
-          : 'Server GNANI_API_KEY unset; running safe browser speech fallback.'
+        : isSampleAudio
+          ? 'Playing high-fidelity packaged sample audio (Not live server synthesis).'
+          : isUnavailable
+            ? 'Gnani server credentials configured, but upstream returned an error. Using safe browser speech fallback.'
+            : 'Server GNANI_API_KEY unset; running safe browser speech fallback.'
     };
   }
 
@@ -559,10 +568,26 @@ export class IndicSpeechService {
    * Transcribe Audio Chunk using Serverless Gnani STT (/api/gnani/stt)
    * If Gnani server route is unconfigured or fails, returns { transcript: null, fallbackRequired: true }
    */
-  async transcribeAudioWithGnani(audioBlob, langCode = 'te-IN') {
+  async transcribeAudioWithGnani(audioBlob, langCode = 'te-IN', options = {}) {
+    if (options.signal?.aborted) {
+      return { transcript: null, fallbackRequired: true, aborted: true };
+    }
     if (this.gnaniAvailable === false) {
       return { transcript: null, fallbackRequired: true };
     }
+
+    if (this.inFlightSttController) {
+      try { this.inFlightSttController.abort(); } catch {}
+      this.inFlightSttController = null;
+    }
+    const currentGen = this.sessionGeneration;
+    const sttController = new AbortController();
+    this.inFlightSttController = sttController;
+
+    const timeoutSignal = AbortSignal.timeout(options.timeoutMs || 10000);
+    const combinedSignal = options.signal 
+      ? AbortSignal.any([options.signal, sttController.signal, timeoutSignal])
+      : AbortSignal.any([sttController.signal, timeoutSignal]);
 
     try {
       // Safe high-performance native Base64 encoding via FileReader
@@ -580,17 +605,29 @@ export class IndicSpeechService {
         reader.readAsDataURL(audioBlob);
       });
 
+      if (this.sessionGeneration !== currentGen || combinedSignal.aborted) {
+        return { transcript: null, fallbackRequired: true, aborted: true };
+      }
+
       const res = await fetch('/api/gnani/stt', {
         method: 'POST',
         headers: { 'Content-Type': 'application/json' },
         body: JSON.stringify({
           audioBase64: base64Audio,
           language_code: langCode
-        })
+        }),
+        signal: combinedSignal
       });
+
+      if (this.sessionGeneration !== currentGen || combinedSignal.aborted) {
+        return { transcript: null, fallbackRequired: true, aborted: true };
+      }
 
       if (res.ok) {
         const data = await res.json();
+        if (this.sessionGeneration !== currentGen || combinedSignal.aborted) {
+          return { transcript: null, fallbackRequired: true, aborted: true };
+        }
         this.lastGnaniSuccessTime = Date.now();
         this.activeProvider = 'gnani_stt_live';
         return {
@@ -602,12 +639,19 @@ export class IndicSpeechService {
 
       // Cloudflare Workers AI Whisper Fallback (Edge GPU STT)
       try {
+        if (this.sessionGeneration !== currentGen || combinedSignal.aborted) {
+          return { transcript: null, fallbackRequired: true, aborted: true };
+        }
         const cfRes = await fetch('/api/cf-ai/transcribe', {
           method: 'POST',
-          body: audioBlob
+          body: audioBlob,
+          signal: combinedSignal
         });
         if (cfRes.ok) {
           const cfData = await cfRes.json();
+          if (this.sessionGeneration !== currentGen || combinedSignal.aborted) {
+            return { transcript: null, fallbackRequired: true, aborted: true };
+          }
           if (cfData.text) {
             return {
               transcript: cfData.text,
@@ -622,16 +666,25 @@ export class IndicSpeechService {
 
       return { transcript: null, fallbackRequired: true };
     } catch (err) {
+      if (err.name === 'AbortError' || combinedSignal.aborted) {
+        return { transcript: null, fallbackRequired: true, aborted: true };
+      }
       console.warn('Gnani STT transcription failed, falling back:', err);
 
       // Cloudflare Workers AI Whisper Fallback on network error
       try {
+        if (this.sessionGeneration !== currentGen) {
+          return { transcript: null, fallbackRequired: true, aborted: true };
+        }
         const cfRes = await fetch('/api/cf-ai/transcribe', {
           method: 'POST',
           body: audioBlob
         });
         if (cfRes.ok) {
           const cfData = await cfRes.json();
+          if (this.sessionGeneration !== currentGen) {
+            return { transcript: null, fallbackRequired: true, aborted: true };
+          }
           if (cfData.text) {
             return {
               transcript: cfData.text,
@@ -643,6 +696,10 @@ export class IndicSpeechService {
       } catch (cfErr) {}
 
       return { transcript: null, fallbackRequired: true, error: err.message };
+    } finally {
+      if (this.inFlightSttController === sttController) {
+        this.inFlightSttController = null;
+      }
     }
   }
 
@@ -916,6 +973,15 @@ export class IndicSpeechService {
     globalAudioCoordinator.acquireLock(channel);
 
     this.stopSpeaking();
+    const currentTurnGeneration = ++this.sessionGeneration;
+    const ttsController = new AbortController();
+    this.inFlightTtsController = ttsController;
+
+    const timeoutSignal = AbortSignal.timeout(options.timeoutMs || 15000);
+    const combinedSignal = options.signal 
+      ? AbortSignal.any([options.signal, ttsController.signal, timeoutSignal])
+      : AbortSignal.any([ttsController.signal, timeoutSignal]);
+
     this.isSpeaking = true;
     this.currentlySpeakingText = String(cleanSpeechText).toLowerCase();
     this.currentlySpeakingWords = this.currentlySpeakingText
@@ -947,17 +1013,31 @@ export class IndicSpeechService {
             container: 'wav'
           }
         }),
-        signal: AbortSignal.timeout(15000)
+        signal: combinedSignal
       });
 
+      if (this.sessionGeneration !== currentTurnGeneration || combinedSignal.aborted) {
+        return;
+      }
+
       if (response.ok) {
+        const arrayBuffer = await response.arrayBuffer();
+        if (this.sessionGeneration !== currentTurnGeneration || combinedSignal.aborted) {
+          return;
+        }
         this.activeProvider = 'gnani_tts_live';
         this.lastGnaniSuccessTime = Date.now();
-        const arrayBuffer = await response.arrayBuffer();
         return await this.playAudioBuffer(arrayBuffer, { rate: options.rate || rate, onStart, onEnd, onError, onTimeUpdate });
       }
     } catch (err) {
+      if (err.name === 'AbortError' || combinedSignal.aborted) {
+        return;
+      }
       console.warn('Gnani dynamic TTS fallback to sample recording:', err);
+    }
+
+    if (this.sessionGeneration !== currentTurnGeneration || combinedSignal.aborted) {
+      return;
     }
 
     // 2. Fallback to Pre-generated Sample Recording
@@ -977,10 +1057,17 @@ export class IndicSpeechService {
     if (sampleAudioUrl) {
       this.activeProvider = 'gnani_timbre_native';
       try {
+        if (this.sessionGeneration !== currentTurnGeneration || combinedSignal.aborted) {
+          return;
+        }
         return await this.playAudioUrl(sampleAudioUrl, { rate: options.rate || rate, onStart, onEnd, onError, onTimeUpdate });
       } catch (sampleErr) {
         console.warn('Sample recording fallback failed, trying Web Speech:', sampleErr);
       }
+    }
+
+    if (this.sessionGeneration !== currentTurnGeneration || combinedSignal.aborted) {
+      return;
     }
 
     // 2. Visible Browser Web Speech Fallback
@@ -1175,6 +1262,15 @@ export class IndicSpeechService {
   stopSpeaking() {
     this.isSpeaking = false;
     this.lastSpeechEndTime = Date.now();
+    if (this.inFlightTtsController) {
+      try { this.inFlightTtsController.abort(); } catch {}
+      this.inFlightTtsController = null;
+    }
+    if (this.inFlightSttController) {
+      try { this.inFlightSttController.abort(); } catch {}
+      this.inFlightSttController = null;
+    }
+    this.sessionGeneration++;
     if (this.currentAudio) {
       try {
         // Crucial: Detach all listeners BEFORE modifying src/pause to prevent synthetic error event from triggering fallbackToWebAudio duplicate playback!
@@ -1224,7 +1320,7 @@ export class IndicSpeechService {
    * Instantly interrupts the assistant speaking when user speaks (Barge-In)
    */
   interruptAssistant(reason = 'user_bargein') {
-    if (!this.isSpeaking && this.conversationState !== 'SPEAKING') return;
+    if (!this.isSpeaking && this.conversationState !== 'SPEAKING' && !this.inFlightTtsController && !this.inFlightSttController) return;
     this.stopSpeaking();
     this.isSpeaking = false;
     this.setConversationState('LISTENING');
