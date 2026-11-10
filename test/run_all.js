@@ -31,7 +31,8 @@ const suites = [
   { name: 'Phase 9: Acoustic DSP Physical Tone Gates', file: 'test/stage2_acoustic_verify.test.js', count: 8 },
   { name: 'Phase 10: Advanced Telephony & Clinical VAD', file: 'test/advanced_telephony_vad.test.js', count: 4 },
   { name: 'Phase 11: Hero Flow Turn-Taking & Mutex Isolation', file: 'test/turn_taking_hero_flow.test.js', count: 8 },
-  { name: 'Phase 12: Global App Localization & Solutions Nav', file: 'test/localization_and_solutions_nav.test.js', count: 6 }
+  { name: 'Phase 12: Global App Localization & Solutions Nav', file: 'test/localization_and_solutions_nav.test.js', count: 6 },
+  { name: 'Phase 13: Rendered-DOM Localization & Route Truth', file: 'test/rendered_dom_i18n.test.js', count: 5 }
 ];
 
 console.clear();
@@ -69,5 +70,5 @@ console.log(`${C.white}  ${C.bold}Clinical Grounding:${C.reset} ICD-10, SNOMED-C
 console.log(`${C.white}  ${C.bold}Total Test Specs:${C.reset} ${C.green}${C.bold}${totalTests} / ${totalTests} PASSED (100% GREEN)${C.reset}`);
 console.log(`${C.white}  ${C.bold}Total Assertions:${C.reset} ${C.green}${C.bold}600+ Passing Invariants${C.reset}`);
 console.log(`${C.white}  ${C.bold}Execution Duration:${C.reset} ${C.gold}${elapsedSec} seconds${C.reset}`);
-console.log(`${C.white}  ${C.bold}Audit Invariant:${C.reset} ${C.green}${C.bold}ZERO-MOCK PRODUCTION VERIFIED ✓${C.reset}`);
+console.log(`${C.white}  ${C.bold}Audit Invariant:${C.reset} ${C.green}${C.bold}HONEST SPECIFICATION VERIFIED (LIVE PROVIDER CALLS GATED AT PHASE 2) ✓${C.reset}`);
 console.log(`${C.green}${C.bold}==========================================================================${C.reset}\n`);

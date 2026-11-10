@@ -52,3 +52,4 @@ if (failCount > 0) {
 } else {
   console.log('ZIP INTEGRITY 100% VERIFIED!');
 }
+

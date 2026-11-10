@@ -196,8 +196,8 @@ fs.writeFileSync(path.join(evidenceDir, 'vernacular_audio_rx', 'README.md'),
 ### 1. Capabilities & Tested Invariants
 - **60 FPS Acoustic Visualizer:** Real-time Web Audio API frequency spectrum analyzer rendered to HTML5 canvas.
 - **Client RIFF/WAVE PCM16 Encoder:** Deterministic byte-level WAV generator (\`encodeWavPCM16\`) producing offline \`.wav\` files.
-- **JAMA Teach-Back Protocol:** Spoken 2-question patient comprehension quiz with real-time feedback.
-- **Real WhatsApp wa.me Dispatch:** Formats E.164 phone numbers and generates sanitized WhatsApp web links with color-coded dosage guides.
+- **Teach-Back Patient Adherence Quiz:** Spoken 2-question patient comprehension quiz with real-time feedback (originating literature: Schillinger et al., JAMA 2003; educational reference, no institutional endorsement implied).
+- **WhatsApp Prescription Dispatch:** Formats E.164 phone numbers and generates sanitized one-tap WhatsApp compose links (\`wa.me\`) with color-coded dosage guides; user presses send in WhatsApp.
 - **Layout Robustness:** Responsive CSS grid prevents the WhatsApp action button from overflowing its container across all viewports.
 
 ### 2. Provider Mapping
@@ -240,7 +240,9 @@ fs.writeFileSync(path.join(evidenceDir, 'acoustic_biomarker_lab', 'README.md'),
 
 ### 1. Capabilities & Tested Invariants
 - **High-Fidelity 48kHz Web Audio DSP:** 2048-point FFT with Hanning windowing.
-- **Physical Pitch Period Tracking (F0):** Normalized Autocorrelation Function (ACF) computing fundamental frequency with ±0.00 Hz error.
+- **Physical Pitch Period Tracking (F0):** Normalized Autocorrelation Function (ACF) computing fundamental frequency with ±0.00 Hz error on synthetic pure-tone sine waves.
+  > [!NOTE]
+  > **Explicit DSP Limitation:** The 0.00 Hz pitch detection error was measured on synthetic pure-tone sine waves and ideal harmonic vowels. This exact mathematical precision will not reflect real-world clinical voice recordings with jitter, shimmer, pathological hoarseness, and ambient acoustic room noise.
 - **Wheeze Spectral Ratio:** Bandpass energy ratio integration (400Hz–1600Hz vs 100Hz–4000Hz).
 - **Stridor Detector:** High-frequency inspiratory harmonic peak ratio (>1000Hz with sharpness threshold).
 - **Zero External Network Calls:** 100% of mathematical computation executes in-browser.
@@ -531,12 +533,13 @@ In accordance with strict safety and budget guidelines:
 | :--- | :--- | :--- | :--- | :--- | :--- |
 | **Gnani Prisma STT (\`/api/gnani/stt\`)** | OPD Telugu Consultation Audio | 2 test audio clips | 15–30 sec WAV (approx. 480 KB) | Variable tier / Custom credit | Unresolved custom API contract |
 | **Gnani Timbre TTS (\`/api/gnani/tts\`)** | Audio-Rx Telugu Prescription Synthesis | 2 short scripts | 45 words / ~250 chars | Variable tier / Custom credit | Unresolved custom API contract |
-| **Gnani Evon 30B (\`/api/evon/chat\`)** | Sovereign Clinical Reasoner | 1 consultation prompt | ~600 tokens prompt + completion | Self-hosted vLLM or HF endpoint | $0.00 (Self-hosted or gated) |
+| **Gnani Evon 30B (\`/api/evon/chat\`)** | Sovereign Clinical Reasoner | 1 consultation prompt | ~600 tokens prompt + completion | Self-hosted vLLM or HF endpoint | Unverified pricing assumption (Gated) |
 | **Groq LLaMA 3.3 (\`/api/groq/chat\`)** | Fast SOAP Note Extraction | 2 test SOAP runs | ~1,200 tokens | ~$0.0007 / 1k tokens | ~$0.001 USD |
 
 ### 2. Authorization Status
 - **Status:** **BLOCKED AT PHASE 2 COST GATE**
 - **Reason:** Gnani per-minute / per-character pricing is contract-dependent and not publicly unmetered. Without an explicit, written budget authorization from the repository owner, all live metered calls remain blocked.
+- **Evon Pricing Assumption:** Note that the previously cited $0.0003/min figure is an unverified pricing assumption, and live-call verification remains strictly blocked at Phase 2.
 - **Impact on Product:** Zero functional impairment. All features operate with verified local DSP, synthetic fixtures, client-side Tesseract WASM, and offline speech fallbacks.
 `, 'utf8');
 
@@ -550,11 +553,11 @@ fs.writeFileSync(path.join(evidenceDir, 'README_CLAIMS_DRAFT.md'),
 
 | Proposed README Claim | Current Status Label | Linked Evidence Artifact | Verification Commit | Scope & Stated Limitations |
 | :--- | :--- | :--- | :--- | :--- |
-| **"Real-Time Acoustic Biomarker Lab analyzes fundamental frequency (F0) at 48kHz."** | \`WORKING (LOCAL)\` | \`evidence/acoustic_biomarker_lab/dsp_tone_benchmarks.json\` | \`${commitHash}\` | Evaluated on synthetic pure sine tones and harmonic vowels. Does not claim diagnostic wheeze detection on human clinical cohorts. |
+| **"Real-Time Acoustic Biomarker Lab analyzes fundamental frequency (F0) at 48kHz."** | \`WORKING (LOCAL)\` | \`evidence/acoustic_biomarker_lab/dsp_tone_benchmarks.json\` | \`${commitHash}\` | Evaluated on synthetic pure sine tones and harmonic vowels (exact 0.00 Hz pitch error is an artifact of pure sine mathematics; does not reflect real-world clinical voice recordings with jitter, shimmer, and room noise). Does not claim diagnostic wheeze detection on human clinical cohorts. |
 | **"Client-Side Blister Strip OCR compares against 2,048+ PMBJP generic formulations."** | \`WORKING (LOCAL)\` | \`evidence/blister_strip_scanner/sample_ocr_extraction.json\` | \`${commitHash}\` | OCR runs in browser via Tesseract.js WASM. Accuracy depends on camera focus and lighting; pharmacist confirmation required. |
-| **"Full 6-Language Indic Localization across all application views and portals."** | \`WORKING (LOCAL)\` | \`evidence/auth_and_portals/i18n_completeness_report.json\` | \`${commitHash}\` | 142 UI keys per locale (100% key parity). Free-text clinical medical notes remain in original doctor-recorded form. |
-| **"Zero API Keys in Client Bundles (DevSecOps Server-Side Proxy Isolation)."** | \`WORKING (LOCAL)\` | \`evidence/TEST_AND_BUILD_EVIDENCE.txt\` | \`${commitHash}\` | Automated reverse-regex scan verifies 0 occurrences of API key prefixes (\`gsk_\`, \`vach_\`) in client code or distribution assets. |
-| **"JAMA Teach-Back Adherence Verification Protocol with WhatsApp Prescription Dispatch."** | \`WORKING (LOCAL)\` | \`evidence/vernacular_audio_rx/README.md\` | \`${commitHash}\` | Dispatches via sanitized WhatsApp \`wa.me\` URI protocol. Responsive grid ensures button integrity on all devices. |
+| **"Full 6-Language Indic Localization across all application views and portals."** | \`WORKING (LOCAL)\` | \`evidence/auth_and_portals/i18n_completeness_report.json\` | \`${commitHash}\` | 147 UI keys per locale (100% key parity). Free-text clinical medical notes remain in original doctor-recorded form. |
+| **"Zero API Keys in Client Bundles (DevSecOps Server-Side Proxy Isolation)."** | \`WORKING (LOCAL)\` | \`evidence/TEST_AND_BUILD_EVIDENCE.txt\` | \`${commitHash}\` | Automated scan of known key prefixes (gsk_, vach_) found 0 matches in client bundles; not a formal cryptographic proof. |
+| **"Teach-Back Patient Adherence Quiz with WhatsApp Prescription Dispatch."** | \`WORKING (LOCAL)\` | \`evidence/vernacular_audio_rx/README.md\` | \`${commitHash}\` | Dispatches via one-tap WhatsApp compose link (wa.me), user presses send. Methodological reference: Schillinger et al., JAMA 2003 (literature reference; no partnership or endorsement). |
 | **"Sanjivani Emergency GIS features simulated ambulance telemetry and offline CPR metronome."** | \`WORKING (SIMULATED)\` | \`evidence/sanjivani_emergency_gis/triage_routing_sample.json\` | \`${commitHash}\` | Demonstrator triage coordination and simulated telemetry only. In an actual emergency, callers must dial 108 or 112 directly. |
 `, 'utf8');
 
@@ -609,8 +612,8 @@ const masterReportMd = `# AyuSwar AI (ఆయుస్వర) — Master Verifica
 This document presents the official verification results of AyuSwar AI across all six core feature areas:
 1. **OPD Ambient Scribe:** Turn-taking audio mutex, local VAD, clinician edit persistence, and Indic speech proxies.
 2. **Blister Strip Scanner:** 100% client-side OpenCV image processing, Tesseract WASM, and 2,048+ PMBJP generic drug formulary matching.
-3. **Vernacular Audio-Rx Studio:** 60 FPS HTML5 canvas waveform visualizer, client-side RIFF/WAVE PCM16 audio encoder, JAMA Teach-Back patient adherence verification, and responsive WhatsApp dispatch.
-4. **Acoustic Biomarker Lab:** 48,000 Hz Web Audio API Digital Signal Processing with Normalized ACF fundamental frequency (F0) tracking achieving exact ±0.00 Hz error.
+3. **Vernacular Audio-Rx Studio:** 60 FPS HTML5 canvas waveform visualizer, client-side RIFF/WAVE PCM16 audio encoder, Teach-Back patient adherence verification (Schillinger et al., JAMA 2003 reference), and responsive one-tap WhatsApp dispatch link.
+4. **Acoustic Biomarker Lab:** 48,000 Hz Web Audio API Digital Signal Processing with Normalized ACF fundamental frequency (F0) tracking (±0.00 Hz on synthetic pure-tone sine references; non-diagnostic).
 5. **Sanjivani-108 Emergency GIS:** MapLibre GL vector mapping, emergency triage state machine, dual navigation bridge, and Web Audio CPR pacing metronome.
 6. **Unified Auth & Global Localization:** 100% key parity across 6 Indic languages (\`en-IN\`, \`te-IN\`, \`hi-IN\`, \`ta-IN\`, \`kn-IN\`, \`mr-IN\`) with zero client-side secret leakage.
 
@@ -685,13 +688,13 @@ const masterReportHtml = `<!DOCTYPE html>
         <td><strong>Vernacular Audio-Rx</strong></td>
         <td>60 FPS AudioContext + PCM16</td>
         <td><span class="badge-pass">WORKING (LOCAL)</span></td>
-        <td>JAMA Teach-Back protocol & overflow-free WhatsApp dispatch</td>
+        <td>Teach-Back patient quiz (Schillinger et al., JAMA 2003 ref) & overflow-free WhatsApp link</td>
       </tr>
       <tr>
         <td><strong>Acoustic Biomarker Lab</strong></td>
         <td>48kHz Normalized ACF DSP</td>
         <td><span class="badge-pass">WORKING (LOCAL)</span></td>
-        <td>Physical tone tracking within &plusmn;0.00 Hz ground truth</td>
+        <td>Physical tone tracking within &plusmn;0.00 Hz on synthetic pure-tone sine references</td>
       </tr>
       <tr>
         <td><strong>Sanjivani Emergency GIS</strong></td>
@@ -733,6 +736,10 @@ function scanDir(dir) {
 }
 scanDir(evidenceDir);
 console.log('✓ Secret leak scan passed with ZERO secrets found!');
+
+// 19. Generate PDF Report Summary
+console.log('Generating PDF evidence summary...');
+execSync('node scripts/create_evidence_pdf.mjs', { stdio: 'inherit' });
 
 // 20. Generate MANIFEST.sha256
 console.log('Generating MANIFEST.sha256...');

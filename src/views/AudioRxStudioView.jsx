@@ -47,7 +47,7 @@ export default function AudioRxStudioView() {
   const [isGeneratingGroqScript, setIsGeneratingGroqScript] = useState(false);
   const [selectedGnaniVoice, setSelectedGnaniVoice] = useState('Nalini');
 
-  // Feature 1: JAMA Teach-Back Adherence Protocol State
+  // Feature 1: Teach-Back Patient Adherence Quiz State
   const [teachBackModalOpen, setTeachBackModalOpen] = useState(false);
   const [teachBackAnswers, setTeachBackAnswers] = useState({ q1: null, q2: null });
   const [teachBackVerified, setTeachBackVerified] = useState(false);
@@ -601,7 +601,7 @@ export default function AudioRxStudioView() {
     }
   };
 
-  // Handle Teach-Back Answers (JAMA / WHO Protocol)
+  // Handle Teach-Back Answers (Schillinger et al., JAMA 2003)
   const handleTeachBackAnswer = (qKey, optionIdx) => {
     const updated = { ...teachBackAnswers, [qKey]: optionIdx };
     setTeachBackAnswers(updated);
@@ -629,7 +629,7 @@ Patient: Narayana Rao | Age: 62y | Gender: Male | Lang: te-IN
 [S - SUBJECTIVE]
 • Chief Complaint: Burning epigastric pain & retrosternal pyrosis x 3 weeks.
 • History of Present Illness: Symptoms exacerbate upon waking and postprandial meals. Reports mild exertion fatigue. Denies melena, hematemesis, or dyspnea at rest.
-• Adherence Teach-Back: ${teachBackVerified ? 'Verified 100% (Passed JAMA Protocol)' : 'Pending patient response'}.
+• Adherence Teach-Back: ${teachBackVerified ? 'Verified 100% (Passed Teach-Back Quiz)' : 'Pending patient response'}.
 
 [O - OBJECTIVE]
 • Vitals: BP 138/88 mmHg | PR: 76 bpm | RR: 16/min | SpO2: 98% room air.
@@ -726,8 +726,8 @@ Patient: Narayana Rao | Age: 62y | Gender: Male | Lang: te-IN
 
     const teachBackStatus = teachBackVerified
       ? (isTe 
-          ? '🎓 *JAMA రోగి అవగాహన సర్టిఫికేషన్:* రోగి మందుల వేళల క్విజ్ 100% పాస్ అయ్యారు (Verified Adherence).' 
-          : '🎓 *JAMA Teach-Back Protocol:* 100% Comprehension Verified by Patient.')
+          ? '🎓 *రోగి అవగాహన క్విజ్:* రోగి మందుల వేళల క్విజ్ 100% పాస్ అయ్యారు (Verified Adherence).' 
+          : '🎓 *Teach-Back Patient Adherence Quiz:* 100% Comprehension Verified by Patient.')
       : '';
 
     const acousticStatus = acousticResult
@@ -1292,7 +1292,7 @@ Patient: Narayana Rao | Age: 62y | Gender: Male | Lang: te-IN
             </div>
           </div>
 
-          {/* Feature 1: JAMA / WHO Teach-Back Patient Adherence Protocol Card */}
+          {/* Feature 1: Teach-Back Patient Adherence Quiz Card */}
           <div style={{
             background: teachBackVerified ? '#ECFDF5' : '#FFFBEB',
             border: `1.5px solid ${teachBackVerified ? '#10B981' : '#F59E0B'}`,
@@ -1304,7 +1304,7 @@ Patient: Narayana Rao | Age: 62y | Gender: Male | Lang: te-IN
               <div style={{ display: 'flex', alignItems: 'center', gap: '8px' }}>
                 <Award size={18} color={teachBackVerified ? '#059669' : '#D97706'} />
                 <span style={{ fontSize: '13.5px', fontWeight: 800, color: teachBackVerified ? '#065F46' : '#92400E' }}>
-                  JAMA Teach-Back Adherence Protocol
+                  Teach-Back Patient Adherence Quiz
                 </span>
               </div>
               <span style={{
@@ -1319,11 +1319,14 @@ Patient: Narayana Rao | Age: 62y | Gender: Male | Lang: te-IN
               </span>
             </div>
 
-            <p style={{ fontSize: '12px', color: teachBackVerified ? '#047857' : '#78350F', lineHeight: 1.4, margin: '0 0 12px 0' }}>
+            <p style={{ fontSize: '12px', color: teachBackVerified ? '#047857' : '#78350F', lineHeight: 1.4, margin: '0 0 6px 0' }}>
               {teachBackVerified 
                 ? 'Patient medication timing comprehension is 100% verified via spoken quiz. Attached to WhatsApp E-Prescription.'
-                : 'WHO/JAMA protocol requires confirming patient comprehension before drug administration to reduce medication errors.'}
+                : 'Teach-back methodology confirms patient comprehension before drug administration to reduce medication errors.'}
             </p>
+            <div style={{ fontSize: '10.5px', color: teachBackVerified ? '#047857' : '#78350F', margin: '0 0 12px 0', fontStyle: 'italic', opacity: 0.85 }}>
+              Originating literature: Schillinger et al., JAMA 2003 (educational reference; no institutional endorsement implied).
+            </div>
 
             {!teachBackModalOpen && !teachBackVerified && (
               <button
@@ -1456,19 +1459,19 @@ Patient: Narayana Rao | Age: 62y | Gender: Male | Lang: te-IN
                     gap: '6px'
                   }}>
                     <CheckCircle2 size={16} color="#16A34A" />
-                    <span>100% Correct! Patient Comprehension Verified by JAMA Protocol.</span>
+                    <span>100% Correct! Patient Comprehension Verified by Teach-Back Quiz.</span>
                   </div>
                 )}
               </div>
             )}
           </div>
 
-          {/* Real WhatsApp Dispatch Engine Box */}
+          {/* WhatsApp Dispatch Compose Box */}
           <div style={{ background: '#F0FDF4', border: '1.5px solid #86EFAC', borderRadius: '16px', padding: '20px 18px', boxSizing: 'border-box', overflow: 'hidden', width: '100%', maxWidth: '100%' }}>
             <div style={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between', marginBottom: '10px', flexWrap: 'wrap', gap: '8px' }}>
               <div style={{ display: 'flex', alignItems: 'center', gap: '8px', color: '#166534', fontWeight: 800, fontSize: '15px' }}>
                 <MessageSquare size={18} color="#16A34A" />
-                <span>Real WhatsApp Audio-Rx Dispatch</span>
+                <span>WhatsApp Prescription Dispatch</span>
               </div>
               <span style={{ background: '#DCFCE7', color: '#15803D', fontSize: '10.5px', fontWeight: 700, padding: '3px 8px', borderRadius: '12px' }}>
                 wa.me Protocol Active
@@ -1476,7 +1479,7 @@ Patient: Narayana Rao | Age: 62y | Gender: Male | Lang: te-IN
             </div>
 
             <p style={{ fontSize: '13px', color: '#14532D', lineHeight: 1.5, marginBottom: '16px' }}>
-              Sends the patient their spoken prescription, pill color codes, and audio listening link directly to their real WhatsApp app.
+              Creates a one-tap WhatsApp compose link (wa.me) with spoken prescription, pill color codes, and audio listening link; user presses send.
             </p>
 
             <div style={{ display: 'flex', flexDirection: 'column', gap: '10px', width: '100%', boxSizing: 'border-box' }}>

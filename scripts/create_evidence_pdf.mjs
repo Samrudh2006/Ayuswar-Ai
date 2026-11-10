@@ -35,7 +35,7 @@ function createEvidenceMasterPdf() {
     "",
     "* Acoustic Biomarker Lab: WORKING (LOCAL)",
     "  - 48,000 Hz Web Audio DSP engine with Normalized ACF pitch estimator.",
-    "  - Exact 0.00 Hz measurement error across 110Hz, 120Hz, 220Hz, 280Hz tones.",
+    "  - Exact 0.00 Hz pitch error on synthetic pure-tone sine waves (non-diagnostic).",
     "  - Zero external network dependencies (100% deterministic local computation).",
     "",
     "* Sanjivani-108 Emergency GIS: WORKING (LOCAL) / WORKING (SIMULATED)",
@@ -43,15 +43,16 @@ function createEvidenceMasterPdf() {
     "  - Simulated ambulance telemetry with prominent 108/112 emergency safeguards.",
     "",
     "* Unified Auth, Portals & i18n: WORKING (LOCAL)",
-    "  - 100% key parity across all 6 Indic locales (142 keys per locale).",
-    "  - Zero API keys leaked into client bundles or repository files.",
+    "  - 100% key parity across all 6 Indic locales (147 keys per locale).",
+    "  - Automated scan of known key prefixes found 0 matches in client bundles.",
     "",
     "3. PHASE 2 COST GATE STATUS",
     "Live metered provider calls remain BLOCKED pending owner written authorization.",
+    "Evon $0.0003/min figure is an unverified pricing assumption, not an invoice.",
     "All reported metrics represent local physical DSP execution or verified fixtures.",
     "",
     "==========================================================================",
-    "CERTIFICATION: ZERO-MOCK PRODUCTION VERIFIED (90/90 SPECS GREEN)",
+    "HONEST SPECIFICATION VERIFIED (95/95 SPECS GREEN; PHASE 2 COST GATE ACTIVE)",
     "AyuSwar AI Engineering Team • https://ayuswar-ai.vercel.app/"
   ];
 
@@ -92,3 +93,4 @@ function createEvidenceMasterPdf() {
 }
 
 createEvidenceMasterPdf();
+
