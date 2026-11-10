@@ -30,6 +30,7 @@ const ClinicalConsole = lazyWithRetry(() => import('./components/ClinicalConsole
 const PatientPortal = lazyWithRetry(() => import('./components/PatientPortal'));
 const SanjivaniEmergencyModal = lazyWithRetry(() => import('./components/SanjivaniEmergencyModal'));
 const ArchitectureView = lazyWithRetry(() => import('./views/ArchitectureView'));
+const AboutView = lazyWithRetry(() => import('./views/AboutView'));
 const PrescriptionScannerView = lazyWithRetry(() => import('./views/PrescriptionScannerView'));
 const AudioRxStudioView = lazyWithRetry(() => import('./views/AudioRxStudioView'));
 const AcousticBiomarkerLabView = lazyWithRetry(() => import('./views/AcousticBiomarkerLabView'));
@@ -299,10 +300,11 @@ export default function App() {
             } 
           />
 
-          {/* Deep-Tech Architectural Blueprint & Team */}
+          {/* Deep-Tech Architectural Blueprint */}
           <Route path="/technology" element={<ArchitectureView />} />
-          <Route path="/about" element={<ArchitectureView />} />
-          <Route path="/team" element={<ArchitectureView />} />
+          {/* Creator & Sovereign Clinical AI Consortium */}
+          <Route path="/about" element={<AboutView />} />
+          <Route path="/team" element={<AboutView />} />
 
           {/* Interactive Medical Vision Scanner & Aliases */}
           <Route path="/scanner" element={<PrescriptionScannerView />} />
