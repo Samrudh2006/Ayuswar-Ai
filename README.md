@@ -380,6 +380,35 @@ npm run build
 
 ---
 
+## 🧪 Benchmark Reproducibility & Evaluation Harness
+
+All benchmark evaluations and verification tests are reproducible locally using deterministic synthetic fixtures:
+
+```bash
+# 1. Run full automated verification test suite (84/84 specs green)
+npm test
+
+# 2. Compile client production bundle and static route prerender
+npm run build
+
+# 3. Run Indic Speech-to-Text benchmark (50 synthetic OPD sentences)
+python benchmarks/run_stt_benchmark.py
+
+# 4. Run Indic Neural TTS cadence & audio-Rx payload benchmark
+python benchmarks/benchmark_tts.py
+
+# 5. Run Gnani Evon 30B clinical reasoning baseline
+python benchmarks/benchmark_evon.py
+```
+
+### Evaluation Provenance & Honest Grounding
+- **Dataset Provenance:** 50 synthetic outpatient clinical sentences spanning Telugu, Hindi, and Code-Mixed English (`benchmarks/data/ayuswar_50_eval_refs.csv`).
+- **Zero Live Credit Spoilage:** Local benchmarks evaluate against local Web Speech API and fixture baselines. Gnani live provider calls are explicitly reported as `NOT RUN (Local)` unless executed in production with server environment variables.
+- **Fixture-Derived Classification:** Full results and methodology are documented in [`benchmarks/RESULTS.md`](./benchmarks/RESULTS.md). Every metric is labeled as fixture-derived or simulation baseline.
+- **Regulatory & Prototype Scope:** AyuSwar AI is an academic research prototype developed on synthetic data. It is not an approved medical device and does not provide diagnostic guarantees.
+
+---
+
 ## 🔒 Security Architecture (Gnani & Sovereign Cloud)
 
 - **Zero Client Secret Leakage:** `GNANI_API_KEY` is hosted exclusively as a secure serverless environment variable in Vercel.
