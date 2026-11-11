@@ -23,6 +23,7 @@ import { PMBJP_FORMULARY_DATABASE, lookupPmbjpDrug } from '../data/pmbjpFormular
 import { generateAbdmFhirR4Bundle, downloadFhirJson } from '../data/clinicalSafetySentinel';
 import { speechService } from '../services/indicSpeechService';
 import AuthenticQrCode from '../components/AuthenticQrCode';
+import { SketchBorder, WashiTape, MarkerHighlight, InkStamp } from '../components/looseleaf/LooseleafPrimitives';
 
 export default function PrescriptionPreviewView({ isPublicDemoSlip = false }) {
   const origin = typeof window !== 'undefined' ? window.location.origin : 'https://ayuswar-ai.vercel.app';
@@ -83,6 +84,7 @@ export default function PrescriptionPreviewView({ isPublicDemoSlip = false }) {
   const [searchTerm, setSearchTerm] = useState('');
   const [isSpeaking, setIsSpeaking] = useState(false);
   const [toastMessage, setToastMessage] = useState(null);
+  const [rxPadStyle, setRxPadStyle] = useState('sketch'); // 'sketch' (Looseleaf paper pad) | 'clean' (digital SaaS)
 
   const showToast = (msg) => {
     setToastMessage(msg);
@@ -575,18 +577,76 @@ export default function PrescriptionPreviewView({ isPublicDemoSlip = false }) {
       </div>
 
       {/* 📄 Prescription Document Sheet (Printable Format) */}
+      <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', marginBottom: '12px' }}>
+        <div style={{ display: 'flex', alignItems: 'center', gap: '8px' }}>
+          <span style={{ fontSize: '12px', fontWeight: 750, color: '#486770' }}>Prescription Surface View:</span>
+          <button
+            onClick={() => setRxPadStyle('sketch')}
+            style={{
+              padding: '5px 12px',
+              borderRadius: '8px',
+              border: rxPadStyle === 'sketch' ? '2px solid #0F4C5C' : '1px solid #CBD5E1',
+              background: rxPadStyle === 'sketch' ? '#E6FFFA' : '#FFFFFF',
+              color: rxPadStyle === 'sketch' ? '#0F4C5C' : '#64748B',
+              fontSize: '11.5px',
+              fontWeight: 800,
+              cursor: 'pointer',
+              display: 'flex',
+              alignItems: 'center',
+              gap: '5px'
+            }}
+          >
+            <span>📝 Physical Rx Pad (Looseleaf)</span>
+          </button>
+          <button
+            onClick={() => setRxPadStyle('clean')}
+            style={{
+              padding: '5px 12px',
+              borderRadius: '8px',
+              border: rxPadStyle === 'clean' ? '2px solid #0F4C5C' : '1px solid #CBD5E1',
+              background: rxPadStyle === 'clean' ? '#E6FFFA' : '#FFFFFF',
+              color: rxPadStyle === 'clean' ? '#0F4C5C' : '#64748B',
+              fontSize: '11.5px',
+              fontWeight: 800,
+              cursor: 'pointer'
+            }}
+          >
+            <span>💻 Digital EHR Card</span>
+          </button>
+        </div>
+        <span style={{ fontSize: '11.5px', color: '#64748B' }}>
+          {rxPadStyle === 'sketch' ? 'Hand-drawn notebook grid + doctor ink stamp' : 'Standard clinical card layout'}
+        </span>
+      </div>
+
       <div 
         id="prescription-sheet"
         className="prescription-sheet-card"
         style={{
-          background: '#FFFFFF',
+          background: rxPadStyle === 'sketch' ? '#FAF8F3' : '#FFFFFF',
+          backgroundImage: rxPadStyle === 'sketch' 
+            ? `linear-gradient(to right, rgba(203, 194, 180, 0.28) 1px, transparent 1px),
+               linear-gradient(to bottom, rgba(203, 194, 180, 0.28) 1px, transparent 1px)`
+            : 'none',
+          backgroundSize: rxPadStyle === 'sketch' ? '22px 22px' : 'auto',
           borderRadius: '16px',
-          border: '1px solid #D0DFE2',
-          boxShadow: '0 8px 30px rgba(0, 0, 0, 0.04)',
+          border: rxPadStyle === 'sketch' ? '2.5px solid #292524' : '1px solid #D0DFE2',
+          boxShadow: rxPadStyle === 'sketch' 
+            ? '4px 6px 0px #292524, 0 16px 36px rgba(0,0,0,0.06)' 
+            : '0 8px 30px rgba(0, 0, 0, 0.04)',
           padding: '36px',
           position: 'relative'
         }}
       >
+        {rxPadStyle === 'sketch' && (
+          <>
+            <WashiTape color="#FDE047" angle="-3deg" width="100px" top="-12px" left="25%" />
+            <WashiTape color="#93C5FD" angle="2.5deg" width="90px" top="-12px" left="75%" />
+            <div style={{ position: 'absolute', top: '24px', right: '36px', zIndex: 10 }}>
+              <InkStamp label="PMBJP GENERIC VERIFIED" sublabel="JAN AUSHADHI KENDRA" color="#047857" angle="-6deg" />
+            </div>
+          </>
+        )}
         {/* Clinician Header */}
         <div style={{ display: 'flex', justifyContent: 'space-between', borderBottom: '2px solid #0F4C5C', paddingBottom: '16px', marginBottom: '24px' }}>
           <div>
@@ -673,10 +733,13 @@ export default function PrescriptionPreviewView({ isPublicDemoSlip = false }) {
                 <div 
                   key={med.id} 
                   style={{ 
-                    border: med.isJanAushadhi ? '1.5px solid #BBF7D0' : '1px solid #D0DFE2', 
-                    borderRadius: '12px', 
+                    border: rxPadStyle === 'sketch' 
+                      ? (med.isJanAushadhi ? '2px solid #059669' : '2px dashed #78716C')
+                      : (med.isJanAushadhi ? '1.5px solid #BBF7D0' : '1px solid #D0DFE2'), 
+                    borderRadius: rxPadStyle === 'sketch' ? '14px' : '12px', 
                     padding: '16px 18px', 
                     background: med.isJanAushadhi ? '#F0FDF4' : '#FFFFFF',
+                    boxShadow: rxPadStyle === 'sketch' ? '2px 3px 0px rgba(0,0,0,0.08)' : 'none',
                     transition: 'all 0.2s ease'
                   }}
                 >

@@ -1,5 +1,6 @@
 import React, { useState, useEffect, useMemo, useRef } from 'react';
-import { RotateCcw, Volume2, Key, AlertTriangle, Send, Info, CheckCircle2 } from 'lucide-react';
+import { RotateCcw, Volume2, Key, AlertTriangle, Send, Info, CheckCircle2, ShieldCheck, Cpu } from 'lucide-react';
+import { WashiTape, InkStamp, MarkerHighlight } from './looseleaf/LooseleafPrimitives';
 
 /**
  * HandDrawnExplainer Component
@@ -187,28 +188,31 @@ export default function HandDrawnExplainer() {
         </div>
 
         {/* Replay Story Button */}
-        <button
-          onClick={handleReplay}
-          style={{
-            display: 'inline-flex',
-            alignItems: 'center',
-            gap: '8px',
-            padding: '8px 18px',
-            borderRadius: '12px',
-            border: '2px solid #0F4C5C',
-            background: '#0F4C5C',
-            color: '#FFFFFF',
-            fontSize: '13px',
-            fontWeight: 800,
-            cursor: 'pointer',
-            boxShadow: '0 2px 10px rgba(0, 0, 0, 0.16)',
-            transition: 'all 0.2s ease'
-          }}
-          title="Replay real-time stroke-by-stroke animation"
-        >
-          <RotateCcw size={15} />
-          <span>Replay Story</span>
-        </button>
+        <div style={{ display: 'flex', alignItems: 'center', gap: '10px' }}>
+          <InkStamp label="SOVEREIGN AI BLUEPRINT" sublabel="GNANI + ABDM R4" color="#0F4C5C" angle="-3deg" />
+          <button
+            onClick={handleReplay}
+            style={{
+              display: 'inline-flex',
+              alignItems: 'center',
+              gap: '8px',
+              padding: '8px 18px',
+              borderRadius: '12px',
+              border: '2px solid #0F4C5C',
+              background: '#0F4C5C',
+              color: '#FFFFFF',
+              fontSize: '13px',
+              fontWeight: 800,
+              cursor: 'pointer',
+              boxShadow: '0 2px 10px rgba(0, 0, 0, 0.16)',
+              transition: 'all 0.2s ease'
+            }}
+            title="Replay real-time stroke-by-stroke animation"
+          >
+            <RotateCcw size={15} />
+            <span>Replay Story</span>
+          </button>
+        </div>
       </div>
 
       {/* 4 Big Boxes in One Row with Real-Time Connecting Arrows */}
@@ -458,6 +462,76 @@ export default function HandDrawnExplainer() {
         <span style={{ fontSize: '14px', fontWeight: 650, color: '#1C1917', lineHeight: 1.45 }}>
           {STEPS[activeStep].caption}
         </span>
+      </div>
+
+      {/* Looseleaf Architecture Sticky Notes Callouts */}
+      <div style={{
+        position: 'relative',
+        zIndex: 2,
+        display: 'grid',
+        gridTemplateColumns: 'repeat(auto-fit, minmax(240px, 1fr))',
+        gap: '14px',
+        marginBottom: '20px'
+      }}>
+        {/* Sticky Note 1: 16kHz Audio Bus */}
+        <div style={{
+          position: 'relative',
+          background: '#FEF9C3',
+          border: '1.5px solid #FDE047',
+          borderRadius: '8px',
+          padding: '16px 14px',
+          boxShadow: '2px 4px 10px rgba(0,0,0,0.06)',
+          transform: 'rotate(-1.2deg)'
+        }}>
+          <WashiTape color="#FDE047" angle="-2deg" width="60px" top="-10px" left="50%" />
+          <div style={{ display: 'flex', alignItems: 'center', gap: '6px', marginBottom: '6px' }}>
+            <Cpu size={15} color="#854D0E" />
+            <strong style={{ fontSize: '12px', color: '#854D0E', textTransform: 'uppercase' }}>16 kHz Audio Bus</strong>
+          </div>
+          <p style={{ fontSize: '11.5px', color: '#713F12', margin: 0, lineHeight: 1.4 }}>
+            Dual-cardioid beamforming isolates ambient doctor-patient dialogue in high-entropy 72 dB rural OPDs.
+          </p>
+        </div>
+
+        {/* Sticky Note 2: DPDP Act 2023 Compliant */}
+        <div style={{
+          position: 'relative',
+          background: '#DCFCE7',
+          border: '1.5px solid #86EFAC',
+          borderRadius: '8px',
+          padding: '16px 14px',
+          boxShadow: '2px 4px 10px rgba(0,0,0,0.06)',
+          transform: 'rotate(1.5deg)'
+        }}>
+          <WashiTape color="#86EFAC" angle="2deg" width="60px" top="-10px" left="50%" />
+          <div style={{ display: 'flex', alignItems: 'center', gap: '6px', marginBottom: '6px' }}>
+            <ShieldCheck size={15} color="#166534" />
+            <strong style={{ fontSize: '12px', color: '#166534', textTransform: 'uppercase' }}>DPDP 2023 Compliant</strong>
+          </div>
+          <p style={{ fontSize: '11.5px', color: '#14532D', margin: 0, lineHeight: 1.4 }}>
+            Zero raw audio leaves the boundary without explicit doctor sign-off. RAM purged upon FHIR bundling.
+          </p>
+        </div>
+
+        {/* Sticky Note 3: Vernacular Audio-Rx */}
+        <div style={{
+          position: 'relative',
+          background: '#E0F2FE',
+          border: '1.5px solid #7DD3FC',
+          borderRadius: '8px',
+          padding: '16px 14px',
+          boxShadow: '2px 4px 10px rgba(0,0,0,0.06)',
+          transform: 'rotate(-0.8deg)'
+        }}>
+          <WashiTape color="#7DD3FC" angle="-1deg" width="60px" top="-10px" left="50%" />
+          <div style={{ display: 'flex', alignItems: 'center', gap: '6px', marginBottom: '6px' }}>
+            <Volume2 size={15} color="#075985" />
+            <strong style={{ fontSize: '12px', color: '#075985', textTransform: 'uppercase' }}>Timbre Indic TTS</strong>
+          </div>
+          <p style={{ fontSize: '11.5px', color: '#0C4A6E', margin: 0, lineHeight: 1.4 }}>
+            Generates synchronized dosage karaoke in Telugu, Hindi, Tamil for illiterate patients and elders.
+          </p>
+        </div>
       </div>
 
       {/* Honest Privacy & Vendor Note */}

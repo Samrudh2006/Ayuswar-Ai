@@ -25,6 +25,7 @@ import EvonStatusChip from '../components/EvonStatusChip';
 import { earshotDescribe, earshotMatch } from '../services/acousticReasoningService';
 import { computeAcousticDspMetrics, LAB_STATES } from '../services/acousticDspEngine';
 import { escapeHtml } from '../utils/escapeHtml';
+import { WashiTape, InkStamp, MarkerHighlight } from '../components/looseleaf/LooseleafPrimitives';
 
 export default function AcousticBiomarkerLabView() {
   const { isDemoMode } = useApp();
@@ -1114,17 +1115,23 @@ export default function AcousticBiomarkerLabView() {
       </div>
 
       {/* Header */}
-      <div style={{ marginBottom: '24px' }}>
-        <div style={{ display: 'inline-flex', alignItems: 'center', gap: '6px', background: 'rgba(0, 0, 0, 0.07)', color: '#0F4C5C', padding: '6px 14px', borderRadius: '20px', fontSize: '12px', fontWeight: 800, marginBottom: '12px' }}>
-          <Activity size={14} />
-          <span>VOCAL BIOMARKER & ACOUSTIC SIGNAL LAB</span>
+      <div style={{ marginBottom: '24px', display: 'flex', justifyContent: 'space-between', alignItems: 'flex-start', flexWrap: 'wrap', gap: '16px' }}>
+        <div>
+          <div style={{ display: 'inline-flex', alignItems: 'center', gap: '6px', background: 'rgba(0, 0, 0, 0.07)', color: '#0F4C5C', padding: '6px 14px', borderRadius: '20px', fontSize: '12px', fontWeight: 800, marginBottom: '12px' }}>
+            <Activity size={14} />
+            <span>VOCAL BIOMARKER & ACOUSTIC SIGNAL LAB</span>
+          </div>
+          <h1 style={{ fontSize: '32px', fontWeight: 850, color: '#081C24', marginBottom: '10px' }}>
+            Vocal Biomarker & Acoustic Signal Lab
+          </h1>
+          <p style={{ fontSize: '15px', color: '#5A7184', maxWidth: '850px', lineHeight: 1.6, marginBottom: '10px' }}>
+            Real-time physical digital signal processing (DSP) extracting fundamental frequency (F0), Harmonics-to-Noise Ratio (HNR), and perturbation metrics. Research signal viewer, not for clinical diagnosis.
+          </p>
         </div>
-        <h1 style={{ fontSize: '32px', fontWeight: 850, color: '#081C24', marginBottom: '10px' }}>
-          Vocal Biomarker & Acoustic Signal Lab
-        </h1>
-        <p style={{ fontSize: '15px', color: '#5A7184', maxWidth: '850px', lineHeight: 1.6, marginBottom: '10px' }}>
-          Real-time physical digital signal processing (DSP) extracting fundamental frequency (F0), Harmonics-to-Noise Ratio (HNR), and perturbation metrics. Research signal viewer, not for clinical diagnosis.
-        </p>
+
+        <div style={{ marginTop: '8px' }}>
+          <InkStamp label="PHYSICAL DSP WORKBENCH" sublabel="48 KHZ WEBAUDIO SAMPLER" color="#0F4C5C" angle="4deg" />
+        </div>
       </div>
 
       {/* Non-Diagnostic Disclaimer Banner */}
@@ -1203,19 +1210,40 @@ export default function AcousticBiomarkerLabView() {
             </div>
           </div>
 
-          {/* Canvas Screen */}
-          <canvas
-            ref={canvasRef}
-            width={540}
-            height={180}
-            style={{
-              width: '100%',
-              height: '180px',
-              borderRadius: '12px',
-              background: '#061626',
-              boxShadow: 'inset 0 2px 10px rgba(0,0,0,0.5)'
-            }}
-          />
+          {/* Canvas Screen with Looseleaf Researcher Annotations */}
+          <div style={{ position: 'relative' }}>
+            <canvas
+              ref={canvasRef}
+              width={540}
+              height={180}
+              style={{
+                width: '100%',
+                height: '180px',
+                borderRadius: '12px',
+                background: '#061626',
+                boxShadow: 'inset 0 2px 10px rgba(0,0,0,0.5)',
+                display: 'block'
+              }}
+            />
+            {/* Engineer Lab Note Overlay */}
+            <div style={{
+              position: 'absolute',
+              top: '8px',
+              left: '12px',
+              background: 'rgba(15, 23, 42, 0.75)',
+              backdropFilter: 'blur(4px)',
+              padding: '3px 8px',
+              borderRadius: '6px',
+              border: '1px solid rgba(255, 255, 255, 0.1)',
+              display: 'flex',
+              alignItems: 'center',
+              gap: '6px'
+            }}>
+              <span style={{ fontSize: '10px', color: '#38BDF8', fontFamily: 'monospace' }}>
+                ✏️ Formant Zone: 400Hz - 800Hz (Asthma Wheeze / Stridor Band)
+              </span>
+            </div>
+          </div>
 
           {/* Real-time Dynamic VU Decibel Meter */}
           <div style={{ background: '#091E26', padding: '10px 14px', borderRadius: '10px', display: 'flex', flexDirection: 'column', gap: '6px' }}>

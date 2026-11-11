@@ -2,6 +2,7 @@ import React, { useState, useEffect, useRef } from 'react';
 import { useApp, SUPPORTED_LANGUAGES } from '../context/AppContext';
 import { Globe } from 'lucide-react';
 import { useSearchParams } from 'react-router-dom';
+import { WashiTape, InkStamp, MarkerHighlight } from './looseleaf/LooseleafPrimitives';
 import { 
   Home, 
   LayoutGrid,
@@ -4415,6 +4416,22 @@ export default function PatientPortal({
                             </span>
                             <span style={{ fontSize: '11px', background: slot.bg, color: slot.color, padding: '2px 8px', borderRadius: '8px', fontWeight: 700 }}>
                               {slot.mealContext}
+                            </span>
+                            {/* Looseleaf ASHA / Elder Hand-Drawn Marker Indicator */}
+                            <span style={{
+                              fontSize: '11px',
+                              padding: '2px 8px',
+                              borderRadius: '4px',
+                              background: slot.label.includes('MORNING') ? '#FEF08A' : (slot.label.includes('NIGHT') ? '#DDD6FE' : '#BAE6FD'),
+                              color: '#1E293B',
+                              fontWeight: 800,
+                              transform: 'rotate(-1deg)',
+                              display: 'inline-flex',
+                              alignItems: 'center',
+                              gap: '4px',
+                              boxShadow: '1px 1px 0px rgba(0,0,0,0.1)'
+                            }}>
+                              <span>{slot.label.includes('MORNING') ? '☀️ ఉదయం' : (slot.label.includes('NIGHT') ? '🌙 రాత్రి' : '🌤️ మధ్యాహ్నం')}</span>
                             </span>
                           </div>
 
