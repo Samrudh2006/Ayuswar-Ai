@@ -1636,26 +1636,26 @@ body {
    AyuSwar Visual System: Soft Mint + Ivory + Botanical Healthcare Identity
    ========================================================================== */
 
-/* Modern Healthcare Ambient Canvas (Clean Warm Ivory, Zero Glare) */
+/* Modern Healthcare Ambient Canvas (Transparent to show authentic artwork, Zero Glare) */
 .ayuswar-portal-canvas {
-  background-color: #FAF8F5 !important;
+  background-color: transparent !important;
   min-height: 100vh;
 }
 
-/* Crisp Elevated Surface for Medical Dashboards (Clean White, Soft Shadows, Zero Visual Glare) */
+/* Crisp Elevated Surface for Medical Dashboards (Clean White default, allows custom tints, Soft Shadows) */
 .ayuswar-glass-card {
-  background: #ffffff !important;
-  border: 1px solid rgba(0, 0, 0, 0.06) !important;
-  box-shadow: 0 4px 20px -2px rgba(0, 0, 0, 0.03), 0 2px 6px -1px rgba(0, 0, 0, 0.01) !important;
-  border-radius: 16px !important;
+  background: #ffffff;
+  border: 1px solid rgba(0, 0, 0, 0.06);
+  box-shadow: 0 4px 20px -2px rgba(0, 0, 0, 0.03), 0 2px 6px -1px rgba(0, 0, 0, 0.01);
+  border-radius: 18px;
   position: relative;
   overflow: hidden;
-  transition: transform 0.2s cubic-bezier(0.16, 1, 0.3, 1), box-shadow 0.2s cubic-bezier(0.16, 1, 0.3, 1), border-color 0.2s ease !important;
+  transition: transform 0.2s cubic-bezier(0.16, 1, 0.3, 1), box-shadow 0.2s cubic-bezier(0.16, 1, 0.3, 1), border-color 0.2s ease;
 }
 
 .ayuswar-glass-card:hover {
-  border-color: rgba(0, 0, 0, 0.14) !important;
-  box-shadow: 0 10px 28px -4px rgba(0, 0, 0, 0.06), 0 4px 10px -2px rgba(0, 0, 0, 0.03) !important;
+  border-color: rgba(0, 0, 0, 0.14);
+  box-shadow: 0 10px 28px -4px rgba(0, 0, 0, 0.06), 0 4px 10px -2px rgba(0, 0, 0, 0.03);
 }
 
 /* Iconic AyuSwar Botanical Greeting Banner with Soft Mint Gradient & Organic Curves */

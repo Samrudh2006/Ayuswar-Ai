@@ -1048,7 +1048,7 @@ export default function PatientPortal({
                     }} />
                   )}
                   <Icon size={20} color={isActive ? '#0F4C5C' : '#1E293B'} strokeWidth={isActive ? 2.2 : 1.8} style={{ flexShrink: 0 }} />
-                  {!isCollapsedView && <span style={{ fontSize: '15px', fontWeight: isActive ? 750 : 600 }}>{item.label}</span>}
+                  {!isCollapsedView && <span style={{ fontSize: '14px', fontWeight: isActive ? 750 : 600 }}>{item.label}</span>}
                 </button>
               );
             })}
@@ -1223,7 +1223,7 @@ export default function PatientPortal({
       {/* =========================================================================
           MAIN PATIENT WORKSPACE CANVAS
           ========================================================================= */}
-      <div className="patient-portal-main-canvas ayuswar-portal-canvas" style={{ flex: 1, height: '100vh', maxHeight: '100vh', display: 'flex', flexDirection: 'column', overflowY: 'auto', overflowX: 'hidden', width: '100%', maxWidth: '100vw', minWidth: 0, position: 'relative', zIndex: 1, background: 'transparent' }}>
+      <div className="patient-portal-main-canvas" style={{ flex: 1, height: '100vh', maxHeight: '100vh', display: 'flex', flexDirection: 'column', overflowY: 'auto', overflowX: 'hidden', width: '100%', maxWidth: '100vw', minWidth: 0, position: 'relative', zIndex: 1, background: 'transparent' }}>
         {/* Top Header */}
         <header style={{
           background: 'rgba(255, 255, 255, 0.88)',
@@ -1515,9 +1515,9 @@ export default function PatientPortal({
                     position: 'absolute',
                     bottom: 0,
                     right: 0,
-                    width: '36%',
-                    maxWidth: '400px',
-                    height: '110px',
+                    width: '44%',
+                    maxWidth: '480px',
+                    height: '130px',
                     overflow: 'hidden',
                     pointerEvents: 'none',
                     zIndex: 0
@@ -1567,35 +1567,36 @@ export default function PatientPortal({
                       compact={false}
                       style={{ marginTop: '6px' }}
                     />
-                  </div>
-                </div>
 
-                <div style={{
-                  display: 'flex',
-                  flexDirection: 'column',
-                  alignItems: 'flex-end',
-                  gap: '6px',
-                  zIndex: 2,
-                  background: 'rgba(255, 255, 255, 0.94)',
-                  backdropFilter: 'blur(10px)',
-                  padding: '8px 16px',
-                  borderRadius: '16px',
-                  border: '1px solid rgba(0, 0, 0, 0.10)',
-                  boxShadow: '0 4px 14px rgba(0, 0, 0, 0.03)'
-                }}>
-                  <div style={{
-                    display: 'flex',
-                    alignItems: 'center',
-                    gap: '7px'
-                  }}>
-                    <span style={{ fontSize: '14px' }}>🛡️</span>
-                    <span style={{ fontSize: '12px', fontWeight: 800, color: '#0F4C5C' }}>
-                      ABHA Verified Health Record
-                    </span>
+                    {/* ABHA Verified Card positioned on left under registry chips matching reference design */}
+                    <div style={{
+                      display: 'inline-flex',
+                      flexDirection: 'column',
+                      alignItems: 'flex-start',
+                      gap: '4px',
+                      marginTop: '12px',
+                      background: 'rgba(255, 255, 255, 0.94)',
+                      backdropFilter: 'blur(10px)',
+                      padding: '8px 16px',
+                      borderRadius: '14px',
+                      border: '1px solid rgba(0, 0, 0, 0.10)',
+                      boxShadow: '0 4px 14px rgba(0, 0, 0, 0.03)'
+                    }}>
+                      <div style={{
+                        display: 'flex',
+                        alignItems: 'center',
+                        gap: '7px'
+                      }}>
+                        <span style={{ fontSize: '14px' }}>🛡️</span>
+                        <span style={{ fontSize: '12px', fontWeight: 800, color: '#0F4C5C' }}>
+                          ABHA Verified Health Record
+                        </span>
+                      </div>
+                      <span style={{ fontSize: '11px', color: '#698892', fontWeight: 650 }}>
+                        ABHA: <code style={{ color: '#0F4C5C', fontWeight: 750 }}>{abhaId}</code>
+                      </span>
+                    </div>
                   </div>
-                  <span style={{ fontSize: '11px', color: '#698892', fontWeight: 650 }}>
-                    ABHA: <code style={{ color: '#0F4C5C', fontWeight: 750 }}>{abhaId}</code>
-                  </span>
                 </div>
               </div>
 

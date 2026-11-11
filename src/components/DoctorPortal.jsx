@@ -1541,7 +1541,7 @@ export default function DoctorPortal({
                     }} />
                   )}
                   <Icon size={20} color={isActive ? '#0F4C5C' : '#1E293B'} strokeWidth={isActive ? 2.2 : 1.8} style={{ flexShrink: 0 }} />
-                  {!isCollapsedView && <span style={{ fontSize: '15px', fontWeight: isActive ? 750 : 600 }}>{item.label}</span>}
+                  {!isCollapsedView && <span style={{ fontSize: '14px', fontWeight: isActive ? 750 : 600 }}>{item.label}</span>}
                 </button>
               );
             })}

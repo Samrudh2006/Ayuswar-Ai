@@ -4,8 +4,9 @@ import React from 'react';
  * MintIvoryWaveBackground — Signature AyuSwar Ambient Medical Canvas
  * 
  * Implements the authentic healthcare & cultural background artwork
- * (ayuswar-background-source.jpg) with ivory wash overlay masking the upper hospital,
- * preserving warm center, lower saffron/white/green ribbons, and monument skyline.
+ * (ayuswar-background-source.jpg) with targeted upper-right wash masking
+ * the background hospital so it only appears in hero banners, while
+ * preserving the rich saffron/white/green ribbons, monuments, and warm atmosphere.
  */
 export default function MintIvoryWaveBackground() {
   return (
@@ -28,19 +29,22 @@ export default function MintIvoryWaveBackground() {
           position: 'absolute',
           inset: 0,
           backgroundImage: "url('/assets/ayuswar-background-source.jpg')",
-          backgroundPosition: 'center center',
+          backgroundPosition: 'center 42%',
           backgroundRepeat: 'no-repeat',
           backgroundSize: 'cover',
-          opacity: 0.95
+          opacity: 0.98
         }}
       />
-      {/* Ivory Wash Upper Mask: opaque through 34% viewport height, clear by 46% so hospital appears only in hero banner */}
+      {/* Targeted Upper-Right Wash: masks the background hospital facade at top-right while preserving the rest of the canvas */}
       <div
         className="ayuswar-artwork-upper-mask"
         style={{
           position: 'absolute',
-          inset: 0,
-          background: 'linear-gradient(to bottom, #FAF8F5 0%, #FAF8F5 34%, rgba(250, 248, 245, 0) 46%)',
+          top: 0,
+          right: 0,
+          width: '46%',
+          height: '38%',
+          background: 'radial-gradient(ellipse at top right, #FAF8F5 40%, rgba(250, 248, 245, 0.8) 65%, rgba(250, 248, 245, 0) 100%)',
           pointerEvents: 'none'
         }}
       />
