@@ -1760,8 +1760,8 @@ export default function DoctorPortal({
           </div>
         </div>
 
-          {/* Controls: Sleek Voice Nav, Offline Status, Settings */}
-          <div style={{ display: 'flex', alignItems: 'center', gap: '8px', position: 'relative' }}>
+          {/* Controls: Clean, Streamlined Header */}
+          <div style={{ display: 'flex', alignItems: 'center', gap: '10px', position: 'relative' }}>
             {/* Synchronized Interface Language Selector */}
             <div style={{
               display: 'inline-flex',
@@ -1795,33 +1795,7 @@ export default function DoctorPortal({
               </select>
             </div>
 
-            {/* Hands-Free Doctor Voice Navigation Button (Sleek 38px Icon Button) */}
-            <button
-              onClick={() => {
-                triggerHaptic('medium');
-                toggleVoiceNav();
-              }}
-              style={{
-                width: '38px',
-                height: '38px',
-                borderRadius: '10px',
-                border: isVoiceNavActive ? '1.5px solid #EF4444' : '1px solid #D0DFE2',
-                background: isVoiceNavActive ? 'rgba(239, 68, 68, 0.12)' : '#F8FAFC',
-                color: isVoiceNavActive ? '#DC2626' : '#0F4C5C',
-                display: 'flex',
-                alignItems: 'center',
-                justifyContent: 'center',
-                cursor: 'pointer',
-                transition: 'all 150ms ease',
-                padding: 0
-              }}
-              title={isVoiceNavActive ? "Voice Commands Active — Click to turn off" : "Hands-Free Voice Commands: Say 'Next Patient', 'Prescriptions', etc."}
-              aria-label="Toggle Voice Navigation"
-            >
-              <Mic size={18} color={isVoiceNavActive ? '#DC2626' : '#0F4C5C'} style={{ animation: isVoiceNavActive ? 'pulse 1s infinite' : 'none' }} />
-            </button>
-
-            {/* Offline Health Mode Status Pill (Only visible when device is offline or simulated offline) */}
+            {/* Offline Health Mode Status Pill */}
             {(!isDeviceOnline || isSimulatingOffline) && (
               <div 
                 style={{
@@ -1842,35 +1816,16 @@ export default function DoctorPortal({
                 <span>Offline OPD {pendingOfflineCount > 0 ? `(${pendingOfflineCount})` : ''}</span>
               </div>
             )}
-            <button 
-              className="doctor-header-settings-btn"
-              onClick={() => setActiveTab('settings')}
-              style={{ 
-                cursor: 'pointer',
-                width: '38px',
-                height: '38px',
-                borderRadius: '10px',
-                border: activeTab === 'settings' ? '1.5px solid #0F4C5C' : '1px solid #D0DFE2',
-                background: activeTab === 'settings' ? 'rgba(0, 0, 0, 0.07)' : '#F8FAFC',
-                display: 'flex',
-                alignItems: 'center',
-                justifyContent: 'center',
-                transition: 'all 150ms ease',
-                padding: 0
-              }} 
-              title="Physician Credentials & ABDM Settings"
-            >
-              <Settings size={18} color={activeTab === 'settings' ? '#0F4C5C' : '#698892'} />
-            </button>
 
+            {/* Clinical Alert Notifications Bell */}
             <button 
               className="doctor-header-notifications-btn"
               onClick={() => setIsNotificationsDrawerOpen(true)}
               style={{ 
                 position: 'relative', 
                 cursor: 'pointer',
-                width: '38px',
-                height: '38px',
+                width: '36px',
+                height: '36px',
                 borderRadius: '10px',
                 border: isNotificationsDrawerOpen ? '1.5px solid #0F4C5C' : '1px solid #D0DFE2',
                 background: isNotificationsDrawerOpen ? 'rgba(0, 0, 0, 0.07)' : '#F8FAFC',
@@ -1883,48 +1838,42 @@ export default function DoctorPortal({
               title="Clinical Alert Sentinel & Telemetry"
               aria-label="Open Clinical Notifications"
             >
-              <Bell size={18} color={isNotificationsDrawerOpen ? '#0F4C5C' : '#698892'} />
+              <Bell size={17} color={isNotificationsDrawerOpen ? '#0F4C5C' : '#698892'} />
               <span style={{
                 position: 'absolute',
                 top: '7px',
                 right: '7px',
-                width: '8px',
-                height: '8px',
+                width: '7px',
+                height: '7px',
                 borderRadius: '50%',
                 background: '#EF4444',
                 border: '1.5px solid #ffffff'
               }}></span>
             </button>
 
-            {/* Single Doctor Login Badge (No Switcher) */}
+            {/* Clean Compact Doctor Profile Badge with Quick Logout Action */}
             <div 
               className="doctor-header-profile-badge"
-              onClick={() => {
-                if (typeof window !== 'undefined' && window.innerWidth <= 768) {
-                  setMobileDrawerOpen(true);
-                }
-              }}
               style={{
                 display: 'flex',
                 alignItems: 'center',
-                gap: '10px',
-                padding: '6px 14px',
-                borderRadius: '14px',
-                background: 'rgba(0, 0, 0, 0.04)',
-                border: '1.5px solid rgba(0, 0, 0, 0.15)',
+                gap: '8px',
+                padding: '4px 10px 4px 6px',
+                borderRadius: '24px',
+                background: '#FAF8F5',
+                border: '1px solid #D0DFE2',
                 minWidth: 0,
-                flexShrink: 0,
-                cursor: 'pointer'
+                flexShrink: 0
               }}
-              title="Verified Physician ABDM Session (Single Doctor Login)"
+              title={`Logged in as ${doctorName} (${doctorSpecialty})`}
             >
               <div style={{
                 position: 'relative',
-                width: '38px',
-                height: '38px',
+                width: '32px',
+                height: '32px',
                 borderRadius: '50%',
                 overflow: 'hidden',
-                border: '2px solid #0F4C5C',
+                border: '1.5px solid #0F4C5C',
                 flexShrink: 0
               }}>
                 <img 
@@ -1934,52 +1883,45 @@ export default function DoctorPortal({
                 />
                 <span style={{
                   position: 'absolute',
-                  bottom: '1px',
-                  right: '1px',
-                  width: '9px',
-                  height: '9px',
+                  bottom: '0px',
+                  right: '0px',
+                  width: '8px',
+                  height: '8px',
                   borderRadius: '50%',
                   background: '#10B981',
                   border: '1.5px solid #ffffff'
                 }} title="ABDM Active"></span>
               </div>
               <div className="doctor-header-profile-text" style={{ textAlign: 'left', minWidth: 0 }}>
-                <div style={{ display: 'flex', alignItems: 'center', gap: '6px' }}>
-                  <span style={{ fontSize: '13.5px', fontWeight: 800, color: '#081C24', whiteSpace: 'nowrap' }}>{doctorName}</span>
-                </div>
-                <div className="doctor-header-profile-sub" style={{ fontSize: '11px', color: '#0F4C5C', fontWeight: 650, whiteSpace: 'nowrap' }}>
-                  {doctorSpecialty} • {doctorProfile?.facility || 'Kurnool District Hospital'}
+                <div style={{ fontSize: "13px", fontWeight: 800, color: "#081C24", whiteSpace: "nowrap" }}>
+                  {doctorName.split(',')[0]}
                 </div>
               </div>
-            </div>
 
-            {/* Prominent Header Logout Button */}
-            <button
-              className="doctor-header-logout-btn"
-              onClick={() => {
-                if (onLogoutDoctor) onLogoutDoctor();
-              }}
-              style={{
-                display: 'flex',
-                alignItems: 'center',
-                gap: '6px',
-                background: '#FEF2F2',
-                border: '1.5px solid #FCA5A5',
-                color: '#DC2626',
-                padding: '7px 14px',
-                borderRadius: '18px',
-                fontSize: '12px',
-                fontWeight: 750,
-                cursor: 'pointer',
-                flexShrink: 0,
-                transition: 'all 140ms ease'
-              }}
-              title="Securely exit doctor portal and ABDM session"
-            >
-              <LogOut size={13} />
-              <span>Logout</span>
-            </button>
-          </div>
+              {/* Minimalist Inline Logout */}
+              <button
+                className="doctor-header-logout-btn"
+                onClick={() => {
+                  if (onLogoutDoctor) onLogoutDoctor();
+                }}
+                style={{
+                  display: 'flex',
+                  alignItems: 'center',
+                  justifyContent: 'center',
+                  background: 'none',
+                  border: 'none',
+                  color: '#DC2626',
+                  padding: '4px 6px',
+                  borderRadius: '6px',
+                  cursor: 'pointer',
+                  marginLeft: '4px'
+                }}
+                title="Logout"
+                aria-label="Logout"
+              >
+                <LogOut size={14} />
+              </button>
+            </div>          </div>
         </header>
 
         {/* Hands-Free Doctor Voice Command Feedback Toast */}
