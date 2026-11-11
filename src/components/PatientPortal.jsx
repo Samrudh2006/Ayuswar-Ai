@@ -675,12 +675,12 @@ export default function PatientPortal({
 
   const handlePlayVoicePrescription = (customText, slotId = 'default') => {
     if (isPlayingAudio && activeAudioSlotId === slotId) {
-      speechService.stopAudio();
+      speechService.stopSpeaking();
       setIsPlayingAudio(false);
       setActiveAudioSlotId(null);
     } else {
       if (isPlayingAudio) {
-        speechService.stopAudio();
+        speechService.stopSpeaking();
       }
       setIsPlayingAudio(true);
       setActiveAudioSlotId(slotId);
@@ -4418,21 +4418,31 @@ export default function PatientPortal({
                               {slot.mealContext}
                             </span>
                             {/* Looseleaf ASHA / Elder Hand-Drawn Marker Indicator */}
-                            <span style={{
-                              fontSize: '11px',
-                              padding: '2px 8px',
-                              borderRadius: '4px',
-                              background: slot.label.includes('MORNING') ? '#FEF08A' : (slot.label.includes('NIGHT') ? '#DDD6FE' : '#BAE6FD'),
-                              color: '#1E293B',
-                              fontWeight: 800,
-                              transform: 'rotate(-1deg)',
-                              display: 'inline-flex',
-                              alignItems: 'center',
-                              gap: '4px',
-                              boxShadow: '1px 1px 0px rgba(0,0,0,0.1)'
-                            }}>
-                              <span>{slot.label.includes('MORNING') ? '☀️ ఉదయం' : (slot.label.includes('NIGHT') ? '🌙 రాత్రి' : '🌤️ మధ్యాహ్నం')}</span>
-                            </span>
+                            {(() => {
+                              const slotText = (slot.label + ' ' + (slot.time || '')).toUpperCase();
+                              const isMorn = slotText.includes('MORNING');
+                              const isEveNight = slotText.includes('NIGHT') || slotText.includes('EVENING') || slotText.includes('DINNER');
+                              const badgeBg = isMorn ? '#FEF08A' : (isEveNight ? '#DDD6FE' : '#BAE6FD');
+                              const badgeText = isMorn ? '☀️ ఉదయం' : (isEveNight ? '🌙 రాత్రి' : '🌤️ మధ్యాహ్నం');
+
+                              return (
+                                <span style={{
+                                  fontSize: '11px',
+                                  padding: '2px 8px',
+                                  borderRadius: '4px',
+                                  background: badgeBg,
+                                  color: '#1E293B',
+                                  fontWeight: 800,
+                                  transform: 'rotate(-1deg)',
+                                  display: 'inline-flex',
+                                  alignItems: 'center',
+                                  gap: '4px',
+                                  boxShadow: '1px 1px 0px rgba(0,0,0,0.1)'
+                                }}>
+                                  <span>{badgeText}</span>
+                                </span>
+                              );
+                            })()}
                           </div>
 
                           <div style={{ fontSize: '16px', fontWeight: 850, color: '#081C24', marginTop: '2px' }}>

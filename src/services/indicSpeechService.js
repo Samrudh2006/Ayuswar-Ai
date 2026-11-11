@@ -1454,6 +1454,13 @@ export class IndicSpeechService {
   }
 
   /**
+   * Alias for stopping any speech or audio pipeline playback
+   */
+  stopAudio() {
+    this.stopSpeaking();
+  }
+
+  /**
    * Instantly interrupts the assistant speaking when user speaks (Barge-In)
    */
   interruptAssistant(reason = 'user_bargein') {

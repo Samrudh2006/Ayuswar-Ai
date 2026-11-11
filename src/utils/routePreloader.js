@@ -61,8 +61,8 @@ export function lazyWithRetry(importer, retries = 3, interval = 300) {
           .then(resolve)
           .catch((error) => {
             const isImportError = error?.message?.includes('Failed to fetch dynamically imported module') ||
-                                  error?.message?.includes('dynamically imported module') ||
-                                  error?.name === 'ChunkLoadError';
+              error?.message?.includes('dynamically imported module') ||
+              error?.name === 'ChunkLoadError';
 
             if (remainingRetries > 0) {
               setTimeout(() => {
@@ -96,7 +96,7 @@ export function preloadModule(keyOrPath) {
 
   if (preloadedCache.has(normalized)) return;
 
-  const importer = ROUTE_IMPORTERS[normalized] || 
+  const importer = ROUTE_IMPORTERS[normalized] ||
     Object.entries(ROUTE_IMPORTERS).find(([k]) => normalized.startsWith(k) && k !== '/')?.[1];
 
   if (importer) {
@@ -161,7 +161,7 @@ export function initAllRoutesPreload() {
       if (!e.target || typeof e.target.closest !== 'function') return;
       const el = e.target.closest('a[href], button[data-route], [data-preload]');
       if (!el) return;
-      
+
       const href = el.getAttribute('href') || el.getAttribute('data-route') || el.getAttribute('data-preload');
       if (href && href.startsWith('/')) {
         preloadModule(href);
@@ -170,5 +170,5 @@ export function initAllRoutesPreload() {
 
     document.addEventListener('pointerenter', handlePointerHover, { passive: true, capture: true });
     document.addEventListener('touchstart', handlePointerHover, { passive: true, capture: true });
-  } catch {}
+  } catch { }
 }
