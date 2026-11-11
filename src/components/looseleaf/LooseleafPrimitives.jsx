@@ -193,3 +193,4 @@ export function SketchArrow({ direction = 'right', color = '#0F4C5C', width = 48
     </svg>
   );
 }
+

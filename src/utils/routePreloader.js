@@ -49,8 +49,9 @@ const preloadedCache = new Set();
 const moduleCache = new Map();
 
 /**
- * Resilient React.lazy wrapper with exponential backoff retry.
- * Prevents "Failed to fetch dynamically imported module" errors when network is fluctuating.
+ * Resilient React.lazy wrapper with exponential backoff retry and stale bundle auto-reload.
+ * Prevents "Failed to fetch dynamically imported module" errors when network is fluctuating
+ * or when the dev server re-optimizes/restarts.
  */
 export function lazyWithRetry(importer, retries = 3, interval = 300) {
   return React.lazy(() => {
@@ -59,13 +60,21 @@ export function lazyWithRetry(importer, retries = 3, interval = 300) {
         importer()
           .then(resolve)
           .catch((error) => {
+            const isImportError = error?.message?.includes('Failed to fetch dynamically imported module') ||
+                                  error?.message?.includes('dynamically imported module') ||
+                                  error?.name === 'ChunkLoadError';
+
             if (remainingRetries > 0) {
               setTimeout(() => {
                 attempt(remainingRetries - 1);
               }, interval);
+            } else if (isImportError && typeof window !== 'undefined' && !sessionStorage.getItem('retry_reload_lock')) {
+              // Dev server restart or new build hash: one-time safe reload
+              sessionStorage.setItem('retry_reload_lock', '1');
+              console.warn('Stale dynamic chunk detected. Auto-reloading page once:', error);
+              window.location.reload();
             } else {
               console.warn('Module dynamic import failed after retries:', error);
-              // Fallback to reload if stale chunk hash
               reject(error);
             }
           });
