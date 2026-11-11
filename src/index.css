@@ -1668,6 +1668,25 @@ body {
   border-radius: 20px !important;
 }
 
+/* AyuSwar Visual Handoff Decorative Artwork Containers */
+.sidebar-care-illustration-container {
+  transition: opacity 0.2s ease;
+}
+
+@media (max-width: 768px) {
+  .ayuswar-artwork-bg-layer {
+    background-position: center bottom !important;
+    background-size: 100% auto !important;
+  }
+  .sidebar-care-illustration-container {
+    display: none !important;
+  }
+  .greeting-hospital-crop-zone,
+  .patient-greeting-hospital-strip {
+    display: none !important;
+  }
+}
+
 /* Refined Pill Badge */
 .ayuswar-accent-badge {
   display: inline-flex;

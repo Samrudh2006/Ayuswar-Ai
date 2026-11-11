@@ -1324,8 +1324,7 @@ export default function DoctorPortal({
 
   return (
     <div className="doctor-portal-container" style={{ display: 'flex', height: '100vh', maxHeight: '100vh', width: '100%', position: 'relative', overflow: 'hidden' }}>
-      {/* Pristine Mint-Ivory Flow Vector Canvas */}
-      <MintIvoryWaveBackground />
+      {/* Pristine Mint-Ivory Flow Vector Canvas handled globally by App shell */}
 
       {/* Mobile Drawer Overlay Backdrop */}
       {mobileDrawerOpen && (
@@ -1348,7 +1347,7 @@ export default function DoctorPortal({
       <aside 
         className={`doctor-portal-aside ${mobileDrawerOpen ? 'mobile-open' : ''}`}
         style={{
-          width: isCollapsedView ? '76px' : '260px',
+          width: isCollapsedView ? '76px' : '270px',
           height: '100vh',
           maxHeight: '100vh',
           position: 'relative',
@@ -1420,7 +1419,7 @@ export default function DoctorPortal({
           {isSidebarCollapsed ? <ChevronRight size={18} strokeWidth={2.5} /> : <ChevronLeft size={18} strokeWidth={2.5} />}
         </button>
 
-        <div style={{ flex: 1, overflowY: 'hidden', overflowX: 'hidden' }}>
+        <div style={{ flex: 1, display: 'flex', flexDirection: 'column', overflowY: 'hidden', overflowX: 'hidden' }}>
           {/* Brand Logo */}
           <div 
             onClick={() => window.location.href = '/'}
@@ -1547,6 +1546,42 @@ export default function DoctorPortal({
               );
             })}
           </nav>
+
+          {/* Authentic Sidebar Care Illustration Slot (Visual Handoff Specification) */}
+          {!isCollapsedView && (
+            <div 
+              className="sidebar-care-illustration-container"
+              style={{
+                flex: 1,
+                minHeight: '80px',
+                maxHeight: '145px',
+                display: 'flex',
+                alignItems: 'center',
+                justifyContent: 'flex-start',
+                padding: '0 8px 6px 14px',
+                overflow: 'hidden',
+                pointerEvents: 'none',
+                opacity: 0.95
+              }}
+              aria-hidden="true"
+            >
+              <img
+                src="/assets/ayuswar-care-crop.jpg"
+                alt=""
+                style={{
+                  width: '100%',
+                  maxWidth: '195px',
+                  height: 'auto',
+                  maxHeight: '135px',
+                  objectFit: 'contain',
+                  objectPosition: 'left center',
+                  filter: 'drop-shadow(0 2px 8px rgba(15, 76, 92, 0.08))',
+                  maskImage: 'linear-gradient(to bottom, rgba(0,0,0,0.85) 0%, rgba(0,0,0,1) 15%, rgba(0,0,0,1) 85%, rgba(0,0,0,0.85) 100%)',
+                  WebkitMaskImage: 'linear-gradient(to bottom, rgba(0,0,0,0.85) 0%, rgba(0,0,0,1) 15%, rgba(0,0,0,1) 85%, rgba(0,0,0,0.85) 100%)'
+                }}
+              />
+            </div>
+          )}
         </div>
 
         {/* Bottom Clinician Workspace & Preferences Card (Matching User Image) */}
@@ -2005,7 +2040,36 @@ export default function DoctorPortal({
                     borderRadius: '20px'
                   }}
                 >
-                  <BotanicalWatermark opacity={0.10} size={220} style={{ right: -20, bottom: -35 }} />
+                  {/* Hospital Facade Decorative Zone (Authentic Handoff Artwork) */}
+                  <div
+                    className="greeting-hospital-crop-zone"
+                    style={{
+                      position: 'absolute',
+                      top: 0,
+                      right: 0,
+                      bottom: 0,
+                      width: '38%',
+                      maxWidth: '460px',
+                      overflow: 'hidden',
+                      pointerEvents: 'none',
+                      zIndex: 0
+                    }}
+                    aria-hidden="true"
+                  >
+                    <img
+                      src="/assets/ayuswar-hospital-crop.jpg"
+                      alt=""
+                      style={{
+                        width: '100%',
+                        height: '100%',
+                        objectFit: 'cover',
+                        objectPosition: 'right center',
+                        opacity: 0.92,
+                        maskImage: 'linear-gradient(to right, transparent 0%, rgba(0,0,0,0.4) 22%, rgba(0,0,0,1) 55%)',
+                        WebkitMaskImage: 'linear-gradient(to right, transparent 0%, rgba(0,0,0,0.4) 22%, rgba(0,0,0,1) 55%)'
+                      }}
+                    />
+                  </div>
                   
                   <div style={{ display: 'flex', alignItems: 'center', gap: '16px', zIndex: 1, minWidth: 0 }}>
                     <DeepamHeartbeatEmblem size={50} />

@@ -830,8 +830,7 @@ export default function PatientPortal({
 
   return (
     <div className="patient-portal-container" style={{ display: 'flex', height: '100vh', maxHeight: '100vh', width: '100%', position: 'relative', overflow: 'hidden' }}>
-      {/* Pristine Mint-Ivory Flow Vector Canvas (Matching Doctor Portal) */}
-      <MintIvoryWaveBackground />
+      {/* Pristine Mint-Ivory Flow Vector Canvas handled globally by App shell */}
 
       {/* Mobile Drawer Overlay Backdrop */}
       {mobileDrawerOpen && (
@@ -854,7 +853,7 @@ export default function PatientPortal({
       <aside 
         className={`patient-portal-aside ${mobileDrawerOpen ? 'mobile-open' : ''}`}
         style={{
-          width: isCollapsedView ? '76px' : '240px',
+          width: isCollapsedView ? '76px' : '270px',
           height: '100vh',
           maxHeight: '100vh',
           position: 'relative',
@@ -898,34 +897,35 @@ export default function PatientPortal({
           <X size={16} />
         </button>
 
-        {/* Collapse / Expand Toggle Arrow Button (Fixed & Never Clipped) */}
+        {/* Collapse / Expand Toggle Arrow Button (Enlarged, Clear & Never Clipped) */}
         <button
           className="portal-desktop-collapse-btn"
           onClick={() => setIsSidebarCollapsed(!isSidebarCollapsed)}
           style={{
             position: 'absolute',
-            top: '22px',
-            right: '-12px',
-            width: '24px',
-            height: '24px',
+            top: '20px',
+            right: '-16px',
+            width: '32px',
+            height: '32px',
             borderRadius: '50%',
             background: '#ffffff',
-            border: '1px solid rgba(0, 0, 0, 0.10)',
-            boxShadow: '0 2px 8px rgba(0,0,0,0.15)',
+            border: '2px solid #0F4C5C',
+            boxShadow: '0 4px 12px rgba(15, 76, 92, 0.22)',
             display: 'flex',
             alignItems: 'center',
             justifyContent: 'center',
             cursor: 'pointer',
             zIndex: 60,
             color: '#0F4C5C',
-            transition: 'all 0.15s ease'
+            transition: 'all 0.18s ease'
           }}
           title={isSidebarCollapsed ? "Expand Sidebar" : "Collapse Sidebar"}
+          aria-label={isSidebarCollapsed ? "Expand Sidebar" : "Collapse Sidebar"}
         >
-          {isSidebarCollapsed ? <ChevronRight size={13} /> : <ChevronLeft size={13} />}
+          {isSidebarCollapsed ? <ChevronRight size={18} strokeWidth={2.5} /> : <ChevronLeft size={18} strokeWidth={2.5} />}
         </button>
 
-        <div style={{ flex: 1, overflowY: 'hidden', overflowX: 'hidden' }}>
+        <div style={{ flex: 1, display: 'flex', flexDirection: 'column', overflowY: 'hidden', overflowX: 'hidden' }}>
           {/* Logo */}
           <div 
             onClick={() => window.location.href = '/'}
@@ -1053,6 +1053,42 @@ export default function PatientPortal({
               );
             })}
           </nav>
+
+          {/* Authentic Sidebar Care Illustration Slot (Visual Handoff Specification) */}
+          {!isCollapsedView && (
+            <div 
+              className="sidebar-care-illustration-container"
+              style={{
+                flex: 1,
+                minHeight: '80px',
+                maxHeight: '145px',
+                display: 'flex',
+                alignItems: 'center',
+                justifyContent: 'flex-start',
+                padding: '0 8px 6px 14px',
+                overflow: 'hidden',
+                pointerEvents: 'none',
+                opacity: 0.95
+              }}
+              aria-hidden="true"
+            >
+              <img
+                src="/assets/ayuswar-care-crop.jpg"
+                alt=""
+                style={{
+                  width: '100%',
+                  maxWidth: '195px',
+                  height: 'auto',
+                  maxHeight: '135px',
+                  objectFit: 'contain',
+                  objectPosition: 'left center',
+                  filter: 'drop-shadow(0 2px 8px rgba(15, 76, 92, 0.08))',
+                  maskImage: 'linear-gradient(to bottom, rgba(0,0,0,0.85) 0%, rgba(0,0,0,1) 15%, rgba(0,0,0,1) 85%, rgba(0,0,0,0.85) 100%)',
+                  WebkitMaskImage: 'linear-gradient(to bottom, rgba(0,0,0,0.85) 0%, rgba(0,0,0,1) 15%, rgba(0,0,0,1) 85%, rgba(0,0,0,0.85) 100%)'
+                }}
+              />
+            </div>
+          )}
         </div>
 
         {/* Bottom Citizen Workspace & Preferences Card (Matching User Image) */}
@@ -1472,7 +1508,36 @@ export default function PatientPortal({
                   gap: '16px'
                 }}
               >
-                <BotanicalWatermark opacity={0.06} size={220} style={{ right: -15, bottom: -55 }} />
+                {/* Hospital Facade Decorative Zone (Authentic Handoff Artwork) */}
+                <div
+                  className="patient-greeting-hospital-strip"
+                  style={{
+                    position: 'absolute',
+                    bottom: 0,
+                    right: 0,
+                    width: '36%',
+                    maxWidth: '400px',
+                    height: '110px',
+                    overflow: 'hidden',
+                    pointerEvents: 'none',
+                    zIndex: 0
+                  }}
+                  aria-hidden="true"
+                >
+                  <img
+                    src="/assets/ayuswar-hospital-crop.jpg"
+                    alt=""
+                    style={{
+                      width: '100%',
+                      height: '100%',
+                      objectFit: 'cover',
+                      objectPosition: 'right bottom',
+                      opacity: 0.92,
+                      maskImage: 'linear-gradient(to right, transparent 0%, rgba(0,0,0,0.35) 20%, rgba(0,0,0,1) 60%)',
+                      WebkitMaskImage: 'linear-gradient(to right, transparent 0%, rgba(0,0,0,0.35) 20%, rgba(0,0,0,1) 60%)'
+                    }}
+                  />
+                </div>
                 
                 <div style={{ display: 'flex', alignItems: 'center', gap: '20px', zIndex: 1 }}>
                   <DeepamHeartbeatEmblem size={58} />
@@ -1534,7 +1599,7 @@ export default function PatientPortal({
                 </div>
               </div>
 
-              {/* 4 Action Quick Cards */}
+              {/* 4 Action Quick Cards (Authentic Handoff Pastel Tints) */}
               <div className="patient-quick-actions-grid" style={{
                 display: 'grid',
                 gridTemplateColumns: isMobileScreen ? 'repeat(2, 1fr)' : 'repeat(4, 1fr)',
@@ -1550,18 +1615,19 @@ export default function PatientPortal({
                     padding: '22px 18px', 
                     cursor: 'pointer', 
                     textAlign: 'center',
-                    background: '#FFFFFF',
-                    border: '1px solid rgba(0, 0, 0, 0.08)',
-                    boxShadow: '0 4px 18px -2px rgba(0, 0, 0, 0.03), 0 2px 6px rgba(0,0,0,0.02)'
+                    background: '#EAF1FA',
+                    border: '1.5px solid #D2E2F5',
+                    borderRadius: '20px',
+                    boxShadow: '0 4px 18px -2px rgba(15, 76, 92, 0.05), 0 2px 6px rgba(0,0,0,0.02)'
                   }}
                 >
-                  <div style={{ width: '46px', height: '46px', borderRadius: '14px', background: 'rgba(0, 0, 0, 0.06)', color: '#0F4C5C', display: 'flex', alignItems: 'center', justifyContent: 'center', margin: '0 auto 12px auto' }}>
+                  <div style={{ width: '46px', height: '46px', borderRadius: '14px', background: 'rgba(15, 76, 92, 0.10)', color: '#0F4C5C', display: 'flex', alignItems: 'center', justifyContent: 'center', margin: '0 auto 12px auto' }}>
                     <Calendar size={22} />
                   </div>
                   <div style={{ fontSize: '14.5px', fontWeight: 800, color: '#081C24', marginBottom: '4px' }}>
                     Book Appointment
                   </div>
-                  <div style={{ fontSize: '11.5px', color: '#698892' }}>
+                  <div style={{ fontSize: '11.5px', color: '#486770' }}>
                     Schedule with your doctor
                   </div>
                 </div>
@@ -1573,18 +1639,19 @@ export default function PatientPortal({
                     padding: '22px 18px', 
                     cursor: 'pointer', 
                     textAlign: 'center',
-                    background: '#FFFFFF',
-                    border: '1px solid rgba(0, 0, 0, 0.08)',
-                    boxShadow: '0 4px 18px -2px rgba(0, 0, 0, 0.03), 0 2px 6px rgba(0,0,0,0.02)'
+                    background: '#FBEDF1',
+                    border: '1.5px solid #F6D3DC',
+                    borderRadius: '20px',
+                    boxShadow: '0 4px 18px -2px rgba(220, 38, 38, 0.05), 0 2px 6px rgba(0,0,0,0.02)'
                   }}
                 >
-                  <div style={{ width: '46px', height: '46px', borderRadius: '14px', background: 'rgba(239, 68, 68, 0.08)', color: '#DC2626', display: 'flex', alignItems: 'center', justifyContent: 'center', margin: '0 auto 12px auto' }}>
+                  <div style={{ width: '46px', height: '46px', borderRadius: '14px', background: 'rgba(239, 68, 68, 0.10)', color: '#DC2626', display: 'flex', alignItems: 'center', justifyContent: 'center', margin: '0 auto 12px auto' }}>
                     <Heart size={22} />
                   </div>
                   <div style={{ fontSize: '14.5px', fontWeight: 800, color: '#081C24', marginBottom: '4px' }}>
                     My Health
                   </div>
-                  <div style={{ fontSize: '11.5px', color: '#698892' }}>
+                  <div style={{ fontSize: '11.5px', color: '#486770' }}>
                     ABHA Card & Vitals
                   </div>
                 </div>
@@ -1596,18 +1663,19 @@ export default function PatientPortal({
                     padding: '22px 18px', 
                     cursor: 'pointer', 
                     textAlign: 'center',
-                    background: '#FFFFFF',
-                    border: '1px solid rgba(0, 0, 0, 0.08)',
-                    boxShadow: '0 4px 18px -2px rgba(0, 0, 0, 0.03), 0 2px 6px rgba(0,0,0,0.02)'
+                    background: '#E9F6F0',
+                    border: '1.5px solid #CCEBDD',
+                    borderRadius: '20px',
+                    boxShadow: '0 4px 18px -2px rgba(16, 185, 129, 0.05), 0 2px 6px rgba(0,0,0,0.02)'
                   }}
                 >
-                  <div style={{ width: '46px', height: '46px', borderRadius: '14px', background: 'rgba(16, 185, 129, 0.08)', color: '#10B981', display: 'flex', alignItems: 'center', justifyContent: 'center', margin: '0 auto 12px auto' }}>
+                  <div style={{ width: '46px', height: '46px', borderRadius: '14px', background: 'rgba(16, 185, 129, 0.12)', color: '#059669', display: 'flex', alignItems: 'center', justifyContent: 'center', margin: '0 auto 12px auto' }}>
                     <Upload size={22} />
                   </div>
                   <div style={{ fontSize: '14.5px', fontWeight: 800, color: '#081C24', marginBottom: '4px' }}>
                     Upload Reports
                   </div>
-                  <div style={{ fontSize: '11.5px', color: '#698892' }}>
+                  <div style={{ fontSize: '11.5px', color: '#486770' }}>
                     Share test results
                   </div>
                 </div>
@@ -1619,18 +1687,19 @@ export default function PatientPortal({
                     padding: '22px 18px', 
                     cursor: 'pointer', 
                     textAlign: 'center',
-                    background: '#FFFFFF',
-                    border: '1px solid rgba(0, 0, 0, 0.08)',
-                    boxShadow: '0 4px 18px -2px rgba(0, 0, 0, 0.03), 0 2px 6px rgba(0,0,0,0.02)'
+                    background: '#FBF1E4',
+                    border: '1.5px solid #F5E1C3',
+                    borderRadius: '20px',
+                    boxShadow: '0 4px 18px -2px rgba(217, 119, 6, 0.05), 0 2px 6px rgba(0,0,0,0.02)'
                   }}
                 >
-                  <div style={{ width: '46px', height: '46px', borderRadius: '14px', background: 'rgba(217, 119, 6, 0.08)', color: '#D97706', display: 'flex', alignItems: 'center', justifyContent: 'center', margin: '0 auto 12px auto' }}>
+                  <div style={{ width: '46px', height: '46px', borderRadius: '14px', background: 'rgba(217, 119, 6, 0.12)', color: '#D97706', display: 'flex', alignItems: 'center', justifyContent: 'center', margin: '0 auto 12px auto' }}>
                     <Pill size={22} />
                   </div>
                   <div style={{ fontSize: '14.5px', fontWeight: 800, color: '#081C24', marginBottom: '4px' }}>
                     View Prescriptions
                   </div>
-                  <div style={{ fontSize: '11.5px', color: '#698892' }}>
+                  <div style={{ fontSize: '11.5px', color: '#486770' }}>
                     Check your medicines
                   </div>
                 </div>
