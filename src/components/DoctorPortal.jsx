@@ -1348,7 +1348,7 @@ export default function DoctorPortal({
       <aside 
         className={`doctor-portal-aside ${mobileDrawerOpen ? 'mobile-open' : ''}`}
         style={{
-          width: isCollapsedView ? '76px' : '240px',
+          width: isCollapsedView ? '76px' : '260px',
           height: '100vh',
           maxHeight: '100vh',
           position: 'relative',
@@ -1392,31 +1392,32 @@ export default function DoctorPortal({
           <X size={16} />
         </button>
 
-        {/* Collapse / Expand Toggle Arrow Button (Fixed & Never Clipped) */}
+        {/* Collapse / Expand Toggle Arrow Button (Enlarged, Clear & Never Clipped) */}
         <button
           className="portal-desktop-collapse-btn"
           onClick={() => setIsSidebarCollapsed(!isSidebarCollapsed)}
           style={{
             position: 'absolute',
-            top: '22px',
-            right: '-12px',
-            width: '24px',
-            height: '24px',
+            top: '20px',
+            right: '-16px',
+            width: '32px',
+            height: '32px',
             borderRadius: '50%',
             background: '#ffffff',
-            border: '1px solid rgba(0, 0, 0, 0.10)',
-            boxShadow: '0 2px 8px rgba(0,0,0,0.15)',
+            border: '2px solid #0F4C5C',
+            boxShadow: '0 4px 12px rgba(15, 76, 92, 0.22)',
             display: 'flex',
             alignItems: 'center',
             justifyContent: 'center',
             cursor: 'pointer',
             zIndex: 60,
             color: '#0F4C5C',
-            transition: 'all 0.15s ease'
+            transition: 'all 0.18s ease'
           }}
           title={isSidebarCollapsed ? "Expand Sidebar" : "Collapse Sidebar"}
+          aria-label={isSidebarCollapsed ? "Expand Sidebar" : "Collapse Sidebar"}
         >
-          {isSidebarCollapsed ? <ChevronRight size={13} /> : <ChevronLeft size={13} />}
+          {isSidebarCollapsed ? <ChevronRight size={18} strokeWidth={2.5} /> : <ChevronLeft size={18} strokeWidth={2.5} />}
         </button>
 
         <div style={{ flex: 1, overflowY: 'hidden', overflowX: 'hidden' }}>
