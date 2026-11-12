@@ -20,7 +20,7 @@ export default function AboutView() {
 
   useEffect(() => {
     window.scrollTo({ top: 0, left: 0, behavior: 'instant' });
-    document.title = 'About the Author & Sovereign Clinical AI Team : AyuSwar AI';
+    document.title = 'About the Creator & Architect : AyuSwar AI';
   }, []);
 
   return (
@@ -32,19 +32,19 @@ export default function AboutView() {
           <span>Home</span>
         </Link>
         <span style={{ color: '#94A3B8' }}>/</span>
-        <span style={{ color: '#698892', fontSize: '13px' }}>About</span>
+        <Link to="/about" style={{ color: '#698892', fontSize: '13px', textDecoration: 'none', fontWeight: 600 }}>About</Link>
         <span style={{ color: '#94A3B8' }}>/</span>
-        <span style={{ color: '#081C24', fontSize: '13px', fontWeight: 700 }}>Creator & Consortium</span>
+        <span style={{ color: '#081C24', fontSize: '13px', fontWeight: 700 }}>Lead Architect & Creator</span>
       </div>
 
       {/* Header */}
       <header style={{ borderBottom: '2px solid #D0DFE2', paddingBottom: '24px', marginBottom: '32px' }}>
         <div style={{ display: 'inline-flex', alignItems: 'center', gap: '6px', background: 'rgba(15, 76, 92, 0.08)', color: '#0F4C5C', padding: '5px 12px', borderRadius: '20px', fontSize: '12px', fontWeight: 800, marginBottom: '12px' }}>
           <Building2 size={14} />
-          <span>ABOUT THE INITIATIVE · CREATOR & GOVERNANCE</span>
+          <span>ABOUT THE INITIATIVE · LEAD ARCHITECT</span>
         </div>
         <h1 style={{ fontSize: '34px', lineHeight: 1.2, color: '#081C24', marginBottom: '12px', fontWeight: 850, letterSpacing: '-0.4px' }}>
-          About AyuSwar AI & The Engineering Consortium
+          About AyuSwar AI · Lead Architect & Creator
         </h1>
         <p style={{ fontSize: '16.5px', color: '#2C4A52', fontWeight: 500, lineHeight: 1.6, margin: 0 }}>
           A sovereign, open-source Indic clinical speech assistant developed for the Great Indian AI Internship Challenge 2026 by Gnani.ai.
@@ -60,20 +60,27 @@ export default function AboutView() {
         marginBottom: '32px',
         boxShadow: '0 4px 18px rgba(0, 0, 0, 0.04)' 
       }}>
-        <div style={{ display: 'flex', alignItems: 'flex-start', gap: '20px', flexWrap: 'wrap' }}>
+        <div style={{ display: 'flex', alignItems: 'flex-start', gap: '22px', flexWrap: 'wrap' }}>
+          {/* Authentic Creator Portrait */}
           <div style={{
-            width: '64px',
-            height: '64px',
-            borderRadius: '16px',
-            background: 'linear-gradient(135deg, #0F4C5C 0%, #0A2540 100%)',
-            display: 'flex',
-            alignItems: 'center',
-            justifyContent: 'center',
-            color: '#FFFFFF',
+            width: '84px',
+            height: '84px',
+            borderRadius: '22px',
+            overflow: 'hidden',
+            border: '2.5px solid #0F4C5C',
+            boxShadow: '0 8px 22px rgba(15, 76, 92, 0.24)',
             flexShrink: 0,
-            boxShadow: '0 4px 12px rgba(15, 76, 92, 0.25)'
+            background: '#0F4C5C'
           }}>
-            <User size={32} />
+            <img 
+              src="/assets/satya_samrudh_avatar.jpg" 
+              alt="Satya Samrudh Dwivedula — Lead Systems Architect & Creator"
+              style={{ width: '100%', height: '100%', objectFit: 'cover', objectPosition: 'center 15%' }}
+              onError={(e) => {
+                e.currentTarget.onerror = null;
+                e.currentTarget.src = 'https://github.com/Samrudh2006.png';
+              }}
+            />
           </div>
 
           <div style={{ flex: '1 1 300px' }}>
@@ -86,7 +93,7 @@ export default function AboutView() {
             <div style={{ fontSize: '14px', color: '#698892', fontWeight: 600, marginBottom: '16px' }}>
               B.Tech Computer Science & Engineering Undergraduate · <strong>Aditya University</strong>, Andhra Pradesh
             </div>
-            <p style={{ fontSize: '14.5px', color: '#334155', lineHeight: 1.6, margin: '0 0 16px 0' }}>
+            <p style={{ fontSize: '14.5px', color: '#334155', lineHeight: 1.6, margin: '0 0 18px 0' }}>
               AyuSwar AI was conceptualized, architected, and built solo by Satya Samrudh Dwivedula to address clinical documentation burnout and linguistic disparities in Indian healthcare. Grounded in rural Primary Health Center workflows across Andhra Pradesh and Telangana, the system restores the sacred human doctor-patient connection by making healthcare software listen and speak in the mother tongue of citizens.
             </p>
 
@@ -94,23 +101,36 @@ export default function AboutView() {
               <a 
                 href="https://github.com/Samrudh2006" 
                 target="_blank" 
-                rel="author noopener noreferrer"
+                rel="noopener noreferrer"
                 style={{
                   display: 'inline-flex',
                   alignItems: 'center',
-                  gap: '6px',
-                  padding: '8px 14px',
-                  borderRadius: '8px',
+                  gap: '8px',
+                  padding: '10px 18px',
+                  borderRadius: '10px',
                   background: '#091E26',
                   color: '#FFFFFF',
-                  fontSize: '13px',
+                  fontSize: '13.5px',
                   fontWeight: 700,
-                  textDecoration: 'none'
+                  textDecoration: 'none',
+                  cursor: 'pointer',
+                  boxShadow: '0 2px 8px rgba(9, 30, 38, 0.2)',
+                  transition: 'all 0.18s ease'
+                }}
+                onMouseEnter={(e) => {
+                  e.currentTarget.style.transform = 'translateY(-2px)';
+                  e.currentTarget.style.boxShadow = '0 6px 16px rgba(9, 30, 38, 0.3)';
+                  e.currentTarget.style.background = '#0F4C5C';
+                }}
+                onMouseLeave={(e) => {
+                  e.currentTarget.style.transform = 'translateY(0)';
+                  e.currentTarget.style.boxShadow = '0 2px 8px rgba(9, 30, 38, 0.2)';
+                  e.currentTarget.style.background = '#091E26';
                 }}
               >
-                <Code2 size={15} />
+                <Code2 size={16} />
                 <span>GitHub @Samrudh2006</span>
-                <ExternalLink size={12} />
+                <ExternalLink size={13} />
               </a>
 
               <a 
@@ -120,20 +140,33 @@ export default function AboutView() {
                 style={{
                   display: 'inline-flex',
                   alignItems: 'center',
-                  gap: '6px',
-                  padding: '8px 14px',
-                  borderRadius: '8px',
-                  border: '1.5px solid #0F4C5C',
+                  gap: '8px',
+                  padding: '10px 18px',
+                  borderRadius: '10px',
+                  border: '2px solid #0F4C5C',
                   background: '#FAF8F5',
                   color: '#0F4C5C',
-                  fontSize: '13px',
+                  fontSize: '13.5px',
                   fontWeight: 700,
-                  textDecoration: 'none'
+                  textDecoration: 'none',
+                  cursor: 'pointer',
+                  boxShadow: '0 2px 8px rgba(15, 76, 92, 0.08)',
+                  transition: 'all 0.18s ease'
+                }}
+                onMouseEnter={(e) => {
+                  e.currentTarget.style.transform = 'translateY(-2px)';
+                  e.currentTarget.style.boxShadow = '0 6px 16px rgba(15, 76, 92, 0.18)';
+                  e.currentTarget.style.background = '#E8F7F5';
+                }}
+                onMouseLeave={(e) => {
+                  e.currentTarget.style.transform = 'translateY(0)';
+                  e.currentTarget.style.boxShadow = '0 2px 8px rgba(15, 76, 92, 0.08)';
+                  e.currentTarget.style.background = '#FAF8F5';
                 }}
               >
-                <Terminal size={15} />
+                <Terminal size={16} />
                 <span>Project Repository</span>
-                <ExternalLink size={12} />
+                <ExternalLink size={13} />
               </a>
             </div>
           </div>
