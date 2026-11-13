@@ -248,12 +248,52 @@ select {
 }
 
 /* Form Controls — Strict Light Mode Enforcement against Browser Auto-Darkening */
-input:not([type="checkbox"]):not([type="radio"]):not([type="range"]):not([type="color"]),
-select,
-textarea {
+input:not([type="checkbox"]):not([type="radio"]):not([type="range"]):not([type="color"]):not(.sanjivani-search-input),
+select:not(.sanjivani-dark-select),
+textarea:not(.sanjivani-dark-textarea) {
   background-color: #FFFFFF !important;
   color: #081C24 !important;
   color-scheme: light !important;
+}
+
+/* Sanjivani CAD Dark Emergency Console Overrides */
+.sanjivani-search-input,
+.sanjivani-search-bar input,
+.sanjivani-search-bar input[type="text"] {
+  background-color: transparent !important;
+  background: transparent !important;
+  color: #F1F5F9 !important;
+  color-scheme: dark !important;
+}
+
+.sanjivani-search-bar input::placeholder,
+.sanjivani-search-input::placeholder {
+  color: #64748B !important;
+  opacity: 1 !important;
+}
+
+/* Sanjivani Realistic Emergency Vehicle Animations */
+@keyframes ambulance-strobe-red {
+  0%, 100% { opacity: 1; filter: drop-shadow(0 0 8px #EF4444) drop-shadow(0 0 3px #F87171); }
+  50% { opacity: 0.15; filter: none; }
+}
+
+@keyframes ambulance-strobe-blue {
+  0%, 100% { opacity: 0.15; filter: none; }
+  50% { opacity: 1; filter: drop-shadow(0 0 8px #0284C7) drop-shadow(0 0 3px #38BDF8); }
+}
+
+@keyframes ambulance-headlight-glow {
+  0%, 100% { opacity: 0.55; }
+  50% { opacity: 0.35; }
+}
+
+.strobe-led-red {
+  animation: ambulance-strobe-red 0.55s ease-in-out infinite;
+}
+
+.strobe-led-blue {
+  animation: ambulance-strobe-blue 0.55s ease-in-out infinite;
 }
 
 input::placeholder,

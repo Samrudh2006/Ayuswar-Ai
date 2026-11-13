@@ -46,6 +46,150 @@ const OSM_STYLE = {
   ]
 };
 
+// Realistic Top-Down Moving Vehicle Generator (Ambulance Van or First-Responder Motorcycle)
+const getVehicleSvg = (type = 'ambulance', heading = 52, id = 'ALS-12') => {
+  if (type === 'bike') {
+    return `
+      <div class="emergency-vehicle-marker" style="display: flex; flex-direction: column; align-items: center; position: relative; width: 50px; height: 84px; cursor: pointer; filter: drop-shadow(0 6px 14px rgba(0,0,0,0.85));">
+        <!-- ROTATING VEHICLE CHASSIS -->
+        <div class="vehicle-rotator" style="position: absolute; top: 0; left: 0; width: 50px; height: 84px; transform: rotate(${heading}deg); transform-origin: 25px 42px; transition: transform 0.22s ease-out; pointer-events: none;">
+          <svg viewBox="0 0 50 84" width="50" height="84" style="overflow: visible;">
+            <defs>
+              <linearGradient id="bike-beam" x1="0%" y1="100%" x2="0%" y2="0%">
+                <stop offset="0%" stop-color="#FEF08A" stop-opacity="0.55" />
+                <stop offset="60%" stop-color="#FEF08A" stop-opacity="0.18" />
+                <stop offset="100%" stop-color="#FEF08A" stop-opacity="0" />
+              </linearGradient>
+            </defs>
+
+            <!-- Forward-Projecting Headlight Beam Cone onto Asphalt -->
+            <polygon points="23,24 6,-16 44,-16 27,24" fill="url(#bike-beam)" style="animation: ambulance-headlight-glow 1.2s ease-in-out infinite;" />
+
+            <!-- Front Wheel -->
+            <rect x="23" y="12" width="4" height="13" rx="2" fill="#0F172A" stroke="#334155" stroke-width="1" />
+
+            <!-- Handlebars & Mirrors -->
+            <path d="M 12 26 Q 25 24 38 26" stroke="#475569" stroke-width="3" stroke-linecap="round" fill="none" />
+            <circle cx="12" cy="26" r="2.5" fill="#10B981" />
+            <circle cx="38" cy="26" r="2.5" fill="#10B981" />
+
+            <!-- Central Projector Headlight -->
+            <ellipse cx="25" cy="24" rx="3.5" ry="2" fill="#FEF08A" stroke="#CA8A04" stroke-width="0.8" />
+
+            <!-- Gas Tank & Frame -->
+            <path d="M 22 28 L 28 28 L 27 42 L 23 42 Z" fill="#059669" stroke="#047857" stroke-width="1" />
+
+            <!-- Paramedic First-Responder (Helmet & Hi-Vis Fluorescent Vest) -->
+            <path d="M 17 40 Q 25 38 33 40 L 31 52 Q 25 50 19 52 Z" fill="#10B981" stroke="#064E3B" stroke-width="1.2" />
+            <line x1="20" y1="46" x2="30" y2="46" stroke="#FEF08A" stroke-width="1.5" />
+            <ellipse cx="25" cy="38" rx="5.5" ry="6" fill="#F8FAFC" stroke="#0F172A" stroke-width="1.2" />
+            <path d="M 21 35 Q 25 33 29 35" stroke="#0284C7" stroke-width="2.2" stroke-linecap="round" fill="none" />
+
+            <!-- Dual Red Trauma Supply Panniers with Crosses -->
+            <rect x="12" y="52" width="8" height="15" rx="2" fill="#DC2626" stroke="#7F1D1D" stroke-width="1" />
+            <rect x="30" y="52" width="8" height="15" rx="2" fill="#DC2626" stroke="#7F1D1D" stroke-width="1" />
+            <line x1="16" y1="55" x2="16" y2="63" stroke="#FFFFFF" stroke-width="1.8" />
+            <line x1="13" y1="59" x2="19" y2="59" stroke="#FFFFFF" stroke-width="1.8" />
+            <line x1="34" y1="55" x2="34" y2="63" stroke="#FFFFFF" stroke-width="1.8" />
+            <line x1="31" y1="59" x2="37" y2="59" stroke="#FFFFFF" stroke-width="1.8" />
+
+            <!-- Rear Wheel -->
+            <rect x="23" y="60" width="4" height="14" rx="2" fill="#0F172A" stroke="#334155" stroke-width="1" />
+
+            <!-- Rear Strobe Beacon -->
+            <line x1="25" y1="68" x2="25" y2="76" stroke="#64748B" stroke-width="1.2" />
+            <circle cx="25" cy="76" r="3" fill="#0284C7" class="strobe-led-blue" />
+          </svg>
+        </div>
+
+        <!-- TACTICAL CALLSIGN BADGE -->
+        <div style="position: absolute; bottom: -6px; background: rgba(6, 78, 59, 0.95); border: 1.5px solid #10B981; border-radius: 999px; padding: 2px 7px; font-size: 8px; font-weight: 800; color: #FFFFFF; letter-spacing: 0.5px; white-space: nowrap; box-shadow: 0 4px 10px rgba(0,0,0,0.8); pointer-events: auto;">
+          🏍️ 108 M-01
+        </div>
+      </div>
+    `;
+  }
+
+  // DEFAULT: TOP-DOWN REALISTIC 108 ALS AMBULANCE VAN
+  return `
+    <div class="emergency-vehicle-marker" style="display: flex; flex-direction: column; align-items: center; position: relative; width: 60px; height: 96px; cursor: pointer; filter: drop-shadow(0 8px 18px rgba(0,0,0,0.85));">
+      <!-- ROTATING VEHICLE CHASSIS -->
+      <div class="vehicle-rotator" style="position: absolute; top: 0; left: 0; width: 60px; height: 96px; transform: rotate(${heading}deg); transform-origin: 30px 48px; transition: transform 0.22s ease-out; pointer-events: none;">
+        <svg viewBox="0 0 60 96" width="60" height="96" style="overflow: visible;">
+          <defs>
+            <linearGradient id="amb-beam-l" x1="0%" y1="100%" x2="0%" y2="0%">
+              <stop offset="0%" stop-color="#FEF08A" stop-opacity="0.6" />
+              <stop offset="60%" stop-color="#FEF08A" stop-opacity="0.18" />
+              <stop offset="100%" stop-color="#FEF08A" stop-opacity="0" />
+            </linearGradient>
+            <linearGradient id="amb-beam-r" x1="0%" y1="100%" x2="0%" y2="0%">
+              <stop offset="0%" stop-color="#FEF08A" stop-opacity="0.6" />
+              <stop offset="60%" stop-color="#FEF08A" stop-opacity="0.18" />
+              <stop offset="100%" stop-color="#FEF08A" stop-opacity="0" />
+            </linearGradient>
+            <linearGradient id="amb-body" x1="0%" y1="0%" x2="100%" y2="0%">
+              <stop offset="0%" stop-color="#E2E8F0" />
+              <stop offset="50%" stop-color="#FFFFFF" />
+              <stop offset="100%" stop-color="#E2E8F0" />
+            </linearGradient>
+          </defs>
+
+          <!-- Dual Headlight Cones Shining Forward Onto Road -->
+          <polygon points="19,22 4,-18 26,-18 22,22" fill="url(#amb-beam-l)" style="animation: ambulance-headlight-glow 1.2s ease-in-out infinite;" />
+          <polygon points="38,22 34,-18 56,-18 41,22" fill="url(#amb-beam-r)" style="animation: ambulance-headlight-glow 1.2s ease-in-out infinite;" />
+
+          <!-- Side Mirrors -->
+          <rect x="9" y="34" width="5" height="3" rx="1.5" fill="#334155" />
+          <rect x="46" y="34" width="5" height="3" rx="1.5" fill="#334155" />
+
+          <!-- Main Vehicle Body -->
+          <rect x="14" y="22" width="32" height="60" rx="7" fill="url(#amb-body)" stroke="#0F172A" stroke-width="1.8" />
+
+          <!-- Front Bumper & Dual Headlights -->
+          <rect x="16" y="22" width="28" height="3" rx="1.5" fill="#475569" />
+          <circle cx="19" cy="23" r="2.2" fill="#FEF08A" stroke="#CA8A04" stroke-width="0.6" />
+          <circle cx="41" cy="23" r="2.2" fill="#FEF08A" stroke="#CA8A04" stroke-width="0.6" />
+
+          <!-- Front Cab Windshield -->
+          <path d="M 17 36 L 20 28 L 40 28 L 43 36 Z" fill="#0F172A" stroke="#1E293B" stroke-width="1" />
+
+          <!-- Lightbar Housing & Dual Alternating Strobes -->
+          <rect x="19" y="27.5" width="22" height="4.5" rx="2" fill="#0F172A" stroke="#334155" stroke-width="0.8" />
+          <circle cx="23" cy="29.7" r="2.2" fill="#EF4444" class="strobe-led-red" />
+          <circle cx="37" cy="29.7" r="2.2" fill="#0284C7" class="strobe-led-blue" />
+
+          <!-- Side Windows -->
+          <rect x="15.5" y="44" width="2" height="13" rx="1" fill="#1E293B" />
+          <rect x="42.5" y="44" width="2" height="13" rx="1" fill="#1E293B" />
+
+          <!-- Battenburg High-Vis Chevrons -->
+          <rect x="14" y="58" width="3" height="5" fill="#16A34A" />
+          <rect x="14" y="63" width="3" height="5" fill="#FACC15" />
+          <rect x="43" y="58" width="3" height="5" fill="#16A34A" />
+          <rect x="43" y="63" width="3" height="5" fill="#FACC15" />
+
+          <!-- Roof Medical Cross -->
+          <circle cx="30" cy="50" r="5.5" fill="#EF4444" />
+          <rect x="28.5" y="46.5" width="3" height="7" rx="0.5" fill="#FFFFFF" />
+          <rect x="26.5" y="48.5" width="7" height="3" rx="0.5" fill="#FFFFFF" />
+
+          <!-- Roof Callsign 108 -->
+          <text x="30" y="68" text-anchor="middle" font-family="system-ui, -apple-system, sans-serif" font-weight="900" font-size="10" fill="#DC2626" letter-spacing="0.5">108</text>
+
+          <!-- Rear Tail Lights -->
+          <rect x="16" y="80" width="3" height="2" rx="0.5" fill="#EF4444" />
+          <rect x="41" y="80" width="3" height="2" rx="0.5" fill="#EF4444" />
+        </svg>
+      </div>
+
+      <!-- TACTICAL CALLSIGN BADGE -->
+      <div style="position: absolute; bottom: -6px; background: rgba(15, 23, 42, 0.95); border: 1.5px solid #38BDF8; border-radius: 999px; padding: 2px 7px; font-size: 8px; font-weight: 800; color: #FFFFFF; letter-spacing: 0.5px; white-space: nowrap; box-shadow: 0 4px 10px rgba(0,0,0,0.8); pointer-events: auto;">
+        🚑 108 ALS-12
+      </div>
+    </div>
+  `;
+};
+
 /**
  * EmergencyMap — Real-Time Mapbox GL JS GIS Operational Engine & Telemetry Suite
  * 
@@ -64,6 +208,7 @@ export default function EmergencyMap({
   selectedHospital = null,
   onSelectHospital = () => {},
   ambulanceData = { id: 'A-12', lat: 15.8210, lng: 78.0320, heading: 52, speed: 54, status: 'EN_ROUTE' },
+  vehicleType = 'ambulance',
   routeCoordinates = [],
   routeDistanceKm = 0,
   routeEtaMinutes = 0,
@@ -255,61 +400,10 @@ export default function EmergencyMap({
         .addTo(map);
       map.setCenter([initialLng, initialLat]);
 
-      // 4. CREATE HIGH-CONTRAST DUAL-STROBE AMBULANCE MARKER
+      // 4. CREATE HIGH-CONTRAST REALISTIC MOVING EMERGENCY VEHICLE MARKER
       const ambulanceEl = document.createElement('div');
       ambulanceEl.className = 'ambulance-live-vehicle-node';
-      ambulanceEl.innerHTML = `
-        <div style="display: flex; flex-direction: column; align-items: center; cursor: pointer; filter: drop-shadow(0 6px 18px rgba(0,0,0,0.9));">
-          <!-- STROBE VEHICLE BODY -->
-          <div style="
-            position: relative;
-            background: linear-gradient(135deg, #0B1E38 0%, #031024 100%);
-            border: 2px solid #38BDF8;
-            border-radius: 20px;
-            padding: 4px 10px;
-            display: flex;
-            align-items: center;
-            gap: 7px;
-            box-shadow: 0 0 20px rgba(56, 189, 248, 0.8), inset 0 0 10px rgba(2, 132, 199, 0.4);
-          ">
-            <!-- Alternating Strobe Lights -->
-            <div style="
-              width: 9px;
-              height: 9px;
-              border-radius: 50%;
-              background: #EF4444;
-              box-shadow: 0 0 12px #EF4444;
-              animation: ping 0.8s cubic-bezier(0, 0, 0.2, 1) infinite;
-            "></div>
-
-            <span style="font-size: 14px; line-height: 1;">🚑</span>
-            
-            <div style="display: flex; flex-direction: column;">
-              <span style="font-size: 11.5px; font-weight: 900; color: #FFFFFF; letter-spacing: 0.5px;">ALS-12</span>
-              <span style="font-size: 8px; color: #38BDF8; font-weight: 800; font-family: monospace;">EMERGENCY DISPATCH</span>
-            </div>
-
-            <!-- Blue Strobe Light -->
-            <div style="
-              width: 9px;
-              height: 9px;
-              border-radius: 50%;
-              background: #0284C7;
-              box-shadow: none;
-              animation: pulse 0.8s cubic-bezier(0.4, 0, 0.6, 1) infinite;
-            "></div>
-          </div>
-
-          <!-- POINTER ARROW -->
-          <div style="
-            width: 0; 
-            height: 0; 
-            border-left: 6px solid transparent;
-            border-right: 6px solid transparent;
-            border-top: 8px solid #38BDF8;
-          "></div>
-        </div>
-      `;
+      ambulanceEl.innerHTML = getVehicleSvg(vehicleType, ambulanceData.heading || 52, ambulanceData.id || 'ALS-12');
       ambulanceMarkerRef.current = new maplibregl.Marker({ element: ambulanceEl })
         .setLngLat([ambulanceData.lng, ambulanceData.lat])
         .addTo(map);
@@ -319,6 +413,15 @@ export default function EmergencyMap({
       map.remove();
     };
   }, []);
+
+  // 1b. Update vehicle graphic when vehicleType or callsign changes
+  useEffect(() => {
+    if (!ambulanceMarkerRef.current) return;
+    const el = ambulanceMarkerRef.current.getElement();
+    if (el) {
+      el.innerHTML = getVehicleSvg(vehicleType, ambulanceData.heading || 52, ambulanceData.id || (vehicleType === 'bike' ? 'M-01' : 'ALS-12'));
+    }
+  }, [vehicleType, ambulanceData.id]);
 
   // 2. Update Caller Marker and Center Map when GPS resolves
   useEffect(() => {
@@ -486,13 +589,27 @@ export default function EmergencyMap({
     }
   }, [routeCoordinates, followAmbulance, is3DCockpitView, callerCoords?.lng, callerCoords?.lat]);
 
-  // 6. Smooth Vehicle Movement Interpolation with 3D Camera Follow
+  // 6. Smooth Vehicle Movement Interpolation with 3D Camera Follow & Steering Rotation
   useEffect(() => {
     if (!ambulanceMarkerRef.current || !ambulanceData) return;
 
     const targetLng = ambulanceData.lng;
     const targetLat = ambulanceData.lat;
     const heading = ambulanceData.heading || 52;
+
+    const updateVehicleHeading = (rotDeg) => {
+      if (ambulanceMarkerRef.current) {
+        const el = ambulanceMarkerRef.current.getElement();
+        if (el) {
+          const rotator = el.querySelector('.vehicle-rotator');
+          if (rotator) {
+            rotator.style.transform = `rotate(${rotDeg}deg)`;
+          }
+        }
+      }
+    };
+
+    updateVehicleHeading(heading);
 
     const animate = () => {
       const curLng = currentPosRef.current.lng;
@@ -506,6 +623,7 @@ export default function EmergencyMap({
         const nextLat = curLat + diffLat * 0.16;
         currentPosRef.current = { lng: nextLng, lat: nextLat };
         ambulanceMarkerRef.current.setLngLat([nextLng, nextLat]);
+        updateVehicleHeading(heading);
 
         if (mapRef.current) {
           if (is3DCockpitView) {
@@ -527,6 +645,7 @@ export default function EmergencyMap({
       } else {
         currentPosRef.current = { lng: targetLng, lat: targetLat };
         ambulanceMarkerRef.current.setLngLat([targetLng, targetLat]);
+        updateVehicleHeading(heading);
       }
     };
 

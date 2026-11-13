@@ -225,7 +225,8 @@ export default function App() {
     location.pathname.startsWith('/patient-portal') || 
     location.pathname.startsWith('/clinical-console') ||
     location.pathname.startsWith('/auth') ||
-    location.pathname === '/login';
+    location.pathname === '/login' ||
+    location.pathname === '/sanjivani';
 
   return (
     <div style={{ minHeight: '100vh', display: 'flex', flexDirection: 'column', background: 'transparent', position: 'relative' }}>
@@ -459,7 +460,7 @@ export default function App() {
       </main>
 
       {/* DPDP Act 2023 & Ephemeral Consent Banner */}
-      <CookieConsentBanner />
+      {!isDedicatedPortal && !isSanjivaniModalOpen && <CookieConsentBanner />}
 
       {/* Global Prototype Disclaimer Footer Banner (Only on public showcase routes) */}
       {!isDedicatedPortal && (

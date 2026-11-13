@@ -137,11 +137,12 @@ export default function SanjivaniEmergencyModal({ isOpen, onClose }) {
   const [routeEtaMinutes, setRouteEtaMinutes] = useState(4);
   const [trafficStatus, setTrafficStatus] = useState('Traffic 🟢 Normal Flow');
 
-  // Ambulance Telemetry (A-12)
+  // Ambulance & First-Responder Vehicle State
+  const [vehicleType, setVehicleType] = useState('ambulance'); // 'ambulance' | 'bike'
   const [ambulanceData, setAmbulanceData] = useState({
     id: 'A-12',
-    lat: 17.6863,
-    lng: 82.9990,
+    lat: Number((initialLoc.lat - 0.005).toFixed(5)),
+    lng: Number((initialLoc.lng - 0.004).toFixed(5)),
     heading: 52,
     speed: 46,
     status: 'STANDBY',
@@ -336,10 +337,10 @@ export default function SanjivaniEmergencyModal({ isOpen, onClose }) {
   ]);
 
   // =========================================================================
-  // 5. LIVE MOVING AMBULANCE SIMULATION ALONG ROAD NETWORK
+  // 5. LIVE MOVING EMERGENCY VEHICLE SIMULATION ALONG ROAD NETWORK
   // =========================================================================
   useEffect(() => {
-    if (!isSimRunning || dispatchState < 2 || !routeCoordinates || routeCoordinates.length === 0) return;
+    if (!isSimRunning || !routeCoordinates || routeCoordinates.length === 0) return;
 
     let stepIndex = 0;
     const intervalMs = Math.max(300, 1800 / simSpeed);
@@ -821,7 +822,7 @@ export default function SanjivaniEmergencyModal({ isOpen, onClose }) {
               }}
             >
               <Siren size={13} className="animate-pulse" />
-              <span>{isCopilotOpen ? 'Close Copilot' : '🚨 108 AI Copilot'}</span>
+              <span>{isCopilotOpen ? 'Close Copilot' : '108 AI Copilot'}</span>
             </button>
 
             <Link
@@ -884,11 +885,11 @@ export default function SanjivaniEmergencyModal({ isOpen, onClose }) {
         }}>
           {/* Search Input with Integrated GPS Crosshair & Autocomplete */}
           <div style={{ display: 'flex', alignItems: 'center', gap: '8px', flex: 1, position: 'relative' }}>
-            <div style={{
+            <div className="sanjivani-search-bar" style={{
               display: 'flex',
               alignItems: 'center',
               gap: '8px',
-              background: '#0F2040',
+              background: '#0B172E',
               border: '1.5px solid #1E3A68',
               borderRadius: '8px',
               padding: '6px 12px',
@@ -897,11 +898,13 @@ export default function SanjivaniEmergencyModal({ isOpen, onClose }) {
               <Search size={14} color="#38BDF8" style={{ flexShrink: 0 }} />
               <input
                 type="text"
+                className="sanjivani-search-input"
                 value={searchQuery}
                 onChange={(e) => handleSearchInputChange(e.target.value)}
                 placeholder="Search patient location, street, village or highway landmark..."
                 style={{
-                  background: 'transparent',
+                  background: 'transparent !important',
+                  backgroundColor: 'transparent !important',
                   border: 'none',
                   outline: 'none',
                   color: '#F1F5F9',
@@ -980,6 +983,62 @@ export default function SanjivaniEmergencyModal({ isOpen, onClose }) {
             )}
           </div>
 
+          {/* Real-Time Vehicle Dispatch Mode Selector (Ambulance vs Bike) */}
+          <div style={{
+            display: 'flex',
+            alignItems: 'center',
+            background: '#07101E',
+            padding: '3px',
+            borderRadius: '8px',
+            border: '1px solid #162640',
+            flexShrink: 0
+          }}>
+            <button
+              type="button"
+              onClick={() => setVehicleType('ambulance')}
+              title="Deploy 108 Advanced Life Support (ALS) Ambulance Van"
+              style={{
+                display: 'flex',
+                alignItems: 'center',
+                gap: '5px',
+                background: vehicleType === 'ambulance' ? '#0284C7' : 'transparent',
+                color: vehicleType === 'ambulance' ? '#FFFFFF' : '#94A3B8',
+                border: 'none',
+                borderRadius: '6px',
+                padding: '4px 10px',
+                fontSize: '11px',
+                fontWeight: vehicleType === 'ambulance' ? 800 : 600,
+                cursor: 'pointer',
+                transition: 'all 0.15s ease'
+              }}
+            >
+              <span>🚑</span>
+              <span>108 Ambulance</span>
+            </button>
+            <button
+              type="button"
+              onClick={() => setVehicleType('bike')}
+              title="Deploy 108 Rapid First-Responder Paramedic Bike"
+              style={{
+                display: 'flex',
+                alignItems: 'center',
+                gap: '5px',
+                background: vehicleType === 'bike' ? '#059669' : 'transparent',
+                color: vehicleType === 'bike' ? '#FFFFFF' : '#94A3B8',
+                border: 'none',
+                borderRadius: '6px',
+                padding: '4px 10px',
+                fontSize: '11px',
+                fontWeight: vehicleType === 'bike' ? 800 : 600,
+                cursor: 'pointer',
+                transition: 'all 0.15s ease'
+              }}
+            >
+              <span>🏍️</span>
+              <span>108 Responder Bike</span>
+            </button>
+          </div>
+
           {/* Clean Verified Location Anchor Pill */}
           <div style={{
             display: 'flex',
@@ -987,7 +1046,7 @@ export default function SanjivaniEmergencyModal({ isOpen, onClose }) {
             gap: '8px',
             fontSize: '11px',
             color: '#94A3B8',
-            maxWidth: '420px',
+            maxWidth: '380px',
             overflow: 'hidden',
             textOverflow: 'ellipsis',
             whiteSpace: 'nowrap',
@@ -1078,6 +1137,7 @@ export default function SanjivaniEmergencyModal({ isOpen, onClose }) {
               selectedHospital={selectedHospital}
               onSelectHospital={(hosp) => setSelectedHospital(hosp)}
               ambulanceData={ambulanceData}
+              vehicleType={vehicleType}
               routeCoordinates={routeCoordinates}
               routeDistanceKm={routeDistanceKm}
               routeEtaMinutes={routeEtaMinutes}
