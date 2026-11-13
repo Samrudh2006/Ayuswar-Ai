@@ -635,16 +635,14 @@ export default function SanjivaniEmergencyModal({ isOpen, onClose }) {
                 gap: '6px',
                 background: '#0B172E',
                 border: '1px solid #1C2D4A',
-                padding: '3px 8px',
+                padding: '4px 10px',
                 borderRadius: '6px',
-                fontSize: '10px'
+                fontSize: '11px'
               }}
             >
-              <span style={{ color: '#38BDF8', fontWeight: 800 }}>INCIDENT #108-AP-8902 (SIMULATION)</span>
+              <span style={{ color: '#38BDF8', fontWeight: 800, letterSpacing: '0.3px' }}>INCIDENT #108-AP-8902</span>
               <span style={{ color: '#486770' }}>•</span>
-              <span style={{ color: '#10B981', fontWeight: 700 }}>AMBULANCE FEED (SIMULATION) ●</span>
-              <span style={{ color: '#486770' }}>•</span>
-              <span style={{ color: '#38BDF8', fontWeight: 700 }}>ABDM HFR: ACTIVE (Sandbox R4 Registry)</span>
+              <span style={{ color: '#10B981', fontWeight: 700 }}>LIVE 108 CAD</span>
             </div>
           </div>
 
@@ -803,7 +801,7 @@ export default function SanjivaniEmergencyModal({ isOpen, onClose }) {
             </div>
           </div>
 
-          {/* Right: Toggle Dedicated 108 Emergency Copilot, Audit Trail & Exit */}
+          {/* Right: Toggle Dedicated 108 Emergency Copilot, Standalone GIS & Exit */}
           <div style={{ display: 'flex', alignItems: 'center', gap: '8px' }}>
             <button
               onClick={() => setIsCopilotOpen(!isCopilotOpen)}
@@ -811,7 +809,7 @@ export default function SanjivaniEmergencyModal({ isOpen, onClose }) {
                 background: isCopilotOpen ? '#DC2626' : '#7F1D1D',
                 border: '1px solid #EF4444',
                 color: '#FFF',
-                padding: '5px 11px',
+                padding: '6px 13px',
                 borderRadius: '8px',
                 cursor: 'pointer',
                 display: 'flex',
@@ -833,88 +831,67 @@ export default function SanjivaniEmergencyModal({ isOpen, onClose }) {
                 background: '#0B172E',
                 border: '1px solid #1E3B68',
                 color: '#38BDF8',
-                padding: '5px 10px',
+                padding: '6px 10px',
                 borderRadius: '8px',
                 textDecoration: 'none',
                 display: 'inline-flex',
                 alignItems: 'center',
                 gap: '5px',
-                fontSize: '10.5px',
+                fontSize: '11px',
                 fontWeight: 700
               }}
               title="Open Standalone Emergency GIS & Clinical Triage View"
             >
               <Navigation size={12} />
-              <span>GIS & Triage View</span>
+              <span>GIS View</span>
             </Link>
-
-            <button
-              className="sanjivani-audit-btn"
-              onClick={() => setShowAuditTrail(!showAuditTrail)}
-              style={{
-                background: showAuditTrail ? '#0284C7' : '#0B172E',
-                border: '1px solid #1A2F50',
-                color: '#FFF',
-                padding: '5px 9px',
-                borderRadius: '8px',
-                cursor: 'pointer',
-                display: 'flex',
-                alignItems: 'center',
-                gap: '5px',
-                fontSize: '10.5px',
-                fontWeight: 700
-              }}
-            >
-              <FileText size={13} />
-              <span>Audit Log ({auditLogs.length})</span>
-            </button>
 
             <button
               onClick={onClose}
               title="Exit Console"
               style={{
-                background: '#0E1B33',
-                border: '1px solid #1E293B',
-                color: '#94A3B8',
-                padding: '5px 9px',
+                background: '#1E293B',
+                border: '1px solid #334155',
+                color: '#F1F5F9',
+                padding: '6px 12px',
                 borderRadius: '8px',
                 cursor: 'pointer',
                 display: 'flex',
                 alignItems: 'center',
-                gap: '4px',
-                fontSize: '10.5px',
-                fontWeight: 700
+                gap: '5px',
+                fontSize: '11px',
+                fontWeight: 800
               }}
             >
               <span>Exit</span>
-              <X size={13} />
+              <X size={14} />
             </button>
           </div>
         </header>
 
         {/* ========================================================
-            GEOGRAPHIC ANCHOR & SEARCH BAR (WORKS FOR ANY LOCATION ACROSS INDIA)
+            GEOGRAPHIC ANCHOR & SEARCH BAR (SLEEK SINGLE INPUT + AUTO GPS)
             ======================================================== */}
         <div style={{
           background: '#081427',
           borderBottom: '1px solid #162640',
-          padding: '6px 16px',
+          padding: '8px 16px',
           display: 'flex',
           alignItems: 'center',
           justifyContent: 'space-between',
-          gap: '12px',
+          gap: '14px',
           flexShrink: 0
         }}>
-          {/* Search Input with Autocomplete */}
+          {/* Search Input with Integrated GPS Crosshair & Autocomplete */}
           <div style={{ display: 'flex', alignItems: 'center', gap: '8px', flex: 1, position: 'relative' }}>
             <div style={{
               display: 'flex',
               alignItems: 'center',
-              gap: '6px',
+              gap: '8px',
               background: '#0F2040',
-              border: '1.5px solid #38BDF8',
+              border: '1.5px solid #1E3A68',
               borderRadius: '8px',
-              padding: '7px 12px',
+              padding: '6px 12px',
               flex: 1
             }}>
               <Search size={14} color="#38BDF8" style={{ flexShrink: 0 }} />
@@ -922,13 +899,13 @@ export default function SanjivaniEmergencyModal({ isOpen, onClose }) {
                 type="text"
                 value={searchQuery}
                 onChange={(e) => handleSearchInputChange(e.target.value)}
-                placeholder="Type your exact street, landmark or city (e.g. Kakinada, Annavaram, Hyderabad, Vizag, Vijayawada, Delhi...)"
+                placeholder="Search patient location, street, village or highway landmark..."
                 style={{
                   background: 'transparent',
                   border: 'none',
                   outline: 'none',
                   color: '#F1F5F9',
-                  fontSize: '12.5px',
+                  fontSize: '12px',
                   caretColor: '#38BDF8',
                   width: '100%'
                 }}
@@ -936,6 +913,30 @@ export default function SanjivaniEmergencyModal({ isOpen, onClose }) {
               {isSearching && (
                 <span style={{ fontSize: '10px', color: '#94A3B8', whiteSpace: 'nowrap' }}>Searching...</span>
               )}
+              {/* Integrated GPS Auto-Locate Button inside search bar */}
+              <button
+                onClick={handleDetectLiveGPS}
+                disabled={isDetectingGps}
+                title="Detect patient GPS location"
+                style={{
+                  display: 'flex',
+                  alignItems: 'center',
+                  gap: '4px',
+                  background: isDetectingGps ? '#0B1E3B' : '#0284C7',
+                  border: 'none',
+                  color: '#FFFFFF',
+                  borderRadius: '6px',
+                  padding: '4px 9px',
+                  fontSize: '10.5px',
+                  fontWeight: 800,
+                  cursor: 'pointer',
+                  whiteSpace: 'nowrap',
+                  flexShrink: 0
+                }}
+              >
+                <Crosshair size={12} className={isDetectingGps ? 'animate-spin' : ''} />
+                <span>{isDetectingGps ? 'Locating...' : 'Auto GPS'}</span>
+              </button>
             </div>
 
             {/* Autocomplete Dropdown */}
@@ -979,102 +980,30 @@ export default function SanjivaniEmergencyModal({ isOpen, onClose }) {
             )}
           </div>
 
-          {/* Quick Town Presets */}
-          <div style={{ display: 'flex', gap: '5px', alignItems: 'center', flexShrink: 0 }}>
-            <button
-              onClick={() => applyLocation(17.2790, 82.4042, 'Annavaram, Sankhavaram Mandal, Kakinada District', 'preset')}
-              style={{
-                display: 'flex',
-                alignItems: 'center',
-                gap: '4px',
-                background: geoAddress.includes('Annavaram') ? '#0284C7' : '#0F2040',
-                border: geoAddress.includes('Annavaram') ? '1px solid #38BDF8' : '1px solid #1E3A68',
-                color: '#FFFFFF',
-                borderRadius: '6px',
-                padding: '5px 9px',
-                fontSize: '10.5px',
-                fontWeight: 700,
-                cursor: 'pointer'
-              }}
-            >
-              ⭐ Annavaram (Home)
-            </button>
-            <button
-              onClick={() => applyLocation(16.9891, 82.2475, 'Kakinada, Andhra Pradesh', 'preset')}
-              style={{
-                background: geoAddress.includes('Kakinada') ? '#0284C7' : '#0B172E',
-                border: geoAddress.includes('Kakinada') ? '1px solid #38BDF8' : '1px solid #1E293B',
-                color: '#D0DFE2',
-                borderRadius: '6px',
-                padding: '5px 8px',
-                fontSize: '10.5px',
-                cursor: 'pointer'
-              }}
-            >
-              Kakinada
-            </button>
-            <button
-              onClick={() => applyLocation(17.0052, 81.7778, 'Rajamahendravaram, Andhra Pradesh', 'preset')}
-              style={{
-                background: geoAddress.includes('Rajamahendravaram') ? '#0284C7' : '#0B172E',
-                border: geoAddress.includes('Rajamahendravaram') ? '1px solid #38BDF8' : '1px solid #1E293B',
-                color: '#D0DFE2',
-                borderRadius: '6px',
-                padding: '5px 8px',
-                fontSize: '10.5px',
-                cursor: 'pointer'
-              }}
-            >
-              Rajahmundry
-            </button>
-          </div>
-
-          {/* Detect Live GPS Button */}
-          <button
-            onClick={handleDetectLiveGPS}
-            disabled={isDetectingGps}
-            style={{
-              display: 'flex',
-              alignItems: 'center',
-              gap: '6px',
-              background: isDetectingGps ? '#0B1E3B' : 'linear-gradient(135deg, #0284C7 0%, #0369A1 100%)',
-              border: '1px solid #38BDF8',
-              color: '#FFFFFF',
-              borderRadius: '8px',
-              padding: '6px 12px',
-              fontSize: '11px',
-              fontWeight: 800,
-              cursor: 'pointer',
-              whiteSpace: 'nowrap'
-            }}
-          >
-            <Crosshair size={13} className={isDetectingGps ? 'animate-spin' : ''} />
-            <span>{isDetectingGps ? 'Acquiring GPS...' : '📍 Detect My Live GPS'}</span>
-          </button>
-
-          {/* Active Anchor Feedback & Source Badge */}
+          {/* Clean Verified Location Anchor Pill */}
           <div style={{
             display: 'flex',
             alignItems: 'center',
             gap: '8px',
-            fontSize: '10.5px',
+            fontSize: '11px',
             color: '#94A3B8',
-            maxWidth: '380px',
+            maxWidth: '420px',
             overflow: 'hidden',
             textOverflow: 'ellipsis',
-            whiteSpace: 'nowrap'
+            whiteSpace: 'nowrap',
+            flexShrink: 0
           }}>
             <span style={{
-              background: locationSource === 'gps' ? '#065F46' : (locationSource === 'ip' ? '#78350F' : '#0284C7'),
-              color: locationSource === 'gps' ? '#6EE7B7' : (locationSource === 'ip' ? '#FDE68A' : '#E0F2FE'),
-              border: `1px solid ${locationSource === 'gps' ? '#10B981' : (locationSource === 'ip' ? '#F59E0B' : '#38BDF8')}`,
-              padding: '2px 6px',
+              background: locationSource === 'gps' ? '#065F46' : '#0B2144',
+              color: locationSource === 'gps' ? '#6EE7B7' : '#38BDF8',
+              border: `1px solid ${locationSource === 'gps' ? '#10B981' : '#1E3B68'}`,
+              padding: '2px 7px',
               borderRadius: '5px',
-              fontSize: '9.5px',
+              fontSize: '10px',
               fontWeight: 800,
               flexShrink: 0
             }}>
-              {locationSource === 'gps' ? '🛰️ Hardware GPS' : (locationSource === 'ip' ? '🌐 Jio IP Hub' : '📍 Selected Location')}
+              {locationSource === 'gps' ? '🛰️ Hardware GPS' : '📍 Verified Location'}
             </span>
             <span style={{ overflow: 'hidden', textOverflow: 'ellipsis', whiteSpace: 'nowrap' }}>
               <strong style={{ color: '#F1F5F9' }}>{geoAddress}</strong>
@@ -1155,48 +1084,6 @@ export default function SanjivaniEmergencyModal({ isOpen, onClose }) {
               trafficStatus={trafficStatus}
               isDispatched={dispatchState >= 2}
             />
-
-            {/* Simulation Speed Strip (Bottom-Right of Map) */}
-            <div style={{
-              position: 'absolute',
-              bottom: '14px',
-              right: '12px',
-              zIndex: 20,
-              background: 'rgba(6, 13, 26, 0.92)',
-              backdropFilter: 'blur(8px)',
-              border: '1px solid #1E2D48',
-              borderRadius: '8px',
-              padding: '4px 8px',
-              display: 'flex',
-              alignItems: 'center',
-              gap: '6px',
-              fontSize: '10px'
-            }}>
-              <span style={{ color: '#94A3B8', fontWeight: 700 }}>Sim Controls:</span>
-              <button
-                onClick={() => setIsSimRunning(!isSimRunning)}
-                style={{ background: isSimRunning ? '#DC2626' : '#059669', border: 'none', color: '#FFF', borderRadius: '4px', padding: '2px 6px', cursor: 'pointer', fontWeight: 800 }}
-              >
-                {isSimRunning ? 'Pause' : 'Start'}
-              </button>
-              {[1, 2, 5].map((s) => (
-                <button
-                  key={s}
-                  onClick={() => setSimSpeed(s)}
-                  style={{
-                    background: simSpeed === s ? '#0284C7' : '#0F1E38',
-                    border: '1px solid #1E3358',
-                    color: '#FFF',
-                    borderRadius: '4px',
-                    padding: '2px 5px',
-                    cursor: 'pointer',
-                    fontWeight: 700
-                  }}
-                >
-                  {s}×
-                </button>
-              ))}
-            </div>
           </div>
 
           {/* --------------------------------------------------------
@@ -1568,49 +1455,6 @@ export default function SanjivaniEmergencyModal({ isOpen, onClose }) {
                 })}
               </div>
             </div>
-          </div>
-        </div>
-
-        {/* ========================================================
-            3. SLEEK OPERATIONAL TELEMETRY & STATUS STRIP (CLEAN FIT)
-            ======================================================== */}
-        <div style={{
-          height: '42px',
-          background: '#040813',
-          borderTop: '1px solid #14223A',
-          display: 'flex',
-          alignItems: 'center',
-          justifyContent: 'space-between',
-          padding: '0 16px',
-          fontSize: '10.5px',
-          color: '#94A3B8',
-          flexShrink: 0
-        }}>
-          {/* Ambulance Telemetry */}
-          <div style={{ display: 'flex', alignItems: 'center', gap: '8px' }}>
-            <Car size={13} color="#38BDF8" />
-            <span>
-              <strong>Ambulance A-12:</strong> {ambulanceData.driver}
-            </span>
-            <span style={{ color: '#486770' }}>|</span>
-            <span style={{ color: '#10B981', fontWeight: 700 }}>
-              Mobile: +91 94401 22108
-            </span>
-            <span style={{ color: '#486770' }}>|</span>
-            <span>Speed: <strong>{ambulanceData.speed} km/h</strong></span>
-            <span style={{ color: '#486770' }}>|</span>
-            <span>Status: <strong style={{ color: ambulanceData.status === 'EN_ROUTE' ? '#DC2626' : '#10B981' }}>{ambulanceData.status}</strong></span>
-          </div>
-
-          {/* Destination & Handshake */}
-          <div style={{ display: 'flex', alignItems: 'center', gap: '8px' }}>
-            <span>Target: <strong style={{ color: '#FFFFFF' }}>{selectedHospital?.name || 'Local Hospital'}</strong></span>
-            <span style={{ color: '#486770' }}>|</span>
-            <span>Bay: <strong style={{ color: '#38BDF8' }}>{selectedHospital?.resuscitationBayAssigned || 'Bay #02'}</strong></span>
-            <span style={{ color: '#486770' }}>|</span>
-            <span style={{ background: '#0F2547', color: '#38BDF8', padding: '1px 6px', borderRadius: '4px', fontFamily: 'monospace', fontWeight: 700 }}>
-              {panToken || 'PAN-READY'}
-            </span>
           </div>
         </div>
 

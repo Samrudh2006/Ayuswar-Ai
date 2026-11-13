@@ -643,66 +643,14 @@ export default function EmergencyMap({
       {/* MAPBOX CANVAS */}
       <div ref={mapContainerRef} style={{ width: '100%', height: '100%', background: '#090F1E' }} />
 
-      {/* TOP-LEFT STATUS STRIP */}
-      <div style={{
-        position: 'absolute',
-        top: '12px',
-        left: '12px',
-        zIndex: 20,
-        display: 'flex',
-        alignItems: 'center',
-        gap: '8px',
-        flexWrap: 'wrap'
-      }}>
-        {/* Real-time Telemetry Indicator */}
-        <div style={{
-          background: 'rgba(6, 13, 26, 0.94)',
-          backdropFilter: 'blur(12px)',
-          border: '1px solid #1E2E4E',
-          borderRadius: '8px',
-          padding: '6px 12px',
-          display: 'flex',
-          alignItems: 'center',
-          gap: '8px',
-          boxShadow: '0 8px 24px rgba(0, 0, 0, 0.7)'
-        }}>
-          <span style={{ width: '8px', height: '8px', borderRadius: '50%', background: '#10B981', boxShadow: 'none' }} />
-          <span style={{ fontSize: '11px', fontWeight: 800, color: '#FFFFFF' }}>
-            ● TELEMETRY STREAM (SIMULATION)
-          </span>
-          <span style={{ color: '#2C4A52' }}>|</span>
-          <span style={{ fontSize: '10.5px', color: '#94A3B8' }}>
-            GNSS Telemetry (SIMULATION)
-          </span>
-        </div>
-
-        {/* Green Corridor Signal Status */}
-        <div style={{
-          background: 'rgba(6, 78, 59, 0.85)',
-          backdropFilter: 'blur(12px)',
-          border: '1px solid #059669',
-          borderRadius: '8px',
-          padding: '6px 10px',
-          display: 'flex',
-          alignItems: 'center',
-          gap: '6px',
-          fontSize: '10.5px',
-          color: '#E0F2FE',
-          fontWeight: 800
-        }}>
-          <span style={{ width: '7px', height: '7px', borderRadius: '50%', background: '#34D399', boxShadow: 'none' }} />
-          <span>GREEN CORRIDOR (SIMULATION): {trafficOverrideCount} SIGNALS PREEMPTED</span>
-        </div>
-      </div>
-
-      {/* REAL-TIME ROAD NAVIGATION TO HOSPITAL BANNER (FLOATING HUD) */}
+      {/* CLEAN REAL-TIME ROAD NAVIGATION TO HOSPITAL BANNER (SINGLE TOP-LEFT FLOATING PILL) */}
       {selectedHospital && (
         <div style={{
           position: 'absolute',
-          top: '56px',
+          top: '12px',
           left: '12px',
           zIndex: 22,
-          background: 'rgba(5, 12, 28, 0.95)',
+          background: 'rgba(5, 12, 28, 0.94)',
           backdropFilter: 'blur(16px)',
           border: '1.5px solid #0284C7',
           borderRadius: '12px',
@@ -778,7 +726,7 @@ export default function EmergencyMap({
         </div>
       )}
 
-      {/* FLOATING ACTION TOOLBAR (TOP RIGHT) */}
+      {/* FLOATING ACTION TOOLBAR (MINIMAL ESSENTIAL CONTROLS) */}
       <div style={{
         position: 'absolute',
         top: '12px',
@@ -812,6 +760,15 @@ export default function EmergencyMap({
 
         <div style={{ height: '1px', background: '#1E2F4C', margin: '2px 0' }} />
 
+        {/* Locate Caller / Recenter */}
+        <button
+          onClick={handleLocateCaller}
+          title="Locate Patient Caller"
+          style={{ background: '#0F1E38', border: '1px solid #1C335A', color: '#EF4444', borderRadius: '6px', width: '32px', height: '32px', cursor: 'pointer', display: 'flex', alignItems: 'center', justifyContent: 'center' }}
+        >
+          <Crosshair size={15} />
+        </button>
+
         {/* Emergency Siren Audio Button */}
         <button
           onClick={handleToggleSiren}
@@ -831,86 +788,6 @@ export default function EmergencyMap({
           }}
         >
           {isSirenPlaying ? <Volume2 size={16} /> : <VolumeX size={15} />}
-        </button>
-
-        {/* 3D Cockpit Follow Cam */}
-        <button
-          onClick={() => {
-            setIs3DCockpitView(!is3DCockpitView);
-            setFollowAmbulance(true);
-          }}
-          title={is3DCockpitView ? "3D Cockpit Chase Cam (Active)" : "Switch to 3D Cockpit Cam"}
-          style={{
-            background: is3DCockpitView ? '#0284C7' : '#0F1E38',
-            border: is3DCockpitView ? '1.5px solid #38BDF8' : '1px solid #1C335A',
-            color: '#FFF',
-            borderRadius: '6px',
-            width: '32px',
-            height: '32px',
-            cursor: 'pointer',
-            display: 'flex',
-            alignItems: 'center',
-            justifyContent: 'center',
-            boxShadow: is3DCockpitView ? '0 0 14px rgba(56, 189, 248, 0.8)' : 'none'
-          }}
-        >
-          <Compass size={15} />
-        </button>
-
-        {/* Locate Caller */}
-        <button
-          onClick={handleLocateCaller}
-          title="Locate Caller (Reset View)"
-          style={{ background: '#0F1E38', border: '1px solid #1C335A', color: '#EF4444', borderRadius: '6px', width: '32px', height: '32px', cursor: 'pointer', display: 'flex', alignItems: 'center', justifyContent: 'center' }}
-        >
-          <Crosshair size={15} />
-        </button>
-
-        {/* Toggle Telemetry HUD */}
-        <button
-          onClick={() => setShowTelemetryHUD(!showTelemetryHUD)}
-          title="Toggle ALS Telemetry HUD"
-          style={{
-            background: showTelemetryHUD ? '#0F4C5C' : '#0F1E38',
-            border: showTelemetryHUD ? '1px solid #14B8A6' : '1px solid #1C335A',
-            color: '#FFF',
-            borderRadius: '6px',
-            width: '32px',
-            height: '32px',
-            cursor: 'pointer',
-            display: 'flex',
-            alignItems: 'center',
-            justifyContent: 'center'
-          }}
-        >
-          <Activity size={15} />
-        </button>
-
-        <button
-          onClick={() => setShowHospitals(!showHospitals)}
-          title="Toggle Hospital Markers"
-          style={{
-            background: showHospitals ? '#059669' : '#0F1E38',
-            border: showHospitals ? '1px solid #10B981' : '1px solid #1C335A',
-            color: '#FFF',
-            borderRadius: '6px',
-            width: '32px',
-            height: '32px',
-            cursor: 'pointer',
-            display: 'flex',
-            alignItems: 'center',
-            justifyContent: 'center'
-          }}
-        >
-          <Building2 size={15} />
-        </button>
-
-        <button
-          onClick={toggleSatelliteStyle}
-          title="Toggle Map Style"
-          style={{ background: '#0F1E38', border: '1px solid #1C335A', color: '#D0DFE2', borderRadius: '6px', width: '32px', height: '32px', cursor: 'pointer', display: 'flex', alignItems: 'center', justifyContent: 'center' }}
-        >
-          <Layers size={15} />
         </button>
       </div>
 
@@ -1043,43 +920,6 @@ export default function EmergencyMap({
           </div>
         </div>
       )}
-
-      {/* BOTTOM MAP LEGEND */}
-      <div style={{
-        position: 'absolute',
-        bottom: '12px',
-        left: '12px',
-        zIndex: 20,
-        background: 'rgba(6, 13, 26, 0.94)',
-        backdropFilter: 'blur(10px)',
-        border: '1px solid #16243C',
-        borderRadius: '20px',
-        padding: '5px 14px',
-        display: 'flex',
-        alignItems: 'center',
-        gap: '14px',
-        fontSize: '10px',
-        color: '#94A3B8'
-      }}>
-        <div style={{ display: 'flex', alignItems: 'center', gap: '5px' }}>
-          <span style={{ width: '8px', height: '8px', borderRadius: '50%', background: '#EF4444' }} />
-          <span>🔴 Caller</span>
-        </div>
-        <div style={{ display: 'flex', alignItems: 'center', gap: '5px' }}>
-          <span>🚑 Ambulance ALS-12</span>
-        </div>
-        <div style={{ display: 'flex', alignItems: 'center', gap: '5px' }}>
-          <span style={{ width: '12px', height: '2px', background: '#F59E0B' }} />
-          <span>Caller ─── Ambulance</span>
-        </div>
-        <div style={{ display: 'flex', alignItems: 'center', gap: '3px' }}>
-          <span style={{ width: '12px', height: '3px', background: '#38BDF8' }} />
-          <span>Ambulance ══════ Hospital</span>
-        </div>
-        <div style={{ display: 'flex', alignItems: 'center', gap: '5px' }}>
-          <span>🏥 12 ABDM Regional Hospitals</span>
-        </div>
-      </div>
     </div>
   );
 }

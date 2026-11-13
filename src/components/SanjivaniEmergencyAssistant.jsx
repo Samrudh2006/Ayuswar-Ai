@@ -767,82 +767,10 @@ export default function SanjivaniEmergencyAssistant({
     }
   };
 
-  // If collapsed, render big clickable circular logo floating assistant with active green dot
-  // If collapsed, render big clickable circular logo floating assistant with active green dot & emergency pulse
+  // If collapsed, do not render a competing floating circular FAB in the bottom right corner
+  // The operator triggers the copilot cleanly via the top header '🚨 108 AI Copilot' button
   if (!isOpen) {
-    return (
-      <div 
-        onClick={onToggle}
-        title="Sanjivani 108 Autonomous AI Copilot • Click to open emergency controls"
-        style={{
-          position: 'absolute',
-          bottom: '20px',
-          right: '20px',
-          zIndex: 90,
-          width: '86px',
-          height: '86px',
-          cursor: 'pointer',
-          transition: 'transform 0.25s cubic-bezier(0.4, 0, 0.2, 1)'
-        }}
-        onMouseEnter={(e) => {
-          e.currentTarget.style.transform = 'scale(1.08)';
-        }}
-        onMouseLeave={(e) => {
-          e.currentTarget.style.transform = 'scale(1)';
-        }}
-      >
-        {/* Perfectly Circular Medallion Disk with Seamless Image Fit & Emergency Blinking Halo */}
-        <div style={{
-          width: '100%',
-          height: '100%',
-          borderRadius: '50%',
-          overflow: 'hidden',
-          border: '3px solid #EF4444',
-          boxShadow: '0 10px 35px rgba(220, 38, 38, 0.75), 0 0 20px rgba(239, 68, 68, 0.45)',
-          background: '#040814',
-          display: 'flex',
-          alignItems: 'center',
-          justifyContent: 'center',
-          animation: 'sanjivaniEmergencyPulse 2s infinite ease-in-out'
-        }}>
-          <img 
-            src="/assets/sanjivani_circular_badge.png" 
-            alt="Sanjivani 108 Emergency Copilot" 
-            style={{ 
-              width: '100%', 
-              height: '100%', 
-              objectFit: 'cover', 
-              borderRadius: '50%',
-              display: 'block'
-            }} 
-          />
-        </div>
-
-        {/* Pulsing Active Green Radar Beacon Indicator on Top-Right Rim */}
-        <div style={{
-          position: 'absolute',
-          top: '2px',
-          right: '2px',
-          width: '18px',
-          height: '18px',
-          borderRadius: '50%',
-          background: '#10B981',
-          border: '2.5px solid #07101E',
-          display: 'flex',
-          alignItems: 'center',
-          justifyContent: 'center',
-          animation: 'greenRadarBlink 1.2s infinite ease-in-out',
-          zIndex: 10
-        }}>
-          <span style={{
-            width: '6px',
-            height: '6px',
-            borderRadius: '50%',
-            background: '#FFFFFF'
-          }} />
-        </div>
-      </div>
-    );
+    return null;
   }
 
   // Expanded Serious Emergency AI Copilot Console

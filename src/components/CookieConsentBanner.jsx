@@ -48,7 +48,7 @@ export default function CookieConsentBanner() {
         padding: '9px 14px',
         borderRadius: '12px',
         boxShadow: '0 10px 28px rgba(0, 0, 0, 0.35), 0 0 0 1px rgba(255, 255, 255, 0.12)',
-        zIndex: 99999,
+        zIndex: 1000,
         display: 'flex',
         alignItems: 'center',
         justifyContent: 'space-between',
