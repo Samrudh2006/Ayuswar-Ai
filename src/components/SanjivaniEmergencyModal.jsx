@@ -23,7 +23,6 @@ import {
   Check,
   Info,
   Layers,
-  Search,
   ExternalLink,
   Volume2,
   VolumeX,
@@ -46,8 +45,7 @@ import SanjivaniEmergencyAssistant from './SanjivaniEmergencyAssistant';
 import SanjivaniTransferModal from './SanjivaniTransferModal';
 import { 
   fetchNearbyHospitalsAPI, 
-  fetchRoadRouteGeoJSON,
-  searchMapboxGeocode
+  fetchRoadRouteGeoJSON
 } from '../services/emergencyHospitalBackend';
 import { 
   requestRealDeviceLocation, 
@@ -118,10 +116,7 @@ export default function SanjivaniEmergencyModal({ isOpen, onClose }) {
   const [locationSource, setLocationSource] = useState(initialLoc.source);
   const [isLocationOutOfRegion, setIsLocationOutOfRegion] = useState(false);
 
-  // Mapbox Geocoding Search State
-  const [searchQuery, setSearchQuery] = useState('');
-  const [searchResults, setSearchResults] = useState([]);
-  const [isSearching, setIsSearching] = useState(false);
+  // GPS Detection State
   const [isDetectingGps, setIsDetectingGps] = useState(true);
 
   // ABDM HFR Facility Discovery & Dynamic Regional Capability Matching
@@ -370,19 +365,6 @@ export default function SanjivaniEmergencyModal({ isOpen, onClose }) {
     return () => clearInterval(interval);
   }, [isSimRunning, dispatchState, routeCoordinates, simSpeed]);
 
-  // Mapbox Geocoding Search Input Handler
-  const handleSearchInputChange = async (val) => {
-    setSearchQuery(val);
-    if (val.trim().length >= 2) {
-      setIsSearching(true);
-      const results = await searchMapboxGeocode(val);
-      setSearchResults(results);
-      setIsSearching(false);
-    } else {
-      setSearchResults([]);
-    }
-  };
-
   const applyLocation = (arg1, arg2, arg3, arg4 = 'manual') => {
     let lat, lng, placeName, source;
     if (typeof arg1 === 'object' && arg1 !== null) {
@@ -434,13 +416,6 @@ export default function SanjivaniEmergencyModal({ isOpen, onClose }) {
       message: `Operational map anchored to ${placeName}. Recalculating nearby ABDM facilities and road route.`
     });
     setTimeout(() => setToastNotification(null), 4000);
-  };
-
-  // Select search result: fly map, update caller pin, reload REAL hospitals
-  const handleSelectSearchResult = (result) => {
-    setSearchQuery('');
-    setSearchResults([]);
-    applyLocation(result.lat, result.lng, result.placeName, 'manual');
   };
 
   // Explicit Live GPS Detection trigger
@@ -850,7 +825,7 @@ export default function SanjivaniEmergencyModal({ isOpen, onClose }) {
         </header>
 
         {/* ========================================================
-            GEOGRAPHIC ANCHOR & SEARCH BAR (SLEEK SINGLE INPUT + AUTO GPS)
+            GEOGRAPHIC ANCHOR & LIVE TELEMETRY BAR
             ======================================================== */}
         <div style={{
           background: '#081427',
@@ -862,134 +837,76 @@ export default function SanjivaniEmergencyModal({ isOpen, onClose }) {
           gap: '14px',
           flexShrink: 0
         }}>
-          {/* Search Input with Integrated GPS Crosshair & Autocomplete */}
-          <div style={{ display: 'flex', alignItems: 'center', gap: '8px', flex: 1, position: 'relative' }}>
-            <div className="sanjivani-search-bar" style={{
-              display: 'flex',
-              alignItems: 'center',
-              gap: '8px',
-              background: '#0B172E',
-              border: '1.5px solid #1E3A68',
-              borderRadius: '8px',
-              padding: '6px 12px',
-              flex: 1
-            }}>
-              <Search size={14} color="#38BDF8" style={{ flexShrink: 0 }} />
-              <input
-                type="text"
-                className="sanjivani-search-input"
-                value={searchQuery}
-                onChange={(e) => handleSearchInputChange(e.target.value)}
-                placeholder="Search patient location, street, village or highway landmark..."
-                style={{
-                  background: 'transparent !important',
-                  backgroundColor: 'transparent !important',
-                  border: 'none',
-                  outline: 'none',
-                  color: '#F1F5F9',
-                  fontSize: '12px',
-                  caretColor: '#38BDF8',
-                  width: '100%'
-                }}
-              />
-              {isSearching && (
-                <span style={{ fontSize: '10px', color: '#94A3B8', whiteSpace: 'nowrap' }}>Searching...</span>
-              )}
-              {/* Integrated GPS Auto-Locate Button inside search bar */}
-              <button
-                onClick={handleDetectLiveGPS}
-                disabled={isDetectingGps}
-                title="Detect patient GPS location"
-                style={{
-                  display: 'flex',
-                  alignItems: 'center',
-                  gap: '4px',
-                  background: isDetectingGps ? '#0B1E3B' : '#0284C7',
-                  border: 'none',
-                  color: '#FFFFFF',
-                  borderRadius: '6px',
-                  padding: '4px 9px',
-                  fontSize: '10.5px',
-                  fontWeight: 800,
-                  cursor: 'pointer',
-                  whiteSpace: 'nowrap',
-                  flexShrink: 0
-                }}
-              >
-                <Crosshair size={12} className={isDetectingGps ? 'animate-spin' : ''} />
-                <span>{isDetectingGps ? 'Locating...' : 'Auto GPS'}</span>
-              </button>
-            </div>
-
-            {/* Autocomplete Dropdown */}
-            {searchResults.length > 0 && (
-              <div style={{
-                position: 'absolute',
-                top: '100%',
-                left: 0,
-                right: 0,
-                background: '#0B172E',
-                border: '1.5px solid #0284C7',
-                borderRadius: '8px',
-                marginTop: '4px',
-                zIndex: 90,
-                boxShadow: '0 12px 30px rgba(0,0,0,0.9)',
-                overflow: 'hidden'
-              }}>
-                {searchResults.map((res) => (
-                  <div
-                    key={res.id}
-                    onClick={() => handleSelectSearchResult(res)}
-                    style={{
-                      padding: '8px 12px',
-                      cursor: 'pointer',
-                      borderBottom: '1px solid #16243C',
-                      display: 'flex',
-                      alignItems: 'center',
-                      gap: '8px'
-                    }}
-                    onMouseEnter={(e) => e.currentTarget.style.background = '#0F2548'}
-                    onMouseLeave={(e) => e.currentTarget.style.background = 'transparent'}
-                  >
-                    <MapPin size={13} color="#38BDF8" />
-                    <div>
-                      <div style={{ fontSize: '11.5px', fontWeight: 800, color: '#FFF' }}>{res.text}</div>
-                      <div style={{ fontSize: '9.5px', color: '#94A3B8' }}>{res.placeName}</div>
-                    </div>
-                  </div>
-                ))}
-              </div>
-            )}
-          </div>
-
-          {/* Clean Verified Location Anchor Pill */}
+          {/* Left: Verified Location Anchor Pill */}
           <div style={{
             display: 'flex',
             alignItems: 'center',
             gap: '8px',
             fontSize: '11px',
             color: '#94A3B8',
-            maxWidth: '380px',
-            overflow: 'hidden',
-            textOverflow: 'ellipsis',
-            whiteSpace: 'nowrap',
-            flexShrink: 0
+            flex: 1,
+            overflow: 'hidden'
           }}>
             <span style={{
               background: locationSource === 'gps' ? '#065F46' : '#0B2144',
               color: locationSource === 'gps' ? '#6EE7B7' : '#38BDF8',
               border: `1px solid ${locationSource === 'gps' ? '#10B981' : '#1E3B68'}`,
-              padding: '2px 7px',
-              borderRadius: '5px',
+              padding: '3px 8px',
+              borderRadius: '6px',
               fontSize: '10px',
               fontWeight: 800,
+              display: 'inline-flex',
+              alignItems: 'center',
+              gap: '4px',
               flexShrink: 0
             }}>
-              {locationSource === 'gps' ? '🛰️ Hardware GPS' : '📍 Verified Location'}
+              <MapPin size={11} />
+              <span>{locationSource === 'gps' ? '🛰️ Hardware GPS Locked' : '📍 Verified Geographic Anchor'}</span>
             </span>
-            <span style={{ overflow: 'hidden', textOverflow: 'ellipsis', whiteSpace: 'nowrap' }}>
-              <strong style={{ color: '#F1F5F9' }}>{geoAddress}</strong>
+            <span style={{ overflow: 'hidden', textOverflow: 'ellipsis', whiteSpace: 'nowrap', color: '#F1F5F9', fontWeight: 600 }}>
+              {geoAddress || callerLocationName}
             </span>
+          </div>
+
+          {/* Right: Real-time Coordinates & Auto GPS Detection */}
+          <div style={{ display: 'flex', alignItems: 'center', gap: '8px', flexShrink: 0 }}>
+            {callerCoords?.lat != null && callerCoords?.lng != null && (
+              <span style={{
+                fontFamily: 'monospace',
+                fontSize: '10.5px',
+                color: '#38BDF8',
+                background: '#0B1E3B',
+                padding: '3px 8px',
+                borderRadius: '6px',
+                border: '1px solid #1E3A68'
+              }}>
+                {callerCoords.lat.toFixed(4)}°N, {callerCoords.lng.toFixed(4)}°E
+              </span>
+            )}
+
+            <button
+              onClick={handleDetectLiveGPS}
+              disabled={isDetectingGps}
+              title="Detect patient GPS location"
+              style={{
+                display: 'flex',
+                alignItems: 'center',
+                gap: '4px',
+                background: isDetectingGps ? '#0B1E3B' : '#0284C7',
+                border: 'none',
+                color: '#FFFFFF',
+                borderRadius: '6px',
+                padding: '4px 9px',
+                fontSize: '10.5px',
+                fontWeight: 800,
+                cursor: 'pointer',
+                whiteSpace: 'nowrap',
+                flexShrink: 0
+              }}
+            >
+              <Crosshair size={12} className={isDetectingGps ? 'animate-spin' : ''} />
+              <span>{isDetectingGps ? 'Locating...' : 'Auto GPS'}</span>
+            </button>
           </div>
         </div>
 

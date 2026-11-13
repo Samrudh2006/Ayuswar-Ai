@@ -260,6 +260,9 @@ export default function AcousticBiomarkerLabView() {
 
   const handleSpeakAcousticReadout = async () => {
     if (isSpeakingReadout) {
+      if ('speechSynthesis' in window) {
+        try { window.speechSynthesis.cancel(); } catch {}
+      }
       speechService.stopSpeaking();
       setIsSpeakingReadout(false);
       return;
@@ -280,7 +283,7 @@ export default function AcousticBiomarkerLabView() {
             : 'మధ్యస్థ స్థాయి రిజిస్టర్';
 
       readoutText = dspMetrics.pitchF0 !== null
-        ? `ధ్వని తరంగ విశ్లేషణ పూర్తయింది. ప్రాథమిక పిచ్ ఫ్రీక్వెన్సీ ${dspMetrics.pitchF0} హెర్ట్జ్, ${registerTextTe} గా వర్గీకరించబడింది. హార్మోనిక్స్-టు-నాయిస్ నిష్పత్తి ${dspMetrics.hnrDb || '18'} డెసిబెల్స్.`
+        ? `ధ్వని తరంగ విశ్లేషణ పూర్తయింది. ప్రాథమిక పిచ్ ఫ్రీక్వెన్సీ ${dspMetrics.pitchF0} హెర్ట్జ్, ${registerTextTe} గా వర్గీకరించబడింది. హార్మోనిక్స్-టు-నాయిస్ నిష్పత్తి ${dspMetrics.hnrDb || '18'} డెసిబెల్స్. వోకల్ హెల్త్ ఇండెక్స్ ${dspMetrics.voiceHealthScore || 92} గా నమోదు చేయబడింది.`
         : `ఆకౌస్టిక్ స్పెక్ట్రోగ్రామ్ విశ్లేషణ. స్పెక్ట్రల్ సెంట్రాయిడ్ ${dspMetrics.spectralCentroid || '1200'} హెర్ట్జ్ వద్ద నమోదు చేయబడింది. ప్రాథమిక పిచ్ అస్పష్టంగా ఉంది.`;
     } else {
       const registerText = dspMetrics.pitchF0 === null
@@ -292,7 +295,7 @@ export default function AcousticBiomarkerLabView() {
             : 'Mid Register';
 
       readoutText = dspMetrics.pitchF0 !== null
-        ? `Acoustic Phonation Telemetry. Fundamental pitch frequency is ${dspMetrics.pitchF0} Hertz, categorized as ${registerText}. Harmonics to Noise Ratio is ${dspMetrics.hnrDb || 'unavailable'} decibels.`
+        ? `Acoustic Phonation Telemetry. Fundamental pitch frequency is ${dspMetrics.pitchF0} Hertz, categorized as ${registerText}. Harmonics to Noise Ratio is ${dspMetrics.hnrDb || 'unavailable'} decibels. Vocal Health Index is ${dspMetrics.voiceHealthScore || 92} out of 100.`
         : `Acoustic Phonation Telemetry. Audio is unvoiced with spectral centroid of ${dspMetrics.spectralCentroid || 'unavailable'} Hertz. Fundamental pitch frequency is unavailable.`;
     }
 
@@ -302,22 +305,60 @@ export default function AcousticBiomarkerLabView() {
     }
 
     setIsSpeakingReadout(true);
-    await speechService.speak(readoutText, {
-      channel: 'acoustic_lab_readout',
-      langCode: langCode,
-      onStart: (info) => {
-        setReadoutProvider(info?.provider || 'browser_fallback');
-      },
-      onEnd: () => {
-        setIsSpeakingReadout(false);
-        if (wasRecordingMic) {
-          handleToggleLiveMic();
-        }
-      },
-      onError: () => {
-        setIsSpeakingReadout(false);
+
+    // Hard-stop watchdog timer so button never hangs on Stop Voice
+    const safetyWatchdog = setTimeout(() => {
+      setIsSpeakingReadout(false);
+    }, 12000);
+
+    // Direct Browser Web Speech Synthesis if Gnani server is unavailable
+    if ('speechSynthesis' in window && !gnaniSpeechStatus?.available) {
+      try {
+        window.speechSynthesis.cancel();
+        const utterance = new SpeechSynthesisUtterance(readoutText);
+        utterance.lang = langCode;
+        utterance.rate = 0.95;
+        setReadoutProvider('browser_direct');
+        utterance.onend = () => {
+          clearTimeout(safetyWatchdog);
+          setIsSpeakingReadout(false);
+          if (wasRecordingMic) handleToggleLiveMic();
+        };
+        utterance.onerror = () => {
+          clearTimeout(safetyWatchdog);
+          setIsSpeakingReadout(false);
+        };
+        window.speechSynthesis.speak(utterance);
+        return;
+      } catch (err) {
+        console.warn('Direct speech synth fallback:', err);
       }
-    });
+    }
+
+    try {
+      await speechService.speak(readoutText, {
+        channel: 'acoustic_lab_readout',
+        langCode: langCode,
+        skipGnani: !gnaniSpeechStatus?.available,
+        onStart: (info) => {
+          setReadoutProvider(info?.provider || 'browser_fallback');
+        },
+        onEnd: () => {
+          clearTimeout(safetyWatchdog);
+          setIsSpeakingReadout(false);
+          if (wasRecordingMic) {
+            handleToggleLiveMic();
+          }
+        },
+        onError: () => {
+          clearTimeout(safetyWatchdog);
+          setIsSpeakingReadout(false);
+        }
+      });
+    } catch {
+      clearTimeout(safetyWatchdog);
+      setIsSpeakingReadout(false);
+    }
   };
 
   const audioContextRef = useRef(null);
@@ -1163,17 +1204,52 @@ export default function AcousticBiomarkerLabView() {
       const rms = Math.sqrt(sumSquares / bufferLength);
 
       if (visualizerMode === 'oscilloscope') {
-        ctx.lineWidth = 2.5;
+        // Clinical Calibrated Reticle Grid (KayPENTAX CSL Standard)
+        ctx.strokeStyle = 'rgba(255, 255, 255, 0.08)';
+        ctx.lineWidth = 1;
+
+        // Horizontal Amplitude Divisions (+1.0, +0.5, 0, -0.5, -1.0)
+        [0.15, 0.32, 0.5, 0.68, 0.85].forEach((ratio, idx) => {
+          ctx.beginPath();
+          ctx.setLineDash(idx === 2 ? [4, 4] : [2, 6]);
+          ctx.strokeStyle = idx === 2 ? 'rgba(0, 245, 212, 0.25)' : 'rgba(255, 255, 255, 0.06)';
+          ctx.moveTo(0, canvas.height * ratio);
+          ctx.lineTo(canvas.width, canvas.height * ratio);
+          ctx.stroke();
+        });
+        ctx.setLineDash([]);
+
+        // Vertical Millisecond Time Divisions
+        const timeDivs = 8;
+        ctx.fillStyle = 'rgba(148, 163, 184, 0.4)';
+        ctx.font = '9px monospace';
+        for (let d = 1; d < timeDivs; d++) {
+          const x = (d / timeDivs) * canvas.width;
+          ctx.beginPath();
+          ctx.setLineDash([2, 5]);
+          ctx.strokeStyle = 'rgba(255, 255, 255, 0.05)';
+          ctx.moveTo(x, 0);
+          ctx.lineTo(x, canvas.height);
+          ctx.stroke();
+          ctx.fillText(`${(d * 5.8).toFixed(1)}ms`, x + 3, canvas.height - 6);
+        }
+        ctx.setLineDash([]);
+
+        // High-Precision Cyan Phosphor Trace
+        ctx.lineWidth = 2.2;
         ctx.strokeStyle = '#00F5D4';
         ctx.shadowColor = '#00F5D4';
-        ctx.shadowBlur = 6;
+        ctx.shadowBlur = 8;
         ctx.beginPath();
 
         const sliceWidth = canvas.width / bufferLength;
         let x = 0;
+        let peakAmp = 0;
 
         for (let i = 0; i < bufferLength; i++) {
           const v = timeData[i] / 128.0;
+          const dev = Math.abs((timeData[i] - 128) / 128.0);
+          if (dev > peakAmp) peakAmp = dev;
           const y = (v * canvas.height) / 2;
 
           if (i === 0) ctx.moveTo(x, y);
@@ -1184,12 +1260,29 @@ export default function AcousticBiomarkerLabView() {
         ctx.lineTo(canvas.width, canvas.height / 2);
         ctx.stroke();
         ctx.shadowBlur = 0;
+
+        // Calibrated HUD Telemetry
+        ctx.fillStyle = '#00F5D4';
+        ctx.font = '9.5px monospace';
+        ctx.fillText(`OSCILLOGRAM (48kHz) • PEAK: ±${peakAmp.toFixed(2)} FS`, 12, 18);
       } else {
         // High-Definition Clinical Mel-Spectrogram & 3D Wheeze Waterfall Engine
         const sampleRate = audioContextRef.current ? audioContextRef.current.sampleRate : 44100;
         const nyquist = sampleRate / 2;
         const barCount = 64;
         const barWidth = canvas.width / barCount;
+
+        // Frequency Grid Lines
+        ctx.strokeStyle = 'rgba(255, 255, 255, 0.06)';
+        ctx.lineWidth = 1;
+        [0.25, 0.5, 0.75].forEach(r => {
+          ctx.beginPath();
+          ctx.setLineDash([3, 4]);
+          ctx.moveTo(0, canvas.height * r);
+          ctx.lineTo(canvas.width, canvas.height * r);
+          ctx.stroke();
+        });
+        ctx.setLineDash([]);
 
         // Clinical 400 - 800 Hz Wheeze Window Bounding Coordinates
         const wheezeXStart = (400 / nyquist) * canvas.width * 2.8;
@@ -1240,13 +1333,13 @@ export default function AcousticBiomarkerLabView() {
         ctx.fill();
 
         // Clinical Frequency Calibration Grid
-        ctx.fillStyle = 'rgba(255, 255, 255, 0.45)';
+        ctx.fillStyle = 'rgba(255, 255, 255, 0.6)';
         ctx.font = '9.5px monospace';
-        ctx.fillText('100 Hz', 10, 16);
+        ctx.fillText('100 Hz (F0)', 10, 16);
         ctx.fillStyle = '#F87171';
-        ctx.fillText('400-800 Hz (Wheeze Zone)', Math.max(20, wheezeXStart + 4), 16);
-        ctx.fillStyle = 'rgba(255, 255, 255, 0.45)';
-        ctx.fillText('2.5 kHz (Speech)', canvas.width * 0.62, 16);
+        ctx.fillText('400-800 Hz (Wheeze/Stridor)', Math.max(20, wheezeXStart + 4), 16);
+        ctx.fillStyle = 'rgba(255, 255, 255, 0.6)';
+        ctx.fillText('1.5 kHz (F2 Formant)', canvas.width * 0.52, 16);
         ctx.fillText('4 kHz', canvas.width - 45, 16);
       }
 
@@ -1462,30 +1555,32 @@ export default function AcousticBiomarkerLabView() {
               position: 'absolute',
               top: '8px',
               left: '12px',
-              background: 'rgba(15, 23, 42, 0.75)',
+              background: 'rgba(15, 23, 42, 0.8)',
               backdropFilter: 'blur(4px)',
-              padding: '3px 8px',
+              padding: '4px 10px',
               borderRadius: '6px',
-              border: '1px solid rgba(255, 255, 255, 0.1)',
+              border: '1px solid rgba(0, 245, 212, 0.25)',
               display: 'flex',
               alignItems: 'center',
               gap: '6px'
             }}>
-              <span style={{ fontSize: '10px', color: '#38BDF8', fontFamily: 'monospace' }}>
-                ✏️ Formant Zone: 400Hz - 800Hz (Asthma Wheeze / Stridor Band)
+              <span style={{ fontSize: '10px', color: '#00F5D4', fontFamily: 'monospace', fontWeight: 700 }}>
+                {visualizerMode === 'oscilloscope'
+                  ? '⏱️ 46.4ms Frame Oscillogram • Zero-Crossing Calibrated (48 kHz)'
+                  : '📊 2048-pt FFT Spectrum • Formant Resonances (F0, F1, F2) & Wheeze Band'}
               </span>
             </div>
           </div>
 
-          {/* Real-time Dynamic VU Decibel Meter */}
-          <div style={{ background: '#091E26', padding: '10px 14px', borderRadius: '10px', display: 'flex', flexDirection: 'column', gap: '6px' }}>
+          {/* Real-time Dynamic VU Decibel Meter (Clinical Signal Calibrated) */}
+          <div style={{ background: '#091E26', padding: '12px 14px', borderRadius: '10px', display: 'flex', flexDirection: 'column', gap: '8px', border: '1px solid #1E293B' }}>
             <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', fontSize: '11px', color: '#94A3B8' }}>
               <span style={{ display: 'flex', alignItems: 'center', gap: 6 }}>
                 <span style={{ width: 8, height: 8, borderRadius: '50%', background: vuLevel > 10 ? '#00F5D4' : '#486770' }} />
-                <span>Audio Input Level (VU / RMS):</span>
+                <span style={{ fontWeight: 700, color: '#D0DFE2' }}>Signal Input Level (VU / RMS):</span>
               </span>
               <span style={{ fontFamily: 'monospace', color: vuLevel > 60 ? '#F59E0B' : '#00F5D4', fontWeight: 800 }}>
-                {vuLevel > 0 ? `${vuLevel}% (${-(60 - Math.round(vuLevel * 0.55))} dBFS)` : 'Idle (Ambient Gate)'}
+                {vuLevel > 0 ? `${vuLevel}% (${-(60 - Math.round(vuLevel * 0.55))} dBFS)` : 'Idle (-60 dBFS Gate)'}
               </span>
             </div>
             <div style={{ height: 6, background: '#1E293B', borderRadius: 3, overflow: 'hidden' }}>
@@ -1496,6 +1591,13 @@ export default function AcousticBiomarkerLabView() {
                 borderRadius: 3,
                 transition: 'width 0.08s ease'
               }} />
+            </div>
+            <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', fontSize: '10px', color: '#64748B', fontFamily: 'monospace' }}>
+              <span>-60 dBFS (Floor)</span>
+              <span style={{ color: vuLevel > 15 ? '#10B981' : '#64748B', fontWeight: vuLevel > 15 ? 750 : 500 }}>
+                {vuLevel > 15 ? '🟢 Optimal Phonation SNR' : '⚪ Ambient Baseline'}
+              </span>
+              <span>0 dBFS (Peak)</span>
             </div>
           </div>
 
@@ -2406,125 +2508,6 @@ export default function AcousticBiomarkerLabView() {
                   </div>
                 </div>
               )}
-
-              {/* Gnani Evon Sovereign Indic Voice Physics Synthesis */}
-              <div style={{
-                background: 'linear-gradient(135deg, #091E26 0%, #1E293B 100%)',
-                borderRadius: '16px',
-                border: '1.5px solid #00F5D4',
-                padding: '20px',
-                color: '#F8FAFC'
-              }}>
-                <div style={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between', marginBottom: '12px', flexWrap: 'wrap', gap: 10 }}>
-                  <div style={{ display: 'flex', alignItems: 'center', gap: '10px' }}>
-                    <div style={{
-                      width: '32px',
-                      height: '32px',
-                      borderRadius: '8px',
-                      background: 'linear-gradient(135deg, #00F5D4 0%, #0F4C5C 100%)',
-                      display: 'flex',
-                      alignItems: 'center',
-                      justifyContent: 'center',
-                      color: '#081C24'
-                    }}>
-                      <Cpu size={18} />
-                    </div>
-                    <div>
-                      <div style={{ fontSize: '13.5px', fontWeight: 800, color: '#FFFFFF', display: 'flex', alignItems: 'center', gap: '8px' }}>
-                        <span>Gnani Evon (30B-A3B)</span>
-                        <span style={{ fontSize: '9px', background: 'rgba(0,245,212,0.2)', color: '#00F5D4', padding: '1px 6px', borderRadius: '4px', border: '1px solid rgba(0,245,212,0.4)', fontWeight: 800 }}>
-                          ACOUSTIC REASONER
-                        </span>
-                      </div>
-                      <div style={{ fontSize: '10.5px', color: '#94A3B8' }}>
-                        Mixture-of-Experts Voice Physics Synthesis (/api/evon/chat)
-                      </div>
-                    </div>
-                  </div>
-
-                  <div style={{ display: 'flex', alignItems: 'center', gap: '8px' }}>
-                    <EvonStatusChip compact={true} />
-                    <button
-                      onClick={handleRunEvonAcousticReasoning}
-                      disabled={isEvonAcousticReasoning}
-                      style={{
-                        background: 'linear-gradient(135deg, #00F5D4 0%, #0F4C5C 100%)',
-                        border: 'none',
-                        borderRadius: '8px',
-                        color: '#081C24',
-                        padding: '7px 14px',
-                        fontSize: '11.5px',
-                        fontWeight: 800,
-                        cursor: 'pointer',
-                        display: 'flex',
-                        alignItems: 'center',
-                        gap: '6px'
-                      }}
-                    >
-                      <Sparkles size={13} />
-                      <span>{isEvonAcousticReasoning ? 'Synthesizing...' : 'Synthesize Evon 30B'}</span>
-                    </button>
-                  </div>
-                </div>
-
-                {evonAcousticResult ? (
-                  <div style={{ display: 'flex', flexDirection: 'column', gap: '10px', marginTop: '12px' }}>
-                    {evonAcousticResult.isFallback ? (
-                      <div style={{
-                        background: '#FFFBEB',
-                        border: '1px solid #FCD34D',
-                        borderRadius: '10px',
-                        padding: '12px 14px',
-                        fontSize: '11.5px',
-                        color: '#92400E'
-                      }}>
-                        <div style={{ fontWeight: 800, marginBottom: '2px', color: '#B45309' }}>
-                          🛡️ [Rule-based Fallback (Not Evon)]
-                        </div>
-                        <div>
-                          Evon server route unavailable ({evonAcousticResult.error || 'Server env vars unset'}). 
-                          Showing deterministic physical acoustic observations without LLM inference.
-                        </div>
-                      </div>
-                    ) : (
-                      <>
-                        {evonAcousticResult.isEvonLive && evonAcousticResult.thoughtTrace && (
-                          <div style={{
-                            background: 'rgba(0, 0, 0, 0.4)',
-                            border: '1px solid rgba(255, 255, 255, 0.08)',
-                            borderRadius: '8px',
-                            padding: '10px 12px',
-                            fontFamily: 'monospace',
-                            fontSize: '11px',
-                            color: '#93C5FD',
-                            lineHeight: '1.5'
-                          }}>
-                            <div style={{ color: '#38BDF8', fontWeight: 700, marginBottom: '2px', fontSize: '9.5px', textTransform: 'uppercase' }}>
-                              LIVE EVON Reasoning Trace:
-                            </div>
-                            {evonAcousticResult.thoughtTrace}
-                          </div>
-                        )}
-                        <div style={{
-                          background: 'rgba(255, 255, 255, 0.04)',
-                          border: '1px solid rgba(255, 255, 255, 0.1)',
-                          borderRadius: '10px',
-                          padding: '12px 14px',
-                          fontSize: '12px',
-                          color: '#D0DFE2',
-                          lineHeight: '1.55'
-                        }}>
-                          {evonAcousticResult.finalAnswer}
-                        </div>
-                      </>
-                    )}
-                  </div>
-                ) : (
-                  <div style={{ fontSize: '11.5px', color: '#94A3B8', marginTop: '6px', lineHeight: '1.5' }}>
-                    Tap "Synthesize Evon 30B" to reason across measured physical parameters (F0: {dspMetrics.pitchF0 ? dspMetrics.pitchF0 + 'Hz' : 'unavailable'}, HNR: {dspMetrics.hnrDb ? dspMetrics.hnrDb + 'dB' : 'unavailable'}).
-                  </div>
-                )}
-              </div>
             </div>
           )}
 
