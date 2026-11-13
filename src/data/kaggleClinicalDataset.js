@@ -507,28 +507,88 @@ export const CLINICAL_DISEASE_DATASET = [
 
 export const REGIONAL_COLLOQUIAL_DICTIONARY = {
   // TELUGU VERNACULAR PHRASES TO CLINICAL CONCEPTS
-  'ఆయాసం': { concept: 'Dyspnea / Shortness of Breath', code: 'R06.0', category: 'Respiratory' },
-  'దగ్గు': { concept: 'Cough (Acute / Chronic)', code: 'R05', category: 'Respiratory' },
-  'పీకల్లో పిల్లికూతలు': { concept: 'Stridor / Wheezing', code: 'R06.2', category: 'Respiratory' },
-  'చలి జ్వరం': { concept: 'Pyrexia with Rigors', code: 'R50.9', category: 'Infectious' },
-  'గుండెల్లో మంట': { concept: 'Heartburn / Pyrosis', code: 'R12', category: 'Gastroenterology' },
-  'గుండెల్లో దడ': { concept: 'Palpitations', code: 'R00.2', category: 'Cardiology' },
-  'కళ్లు తిరగడం': { concept: 'Vertigo / Presyncope', code: 'R42', category: 'Neurology' },
-  'ఒళ్లు నొప్పులు': { concept: 'Generalized Myalgia', code: 'M79.1', category: 'General' },
-  'మూత్రంలో మంట': { concept: 'Dysuria', code: 'R30.0', category: 'Urology' },
-  'కడుపుబ్బరం': { concept: 'Abdominal Distension / Bloating', code: 'R14.0', category: 'Gastroenterology' },
-  'రక్తం పడటం': { concept: 'Hemoptysis / Bleeding', code: 'R04.2', category: 'Emergency' },
-  'నడుము నొప్పి': { concept: 'Lumbago / Low Back Pain', code: 'M54.5', category: 'Orthopedics' },
-  'కాలు వాపు': { concept: 'Peripheral Pedal Edema', code: 'R60.0', category: 'Cardiovascular' },
+  'ఆయాసం': { concept: 'Dyspnea / Shortness of Breath', code: 'R06.0', category: 'Respiratory', language: 'Telugu', region: 'Rayalaseema / Coastal AP', snomed: '267036007', severity: 'Urgent' },
+  'దగ్గు': { concept: 'Cough (Acute / Chronic)', code: 'R05', category: 'Respiratory', language: 'Telugu', region: 'Andhra & Telangana', snomed: '49727002', severity: 'Routine' },
+  'పీకల్లో పిల్లికూతలు': { concept: 'Stridor / Wheezing', code: 'R06.2', category: 'Respiratory', language: 'Telugu', region: 'Coastal AP / Konaseema', snomed: '56018004', severity: 'Urgent' },
+  'చలి జ్వరం': { concept: 'Pyrexia with Rigors', code: 'R50.9', category: 'Infectious', language: 'Telugu', region: 'Rayalaseema / Palnadu', snomed: '386661006', severity: 'Routine' },
+  'గుండెల్లో మంట': { concept: 'Heartburn / Pyrosis', code: 'R12', category: 'Gastroenterology', language: 'Telugu', region: 'Coastal AP', snomed: '698065002', severity: 'Routine' },
+  'గుండెల్లో దడ': { concept: 'Palpitations', code: 'R00.2', category: 'Cardiology', language: 'Telugu', region: 'Andhra & Telangana', snomed: '80313002', severity: 'Urgent' },
+  'కళ్లు తిరగడం': { concept: 'Vertigo / Presyncope', code: 'R42', category: 'Neurology', language: 'Telugu', region: 'Rayalaseema', snomed: '399153001', severity: 'Routine' },
+  'ఒళ్లు నొప్పులు': { concept: 'Generalized Myalgia', code: 'M79.1', category: 'General', language: 'Telugu', region: 'Andhra & Telangana', snomed: '68962001', severity: 'Routine' },
+  'మూత్రంలో మంట': { concept: 'Dysuria', code: 'R30.0', category: 'Urology', language: 'Telugu', region: 'Coastal AP', snomed: '49650001', severity: 'Routine' },
+  'కడుపుబ్బరం': { concept: 'Abdominal Distension / Bloating', code: 'R14.0', category: 'Gastroenterology', language: 'Telugu', region: 'Andhra & Telangana', snomed: '249534003', severity: 'Routine' },
+  'రక్తం పడటం': { concept: 'Hemoptysis / Bleeding', code: 'R04.2', category: 'Emergency', language: 'Telugu', region: 'Andhra & Telangana', snomed: '66857006', severity: 'Emergency Alert' },
+  'నడుము నొప్పి': { concept: 'Lumbago / Low Back Pain', code: 'M54.5', category: 'Orthopedics', language: 'Telugu', region: 'Rayalaseema', snomed: '279039007', severity: 'Routine' },
+  'కాలు వాపు': { concept: 'Peripheral Pedal Edema', code: 'R60.0', category: 'Cardiovascular', language: 'Telugu', region: 'Coastal AP', snomed: '271809000', severity: 'Urgent' },
+  'డొక్కలెగరేయడం': { concept: 'Subcostal Retraction (Pediatric Respiratory Distress)', code: 'R06.89', category: 'Pediatric Pulmonology', language: 'Telugu', region: 'North Coastal AP / Srikakulam', snomed: '248590006', severity: 'Emergency Alert' },
+  'గుండె మీద రాయి పెట్టినట్టు': { concept: 'Substernal Anginal Chest Pressure', code: 'I20.9', category: 'Cardiology', language: 'Telugu', region: 'Rayalaseema / Chittoor', snomed: '225566008', severity: 'Emergency Alert' },
+  'కడుపులో మెలిపెట్టడం': { concept: 'Severe Abdominal Colic', code: 'R10.4', category: 'Gastroenterology', language: 'Telugu', region: 'Telangana / Warangal', snomed: '79922009', severity: 'Urgent' },
+  'కాళ్లు చేతులు చల్లబడటం': { concept: 'Peripheral Circulatory Shock', code: 'R57.9', category: 'Emergency', language: 'Telugu', region: 'Andhra & Telangana', snomed: '27942005', severity: 'Emergency Alert' },
 
-  // HINDI VERNACULAR PHRASES
-  'सांस फूलना': { concept: 'Dyspnea / Shortness of Breath', code: 'R06.0', category: 'Respiratory' },
-  'पसली चलना': { concept: 'Subcostal Retraction (Pediatric)', code: 'R06.89', category: 'Pediatric Pulmonology' },
-  'छाती में जलन': { concept: 'Heartburn / Acid Regurgitation', code: 'R12', category: 'Gastroenterology' },
-  'घबराहट': { concept: 'Palpitations / Anxiety', code: 'R00.2', category: 'Cardiology' },
-  'चक्कर आना': { concept: 'Vertigo / Dizziness', code: 'R42', category: 'Neurology' },
-  'हड्डी तोड़ दर्द': { concept: 'Severe Arthralgia / Myalgia', code: 'M25.50', category: 'Infectious' },
-  'पेट में मरोड़': { concept: 'Abdominal Cramping / Colic', code: 'R10.4', category: 'Gastroenterology' }
+  // HINDI VERNACULAR PHRASES TO CLINICAL CONCEPTS
+  'सांस फूलना': { concept: 'Dyspnea / Shortness of Breath', code: 'R06.0', category: 'Respiratory', language: 'Hindi', region: 'North India / UP & Bihar', snomed: '267036007', severity: 'Urgent' },
+  'पसली चलना': { concept: 'Subcostal Retraction (Pediatric)', code: 'R06.89', category: 'Pediatric Pulmonology', language: 'Hindi', region: 'Rural Hindi Belt / MP', snomed: '248590006', severity: 'Emergency Alert' },
+  'छाती में जलन': { concept: 'Heartburn / Acid Regurgitation', code: 'R12', category: 'Gastroenterology', language: 'Hindi', region: 'UP / Delhi NCR', snomed: '698065002', severity: 'Routine' },
+  'घबराहट': { concept: 'Palpitations / Anxiety', code: 'R00.2', category: 'Cardiology', language: 'Hindi', region: 'North & Central India', snomed: '80313002', severity: 'Urgent' },
+  'चक्कर आना': { concept: 'Vertigo / Dizziness', code: 'R42', category: 'Neurology', language: 'Hindi', region: 'UP / Rajasthan / Bihar', snomed: '399153001', severity: 'Routine' },
+  'हड्डी तोड़ दर्द': { concept: 'Severe Arthralgia / Myalgia', code: 'M25.50', category: 'Infectious', language: 'Hindi', region: 'Bihar / Bundelkhand', snomed: '57676002', severity: 'Urgent' },
+  'पेट में मरोड़': { concept: 'Abdominal Cramping / Colic', code: 'R10.4', category: 'Gastroenterology', language: 'Hindi', region: 'UP / Haryana', snomed: '79922009', severity: 'Routine' },
+  'सीने में भारीपन': { concept: 'Substernal Anginal Pressure', code: 'I20.9', category: 'Cardiology', language: 'Hindi', region: 'Delhi NCR / UP', snomed: '225566008', severity: 'Emergency Alert' },
+  'पसीना-पसीना होना': { concept: 'Diaphoresis / Cold Clammy Sweats', code: 'R61', category: 'Emergency', language: 'Hindi', region: 'North India', snomed: '415690000', severity: 'Emergency Alert' },
+  'दम घुटना': { concept: 'Severe Asphyxiation / Acute Dyspnea', code: 'R06.0', category: 'Respiratory', language: 'Hindi', region: 'Bhojpuri Belt', snomed: '230145002', severity: 'Emergency Alert' },
+  'पेशाब में जलन': { concept: 'Dysuria / Urinary Burning', code: 'R30.0', category: 'Urology', language: 'Hindi', region: 'Rajasthan / MP', snomed: '49650001', severity: 'Routine' },
+  'गले में खराश': { concept: 'Acute Pharyngitis / Sore Throat', code: 'J02.9', category: 'ENT', language: 'Hindi', region: 'North India', snomed: '36371004', severity: 'Routine' },
+
+  // KANNADA VERNACULAR PHRASES TO CLINICAL CONCEPTS
+  'ಉಸಿರಾಟದ ತೊಂದರೆ': { concept: 'Dyspnea / Shortness of Breath', code: 'R06.0', category: 'Respiratory', language: 'Kannada', region: 'Mysuru / Bengaluru / Mandya', snomed: '267036007', severity: 'Urgent' },
+  'ಎದೆಯಲ್ಲಿ ಭಾರ': { concept: 'Anginal Chest Heaviness / Tightness', code: 'I20.9', category: 'Cardiology', language: 'Kannada', region: 'Karnataka / Mysuru', snomed: '225566008', severity: 'Emergency Alert' },
+  'ಎದೆ ಬಡಿತ ಜೋರಾಗುವುದು': { concept: 'Palpitations / Tachycardia', code: 'R00.2', category: 'Cardiology', language: 'Kannada', region: 'South Karnataka', snomed: '80313002', severity: 'Urgent' },
+  'ತಲೆ ತಿರುಗುವುದು': { concept: 'Vertigo / Presyncope', code: 'R42', category: 'Neurology', language: 'Kannada', region: 'Uttara Karnataka / Hubballi', snomed: '399153001', severity: 'Routine' },
+  'ಮೈ-ಕೈ ನೋವು': { concept: 'Generalized Myalgia / Body Aches', code: 'M79.1', category: 'General', language: 'Kannada', region: 'Hyderabad-Karnataka / Kalaburagi', snomed: '68962001', severity: 'Routine' },
+  'ಹೊಟ್ಟೆ ನೋವು': { concept: 'Acute Abdominal Pain / Colic', code: 'R10.4', category: 'Gastroenterology', language: 'Kannada', region: 'Coastal Karnataka / Mangaluru', snomed: '79922009', severity: 'Routine' },
+  'ಕಫದ ಕೆಮ್ಮು': { concept: 'Productive Wet Cough with Sputum', code: 'R05', category: 'Respiratory', language: 'Kannada', region: 'Karnataka', snomed: '284523002', severity: 'Routine' },
+  'ಗಂಟಲು ನೋವು': { concept: 'Acute Pharyngitis / Sore Throat', code: 'J02.9', category: 'ENT', language: 'Kannada', region: 'Bengaluru / Mysuru', snomed: '36371004', severity: 'Routine' },
+  'ಕಾಲು ಊತ': { concept: 'Bilateral Pedal Edema', code: 'R60.0', category: 'Cardiovascular', language: 'Kannada', region: 'South Karnataka', snomed: '271809000', severity: 'Urgent' },
+  'ಮೂತ್ರದಲ್ಲಿ ಉರಿ': { concept: 'Dysuria / Burning Micturition', code: 'R30.0', category: 'Urology', language: 'Kannada', region: 'Karnataka', snomed: '49650001', severity: 'Routine' },
+
+  // TAMIL VERNACULAR PHRASES TO CLINICAL CONCEPTS
+  'மூச்சுத் திணறல்': { concept: 'Severe Dyspnea / Breathlessness', code: 'R06.0', category: 'Respiratory', language: 'Tamil', region: 'Madurai / Chennai / Kongu', snomed: '267036007', severity: 'Emergency Alert' },
+  'நெஞ்சு பாரம்': { concept: 'Substernal Chest Heaviness / Angina', code: 'I20.9', category: 'Cardiology', language: 'Tamil', region: 'Kongu / Coimbatore', snomed: '225566008', severity: 'Emergency Alert' },
+  'நெஞ்சு படபடப்பு': { concept: 'Palpitations / Rapid Heartbeat', code: 'R00.2', category: 'Cardiology', language: 'Tamil', region: 'Tirunelveli / Madurai', snomed: '80313002', severity: 'Urgent' },
+  'தலை சுற்றல்': { concept: 'Vertigo / Presyncope', code: 'R42', category: 'Neurology', language: 'Tamil', region: 'Tamil Nadu / Chennai', snomed: '399153001', severity: 'Routine' },
+  'உடல் வலி': { concept: 'Generalized Myalgia / Fatigue', code: 'M79.1', category: 'General', language: 'Tamil', region: 'Tamil Nadu', snomed: '68962001', severity: 'Routine' },
+  'வயிற்று வலி': { concept: 'Acute Abdominal Cramps', code: 'R10.4', category: 'Gastroenterology', language: 'Tamil', region: 'Kongu / Tiruchirappalli', snomed: '79922009', severity: 'Routine' },
+  'வறட்டு இருமல்': { concept: 'Dry Bronchospastic Cough', code: 'R05', category: 'Respiratory', language: 'Tamil', region: 'Chennai / Salem', snomed: '11833005', severity: 'Routine' },
+  'தொண்டை வலி': { concept: 'Pharyngitis / Sore Throat', code: 'J02.9', category: 'ENT', language: 'Tamil', region: 'Madurai / Thanjavur', snomed: '36371004', severity: 'Routine' },
+  'கால் வீக்கம்': { concept: 'Peripheral Pedal Edema', code: 'R60.0', category: 'Cardiovascular', language: 'Tamil', region: 'Tamil Nadu', snomed: '271809000', severity: 'Urgent' },
+  'சிறுநீர் எரிச்சல்': { concept: 'Dysuria / Burning Sensation', code: 'R30.0', category: 'Urology', language: 'Tamil', region: 'Tamil Nadu', snomed: '49650001', severity: 'Routine' },
+
+  // MARATHI VERNACULAR PHRASES TO CLINICAL CONCEPTS
+  'श्वास घेण्यास त्रास': { concept: 'Dyspnea / Shortness of Breath', code: 'R06.0', category: 'Respiratory', language: 'Marathi', region: 'Vidarbha / Marathwada / Pune', snomed: '267036007', severity: 'Urgent' },
+  'छातीत धडधडणे': { concept: 'Palpitations / Tachycardia', code: 'R00.2', category: 'Cardiology', language: 'Marathi', region: 'Western Maharashtra', snomed: '80313002', severity: 'Urgent' },
+  'छातीवर दडपण': { concept: 'Anginal Chest Pressure / Heaviness', code: 'I20.9', category: 'Cardiology', language: 'Marathi', region: 'Konkan / Mumbai / Pune', snomed: '225566008', severity: 'Emergency Alert' },
+  'चक्कर येणे': { concept: 'Vertigo / Presyncope', code: 'R42', category: 'Neurology', language: 'Marathi', region: 'Marathwada / Nashik', snomed: '399153001', severity: 'Routine' },
+  'अंगदुखी': { concept: 'Generalized Body Aches / Myalgia', code: 'M79.1', category: 'General', language: 'Marathi', region: 'Vidarbha / Nagpur', snomed: '68962001', severity: 'Routine' },
+  'पोटात कळ येणे': { concept: 'Severe Abdominal Colic', code: 'R10.4', category: 'Gastroenterology', language: 'Marathi', region: 'Maharashtra Rural', snomed: '79922009', severity: 'Routine' },
+  'खोकल्यात कफ पडणे': { concept: 'Productive Cough with Phlegm', code: 'R05', category: 'Respiratory', language: 'Marathi', region: 'Maharashtra', snomed: '284523002', severity: 'Routine' },
+  'पाय सुजणे': { concept: 'Bilateral Pedal Edema', code: 'R60.0', category: 'Cardiovascular', language: 'Marathi', region: 'Western Maharashtra', snomed: '271809000', severity: 'Urgent' },
+
+  // BENGALI VERNACULAR PHRASES TO CLINICAL CONCEPTS
+  'শ্বাসকষ্ট': { concept: 'Dyspnea / Shortness of Breath', code: 'R06.0', category: 'Respiratory', language: 'Bengali', region: 'Kolkata / Rarh / Sundarbans', snomed: '267036007', severity: 'Urgent' },
+  'বুকে চাপ ধরা': { concept: 'Substernal Chest Tightness / Angina', code: 'I20.9', category: 'Cardiology', language: 'Bengali', region: 'South 24 Parganas / Kolkata', snomed: '225566008', severity: 'Emergency Alert' },
+  'বুক ধড়ফড়ানি': { concept: 'Palpitations / Cardiac Flutter', code: 'R00.2', category: 'Cardiology', language: 'Bengali', region: 'Bengal / Howrah', snomed: '80313002', severity: 'Urgent' },
+  'মাথা ঘোরা': { concept: 'Vertigo / Dizziness', code: 'R42', category: 'Neurology', language: 'Bengali', region: 'North Bengal / Siliguri', snomed: '399153001', severity: 'Routine' },
+  'গা-হাত-পা ব্যথা': { concept: 'Generalized Myalgia', code: 'M79.1', category: 'General', language: 'Bengali', region: 'Bengal Rural', snomed: '68962001', severity: 'Routine' },
+  'পেট কামড়ানো': { concept: 'Abdominal Colic / Spasms', code: 'R10.4', category: 'Gastroenterology', language: 'Bengali', region: 'Murshidabad / Nadia', snomed: '79922009', severity: 'Routine' },
+  'শুকনো কাশি': { concept: 'Dry Spasmodic Cough', code: 'R05', category: 'Respiratory', language: 'Bengali', region: 'Bengal', snomed: '11833005', severity: 'Routine' },
+  'প্রস্রাবে জ্বালা': { concept: 'Dysuria / Burning Micturition', code: 'R30.0', category: 'Urology', language: 'Bengali', region: 'Kolkata / Midnapore', snomed: '49650001', severity: 'Routine' },
+
+  // CODE-MIXED / HINGLISH / WARD COLLOQUIAL PHRASES
+  'Chest me heavy pain': { concept: 'Acute Angina Pectoris', code: 'I20.9', category: 'Cardiology', language: 'Code-Mixed', region: 'Urban Emergency OPDs', snomed: '225566008', severity: 'Emergency Alert' },
+  'Breath lene me problem': { concept: 'Shortness of Breath / Dyspnea', code: 'R06.0', category: 'Respiratory', language: 'Code-Mixed', region: 'Pan-Indian Triaging', snomed: '267036007', severity: 'Urgent' },
+  'Heart beating fast fast': { concept: 'Severe Tachycardia / Palpitations', code: 'R00.2', category: 'Cardiology', language: 'Code-Mixed', region: 'Metropolitan Casualty', snomed: '80313002', severity: 'Urgent' },
+  'Stomach me gas bloating': { concept: 'Abdominal Distension / Flatulence', code: 'R14.0', category: 'Gastroenterology', language: 'Code-Mixed', region: 'OPD Casualty', snomed: '249534003', severity: 'Routine' },
+  'Body pura weak lag raha hai': { concept: 'Severe Asthenia / Generalized Fatigue', code: 'R53.83', category: 'General', language: 'Code-Mixed', region: 'Ward Admissions', snomed: '84229001', severity: 'Routine' }
 };
 
 /**
@@ -555,6 +615,22 @@ export function predictClinicalDiagnosis(inputText = '', acousticCoughSample = n
     };
   }
 
+  // Match directly against REGIONAL_COLLOQUIAL_DICTIONARY
+  const matchedTerms = [];
+  if (REGIONAL_COLLOQUIAL_DICTIONARY) {
+    Object.entries(REGIONAL_COLLOQUIAL_DICTIONARY).forEach(([phrase, data]) => {
+      if (query.includes(phrase.toLowerCase())) {
+        matchedTerms.push({
+          vernacular: phrase,
+          standard: data.concept,
+          code: data.code,
+          category: data.category,
+          language: data.language
+        });
+      }
+    });
+  }
+
   // Score all diseases based on keyword matching + colloquial recognition
   const scored = CLINICAL_DISEASE_DATASET.map(disease => {
     let score = 0;
@@ -574,20 +650,54 @@ export function predictClinicalDiagnosis(inputText = '', acousticCoughSample = n
     });
 
     // Check Telugu colloquials
-    disease.teluguColloquials.forEach(tc => {
-      if (query.includes(tc.toLowerCase())) {
-        score += 8;
-        matchedTokens.push(tc);
-      }
-    });
+    if (Array.isArray(disease.teluguColloquials)) {
+      disease.teluguColloquials.forEach(tc => {
+        if (query.includes(tc.toLowerCase())) {
+          score += 8;
+          matchedTokens.push(tc);
+        }
+      });
+    }
 
     // Check Hindi colloquials
-    disease.hindiColloquials.forEach(hc => {
-      if (query.includes(hc.toLowerCase())) {
-        score += 8;
-        matchedTokens.push(hc);
-      }
-    });
+    if (Array.isArray(disease.hindiColloquials)) {
+      disease.hindiColloquials.forEach(hc => {
+        if (query.includes(hc.toLowerCase())) {
+          score += 8;
+          matchedTokens.push(hc);
+        }
+      });
+    }
+
+    // Check Kannada colloquials
+    if (Array.isArray(disease.kannadaColloquials)) {
+      disease.kannadaColloquials.forEach(kc => {
+        if (query.includes(kc.toLowerCase())) {
+          score += 8;
+          matchedTokens.push(kc);
+        }
+      });
+    }
+
+    // Check Tamil colloquials
+    if (Array.isArray(disease.tamilColloquials)) {
+      disease.tamilColloquials.forEach(tac => {
+        if (query.includes(tac.toLowerCase())) {
+          score += 8;
+          matchedTokens.push(tac);
+        }
+      });
+    }
+
+    // Check Bengali colloquials
+    if (Array.isArray(disease.bengaliColloquials)) {
+      disease.bengaliColloquials.forEach(bc => {
+        if (query.includes(bc.toLowerCase())) {
+          score += 8;
+          matchedTokens.push(bc);
+        }
+      });
+    }
 
     return {
       ...disease,
@@ -598,10 +708,12 @@ export function predictClinicalDiagnosis(inputText = '', acousticCoughSample = n
 
   scored.sort((a, b) => b.matchScore - a.matchScore);
 
-  if (scored[0].matchScore <= 0) {
+  if (scored[0].matchScore <= 0 && matchedTerms.length === 0) {
     return {
       topPrediction: null,
       rankedPredictions: [],
+      matchedTerms: [],
+      matchedDiseases: [],
       confidenceScore: 0,
       matchedColloquials: [],
       acousticRiskScore: 0,
@@ -610,14 +722,16 @@ export function predictClinicalDiagnosis(inputText = '', acousticCoughSample = n
   }
 
   const top = scored[0];
-  const lexicalMatchPct = Math.min(100, Math.round(top.matchScore * 5));
+  const lexicalMatchPct = Math.min(100, Math.round((top?.matchScore || 1) * 5));
 
   return {
-    topPrediction: top,
+    topPrediction: top?.matchScore > 0 ? top : null,
     rankedPredictions: scored.filter(s => s.matchScore > 0).slice(0, 5),
+    matchedTerms: matchedTerms.length > 0 ? matchedTerms : (top ? top.matchedTokens.map(t => ({ vernacular: t, standard: top.diseaseName, code: top.icd10 })) : []),
+    matchedDiseases: scored.filter(s => s.matchScore > 0).slice(0, 4).map(s => ({ name: s.diseaseName, icd10: s.icd10, score: s.matchScore })),
     confidenceScore: lexicalMatchPct,
-    matchedColloquials: top.matchedTokens,
-    acousticRiskScore: top.acousticBiomarker?.acousticRisk || 0,
+    matchedColloquials: top ? top.matchedTokens : [],
+    acousticRiskScore: top?.acousticBiomarker?.acousticRisk || 0,
     disclaimer: 'Reference dictionary match score. Not an autonomous clinical diagnosis. Must be reviewed by a licensed clinician.'
   };
 }
