@@ -9,7 +9,7 @@ import { Download, X, CheckCircle2, Loader2, Info, Smartphone, Monitor, Apple, S
  */
 export default function MobilePwaInstallBanner() {
   const [deferredPrompt, setDeferredPrompt] = useState(null);
-  const [showBanner, setShowBanner] = useState(true);
+  const [showBanner, setShowBanner] = useState(false); // Initially false: polite 1m 30s delay
   const [showGuideModal, setShowGuideModal] = useState(false);
   const [deviceTab, setDeviceTab] = useState('desktop'); // 'desktop' | 'android' | 'ios'
   const [isIos, setIsIos] = useState(false);
@@ -18,6 +18,7 @@ export default function MobilePwaInstallBanner() {
 
   const pendingTimerRef = useRef(null);
   const hideTimerRef = useRef(null);
+  const delayTimerRef = useRef(null);
 
   useEffect(() => {
     // Check if already running in standalone mode (PWA installed)
@@ -44,38 +45,56 @@ export default function MobilePwaInstallBanner() {
       setDeviceTab('desktop');
     }
 
-    // Check if user dismissed PWA or if cookie consent banner is still pending
-    const hasCookieConsent = (() => {
-      try { return Boolean(localStorage.getItem('ayuswar_cookie_consent')); } catch { return true; }
-    })();
-    const isSessionDismissed = sessionStorage.getItem('ayuswar_pwa_dismissed_session') === 'true';
-    if (isSessionDismissed || !hasCookieConsent) {
+    // Check if user dismissed PWA for this browser session
+    const isSessionDismissed = typeof window !== 'undefined' && sessionStorage.getItem('ayuswar_pwa_dismissed_session') === 'true';
+    if (isSessionDismissed) {
       setShowBanner(false);
-    } else {
-      setShowBanner(true);
+      return;
     }
 
-    // Listen for native Android/Chromium install prompt
+    // Polite delay: Only show PWA install prompt automatically after 1 minute 30 seconds (90s)
+    const INSTALL_DELAY_MS = (typeof window !== 'undefined' && window.__AYUSWAR_PWA_DELAY_MS__ !== undefined)
+      ? window.__AYUSWAR_PWA_DELAY_MS__
+      : 90000; // 1 min 30 seconds
+
+    delayTimerRef.current = setTimeout(() => {
+      const stillDismissed = sessionStorage.getItem('ayuswar_pwa_dismissed_session') === 'true';
+      if (!stillDismissed) {
+        setShowBanner(true);
+        if (typeof window !== 'undefined') {
+          window.dispatchEvent(new CustomEvent('ayuswar:bottom-banner-active', { detail: { banner: 'pwa-install' } }));
+        }
+      }
+    }, INSTALL_DELAY_MS);
+
+    // Listen for native Android/Chromium install prompt (preserve event, but do NOT pop banner immediately)
     const handleBeforeInstall = (e) => {
       e.preventDefault();
       setDeferredPrompt(e);
-      setShowBanner(true);
       setInstallState('idle');
     };
 
     // Listen for native appinstalled confirmation
     const handleAppInstalled = () => {
       if (pendingTimerRef.current) clearTimeout(pendingTimerRef.current);
+      if (delayTimerRef.current) clearTimeout(delayTimerRef.current);
       setInstallState('installed');
       setDeferredPrompt(null);
       hideTimerRef.current = setTimeout(() => {
         setShowBanner(false);
+        if (typeof window !== 'undefined') {
+          window.dispatchEvent(new CustomEvent('ayuswar:bottom-banner-dismissed', { detail: { banner: 'pwa-install' } }));
+        }
       }, 2800);
     };
 
-    // External trigger to open PWA install from landing page CTAs
+    // External trigger to open PWA install immediately from landing page CTAs (bypass delay)
     const handleExternalOpen = () => {
+      if (delayTimerRef.current) clearTimeout(delayTimerRef.current);
       setShowBanner(true);
+      if (typeof window !== 'undefined') {
+        window.dispatchEvent(new CustomEvent('ayuswar:bottom-banner-active', { detail: { banner: 'pwa-install' } }));
+      }
       if (deferredPrompt) {
         handleInstallClick();
       } else {
@@ -83,25 +102,15 @@ export default function MobilePwaInstallBanner() {
       }
     };
 
-    const handleBannerDismissed = (e) => {
-      if (e.detail?.banner === 'cookie') {
-        const isDismissed = sessionStorage.getItem('ayuswar_pwa_dismissed_session') === 'true';
-        if (!isDismissed) {
-          setShowBanner(true);
-        }
-      }
-    };
-
     window.addEventListener('beforeinstallprompt', handleBeforeInstall);
     window.addEventListener('appinstalled', handleAppInstalled);
     window.addEventListener('ayuswar:open-pwa-install', handleExternalOpen);
-    window.addEventListener('ayuswar:bottom-banner-dismissed', handleBannerDismissed);
 
     return () => {
       window.removeEventListener('beforeinstallprompt', handleBeforeInstall);
       window.removeEventListener('appinstalled', handleAppInstalled);
       window.removeEventListener('ayuswar:open-pwa-install', handleExternalOpen);
-      window.removeEventListener('ayuswar:bottom-banner-dismissed', handleBannerDismissed);
+      if (delayTimerRef.current) clearTimeout(delayTimerRef.current);
       if (pendingTimerRef.current) clearTimeout(pendingTimerRef.current);
       if (hideTimerRef.current) clearTimeout(hideTimerRef.current);
     };
@@ -128,7 +137,12 @@ export default function MobilePwaInstallBanner() {
           setInstallState('pending');
           pendingTimerRef.current = setTimeout(() => {
             setInstallState('installed');
-            setTimeout(() => setShowBanner(false), 2500);
+            setTimeout(() => {
+              setShowBanner(false);
+              if (typeof window !== 'undefined') {
+                window.dispatchEvent(new CustomEvent('ayuswar:bottom-banner-dismissed', { detail: { banner: 'pwa-install' } }));
+              }
+            }, 2500);
           }, 3000);
         } else {
           setInstallState('idle');
@@ -146,9 +160,13 @@ export default function MobilePwaInstallBanner() {
 
   const handleDismiss = () => {
     setShowBanner(false);
+    if (delayTimerRef.current) clearTimeout(delayTimerRef.current);
     try {
       sessionStorage.setItem('ayuswar_pwa_dismissed_session', 'true');
     } catch {}
+    if (typeof window !== 'undefined') {
+      window.dispatchEvent(new CustomEvent('ayuswar:bottom-banner-dismissed', { detail: { banner: 'pwa-install' } }));
+    }
   };
 
   // Check standalone mode on render
