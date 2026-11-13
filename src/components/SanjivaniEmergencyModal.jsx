@@ -802,29 +802,8 @@ export default function SanjivaniEmergencyModal({ isOpen, onClose }) {
             </div>
           </div>
 
-          {/* Right: Toggle Dedicated 108 Emergency Copilot, Standalone GIS & Exit */}
+          {/* Right: Standalone GIS & Exit */}
           <div style={{ display: 'flex', alignItems: 'center', gap: '8px' }}>
-            <button
-              onClick={() => setIsCopilotOpen(!isCopilotOpen)}
-              style={{
-                background: isCopilotOpen ? '#DC2626' : '#7F1D1D',
-                border: '1px solid #EF4444',
-                color: '#FFF',
-                padding: '6px 13px',
-                borderRadius: '8px',
-                cursor: 'pointer',
-                display: 'flex',
-                alignItems: 'center',
-                gap: '6px',
-                fontSize: '11px',
-                fontWeight: 800,
-                boxShadow: '0 0 14px rgba(220, 38, 38, 0.4)'
-              }}
-            >
-              <Siren size={13} className="animate-pulse" />
-              <span>{isCopilotOpen ? 'Close Copilot' : '108 AI Copilot'}</span>
-            </button>
-
             <Link
               to="/emergency"
               onClick={onClose}
@@ -981,62 +960,6 @@ export default function SanjivaniEmergencyModal({ isOpen, onClose }) {
                 ))}
               </div>
             )}
-          </div>
-
-          {/* Real-Time Vehicle Dispatch Mode Selector (Ambulance vs Bike) */}
-          <div style={{
-            display: 'flex',
-            alignItems: 'center',
-            background: '#07101E',
-            padding: '3px',
-            borderRadius: '8px',
-            border: '1px solid #162640',
-            flexShrink: 0
-          }}>
-            <button
-              type="button"
-              onClick={() => setVehicleType('ambulance')}
-              title="Deploy 108 Advanced Life Support (ALS) Ambulance Van"
-              style={{
-                display: 'flex',
-                alignItems: 'center',
-                gap: '5px',
-                background: vehicleType === 'ambulance' ? '#0284C7' : 'transparent',
-                color: vehicleType === 'ambulance' ? '#FFFFFF' : '#94A3B8',
-                border: 'none',
-                borderRadius: '6px',
-                padding: '4px 10px',
-                fontSize: '11px',
-                fontWeight: vehicleType === 'ambulance' ? 800 : 600,
-                cursor: 'pointer',
-                transition: 'all 0.15s ease'
-              }}
-            >
-              <span>🚑</span>
-              <span>108 Ambulance</span>
-            </button>
-            <button
-              type="button"
-              onClick={() => setVehicleType('bike')}
-              title="Deploy 108 Rapid First-Responder Paramedic Bike"
-              style={{
-                display: 'flex',
-                alignItems: 'center',
-                gap: '5px',
-                background: vehicleType === 'bike' ? '#059669' : 'transparent',
-                color: vehicleType === 'bike' ? '#FFFFFF' : '#94A3B8',
-                border: 'none',
-                borderRadius: '6px',
-                padding: '4px 10px',
-                fontSize: '11px',
-                fontWeight: vehicleType === 'bike' ? 800 : 600,
-                cursor: 'pointer',
-                transition: 'all 0.15s ease'
-              }}
-            >
-              <span>🏍️</span>
-              <span>108 Responder Bike</span>
-            </button>
           </div>
 
           {/* Clean Verified Location Anchor Pill */}
