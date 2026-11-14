@@ -1188,8 +1188,8 @@ export default function HeroLanding({
             <div className="hero-gap-pill hero-gap-pill-left">
               <span style={{ width: 8, height: 8, minWidth: 8, borderRadius: '50%', background: '#EF4444' }} />
               <div style={{ fontSize: '12px' }}>
-                <strong style={{ color: '#F87171' }}>TRADITIONAL OPD: </strong>
-                <span style={{ color: '#D0DFE2' }}>Keyboard Burnout • Patient Waiting • Zero Eye Contact</span>
+                <strong style={{ color: '#F87171' }}>{t ? (t('landing.sec2Traditional') || '').split(':')[0] + ':' : 'TRADITIONAL OPD:'} </strong>
+                <span style={{ color: '#D0DFE2' }}>{t ? ((t('landing.sec2Traditional') || '').includes(':') ? (t('landing.sec2Traditional') || '').split(':')[1] : t('landing.sec2Traditional')) : 'Keyboard Burnout • Patient Waiting • Zero Eye Contact'}</span>
               </div>
             </div>
 
@@ -1197,8 +1197,8 @@ export default function HeroLanding({
             <div className="hero-gap-pill hero-gap-pill-right">
               <span style={{ width: 8, height: 8, minWidth: 8, borderRadius: '50%', background: '#10B981', boxShadow: 'none' }} />
               <div style={{ fontSize: '12px' }}>
-                <strong style={{ color: '#34D399' }}>AYUSWAR AMBIENT: </strong>
-                <span style={{ color: '#D0DFE2' }}>100% Eye Contact • Ambient Phone Mic • Instant Audio-Rx</span>
+                <strong style={{ color: '#34D399' }}>{t ? (t('landing.sec2Ambient') || '').split(':')[0] + ':' : 'AYUSWAR AMBIENT:'} </strong>
+                <span style={{ color: '#D0DFE2' }}>{t ? ((t('landing.sec2Ambient') || '').includes(':') ? (t('landing.sec2Ambient') || '').split(':')[1] : t('landing.sec2Ambient')) : '100% Eye Contact • Ambient Phone Mic • Instant Audio-Rx'}</span>
               </div>
             </div>
           </div>
@@ -1226,22 +1226,22 @@ export default function HeroLanding({
           }}>
             <div className="hero-gap-metric-badge" style={{ display: 'flex', alignItems: 'center', gap: '8px' }}>
               <span style={{ width: 8, height: 8, borderRadius: '50%', background: '#EF4444' }} />
-              <span style={{ fontSize: '12px', fontWeight: 800, color: '#B91C1C', textTransform: 'uppercase' }}>Status Quo</span>
+              <span style={{ fontSize: '12px', fontWeight: 800, color: '#B91C1C', textTransform: 'uppercase' }}>{t ? t('landing.sec2StatusQuo') : 'Status Quo'}</span>
             </div>
             <div className="hero-gap-metric-stats" style={{ display: 'flex', gap: '16px', alignItems: 'center' }}>
               <div className="hero-gap-stat-col" style={{ textAlign: 'center' }}>
                 <span style={{ fontSize: '18px', fontWeight: 900, color: '#DC2626' }}>9.4 min</span>
-                <span style={{ display: 'block', fontSize: '10px', color: '#334E57', fontWeight: 650 }}>Typing Time</span>
+                <span style={{ display: 'block', fontSize: '10px', color: '#334E57', fontWeight: 650 }}>{t ? t('landing.sec2TypingTime') : 'Typing Time'}</span>
               </div>
               <div className="hero-gap-stat-divider" style={{ width: 1, height: 24, background: '#FECACA' }} />
               <div className="hero-gap-stat-col" style={{ textAlign: 'center' }}>
                 <span style={{ fontSize: '18px', fontWeight: 900, color: '#DC2626' }}>24%</span>
-                <span style={{ display: 'block', fontSize: '10px', color: '#334E57', fontWeight: 650 }}>Eye-Contact</span>
+                <span style={{ display: 'block', fontSize: '10px', color: '#334E57', fontWeight: 650 }}>{t ? t('landing.sec2EyeContact') : 'Eye-Contact'}</span>
               </div>
               <div className="hero-gap-stat-divider" style={{ width: 1, height: 24, background: '#FECACA' }} />
               <div className="hero-gap-stat-col" style={{ textAlign: 'center' }}>
                 <span style={{ fontSize: '18px', fontWeight: 900, color: '#DC2626' }}>42%</span>
-                <span style={{ display: 'block', fontSize: '10px', color: '#334E57', fontWeight: 650 }}>Medication Errors</span>
+                <span style={{ display: 'block', fontSize: '10px', color: '#334E57', fontWeight: 650 }}>{t ? t('landing.sec2MedErrors') : 'Medication Errors'}</span>
               </div>
             </div>
           </div>
@@ -1260,28 +1260,28 @@ export default function HeroLanding({
           }}>
             <div className="hero-gap-metric-badge" style={{ display: 'flex', alignItems: 'center', gap: '8px' }}>
               <span style={{ width: 8, height: 8, borderRadius: '50%', background: '#10B981', boxShadow: 'none' }} />
-              <span style={{ fontSize: '12px', fontWeight: 800, color: '#047857', textTransform: 'uppercase' }}>AyuSwar AI</span>
+              <span style={{ fontSize: '12px', fontWeight: 800, color: '#047857', textTransform: 'uppercase' }}>{t ? t('landing.sec2Ayuswar') : 'AyuSwar AI'}</span>
             </div>
             <div className="hero-gap-metric-stats" style={{ display: 'flex', gap: '16px', alignItems: 'center' }}>
               <div className="hero-gap-stat-col" style={{ textAlign: 'center' }}>
                 <span style={{ fontSize: '18px', fontWeight: 900, color: '#059669' }}>1.8 min</span>
-                <span style={{ display: 'block', fontSize: '10px', color: '#047857', fontWeight: 700 }}>78% Saved</span>
+                <span style={{ display: 'block', fontSize: '10px', color: '#047857', fontWeight: 700 }}>{t ? t('landing.sec2Saved') : '78% Saved'}</span>
               </div>
               <div className="hero-gap-stat-divider" style={{ width: 1, height: 24, background: '#A7F3D0' }} />
               <div className="hero-gap-stat-col" style={{ textAlign: 'center' }}>
                 <span style={{ fontSize: '18px', fontWeight: 900, color: '#059669' }}>86%</span>
-                <span style={{ display: 'block', fontSize: '10px', color: '#334E57', fontWeight: 650 }}>Eye-Contact</span>
+                <span style={{ display: 'block', fontSize: '10px', color: '#334E57', fontWeight: 650 }}>{t ? t('landing.sec2EyeContact') : 'Eye-Contact'}</span>
               </div>
               <div className="hero-gap-stat-divider" style={{ width: 1, height: 24, background: '#A7F3D0' }} />
               <div className="hero-gap-stat-col" style={{ textAlign: 'center' }}>
                 <span style={{ fontSize: '18px', fontWeight: 900, color: '#059669' }}>93.4%</span>
-                <span style={{ display: 'block', fontSize: '10px', color: '#2C4A52', fontWeight: 650 }}>Doctor Approval</span>
+                <span style={{ display: 'block', fontSize: '10px', color: '#2C4A52', fontWeight: 650 }}>{t ? t('landing.sec2DoctorApproval') : 'Doctor Approval'}</span>
               </div>
             </div>
           </div>
         </div>
         <div style={{ maxWidth: '1240px', margin: '8px auto 0 auto', textAlign: 'center', fontSize: '11px', color: '#2C4A52', fontStyle: 'italic' }}>
-          * Evaluated on synthetic benchmark testbeds (1,200 simulated bilingual OPD encounters). Simulation illustration; not clinical trial claims.
+          {t ? t('landing.sec2BenchmarkNote') : '* Evaluated on synthetic benchmark testbeds (1,200 simulated bilingual OPD encounters). Simulation illustration; not clinical trial claims.'}
         </div>
       </section>
 
@@ -1340,7 +1340,7 @@ export default function HeroLanding({
               {/* Live Bus Heartbeat */}
               <div style={{ display: 'flex', alignItems: 'center', gap: '8px', background: 'rgba(15, 23, 42, 0.8)', padding: '6px 14px', borderRadius: '12px', border: '1px solid #2C4A52' }}>
                 <span style={{ width: '8px', height: '8px', borderRadius: '50%', background: '#34D399', boxShadow: 'none' }} className="animate-ping" />
-                <span style={{ fontSize: '12px', fontWeight: 750, color: '#D0DFE2' }}>BUS CLOCK: 16 kHz Real-Time Synchronous • {`Stage 0${circuitNodeIndex + 1}/04 Active`}</span>
+                <span style={{ fontSize: '12px', fontWeight: 750, color: '#D0DFE2' }}>{t ? `${t('landing.sec3BusClock')} • Stage 0${circuitNodeIndex + 1}/04` : `BUS CLOCK: 16 kHz Real-Time Synchronous • Stage 0${circuitNodeIndex + 1}/04 Active`}</span>
               </div>
             </div>
 
@@ -1392,7 +1392,7 @@ export default function HeroLanding({
               }}>
                 <span style={{ color: '#D4AF37', fontWeight: 800, display: 'flex', alignItems: 'center', gap: '6px' }}>
                   <span style={{ width: 7, height: 7, borderRadius: '50%', background: '#D4AF37', boxShadow: 'none' }}></span>
-                  16 kHz DSP Waveform
+                  {t ? t('landing.sec3DspWaveform') : '16 kHz DSP Waveform'}
                 </span>
                 {[
                   { id: 0, label: t ? t('landing.step1') : '1. Ambient Mic' },
@@ -1423,7 +1423,7 @@ export default function HeroLanding({
                   );
                 })}
                 <span style={{ color: '#D4AF37', fontWeight: 800, display: 'flex', alignItems: 'center', gap: '6px' }}>
-                  Patient Delivery Gateway
+                  {t ? t('landing.sec3DeliveryGateway') : 'Patient Delivery Gateway'}
                   <span style={{ width: 7, height: 7, borderRadius: '50%', background: '#D4AF37', boxShadow: 'none' }}></span>
                 </span>
               </div>
@@ -1444,23 +1444,23 @@ export default function HeroLanding({
             }}>
               <div>
                 <div style={{ fontSize: '11px', fontWeight: 800, textTransform: 'uppercase', color: '#D4AF37', marginBottom: '4px' }}>
-                  Node Telemetry [{circuitNodeIndex === 0 ? 'STAGE 01: HARDWARE ACOUSTIC SENSOR' : circuitNodeIndex === 1 ? 'STAGE 02: ADAPTIVE NOISE SUPPRESSION & VAD' : circuitNodeIndex === 2 ? 'STAGE 03: NEURAL SEMANTIC CHIP' : 'STAGE 04: WHATSAPP & SMS DISPATCH GATEWAY'}]
+                  {t ? t('landing.sec3NodeTelemetry') : 'Node Telemetry'} [{circuitNodeIndex === 0 ? (t ? t('landing.sec3Stage1Title') : 'STAGE 01: HARDWARE ACOUSTIC SENSOR') : circuitNodeIndex === 1 ? (t ? t('landing.sec3Stage2Title') : 'STAGE 02: ADAPTIVE NOISE SUPPRESSION & VAD') : circuitNodeIndex === 2 ? (t ? t('landing.sec3Stage3Title') : 'STAGE 03: NEURAL SEMANTIC CHIP') : (t ? t('landing.sec3Stage4Title') : 'STAGE 04: WHATSAPP & SMS DISPATCH GATEWAY')}]
                 </div>
                 <div style={{ fontSize: '14px', fontWeight: 750, color: '#F1F5F9' }}>
-                  {circuitNodeIndex === 0 && 'Dual cardioid spatial beamforming isolates doctor & patient voices in high-entropy 72 dB rural OPDs.'}
-                  {circuitNodeIndex === 1 && 'Dual-microphone adaptive Kalman filtering removes 50/120 Hz mains hum and hospital hallway chatter, isolating speech frequencies for downstream processing.'}
-                  {circuitNodeIndex === 2 && 'Resolves code-mixed Telugu/Hindi visceral metaphors ("Gunde lo manta") to WHO ICD-10 & FHIR R4 standard.'}
-                  {circuitNodeIndex === 3 && 'Dispatches signed ABDM summary links and audio instructions directly to the patient mobile phone via standard WhatsApp / SMS webhook.'}
+                  {circuitNodeIndex === 0 && (t ? t('landing.sec3Stage1Desc') : 'Dual cardioid spatial beamforming isolates doctor & patient voices in high-entropy 72 dB rural OPDs.')}
+                  {circuitNodeIndex === 1 && (t ? t('landing.sec3Stage2Desc') : 'Dual-microphone adaptive Kalman filtering removes 50/120 Hz mains hum and hospital hallway chatter, isolating speech frequencies for downstream processing.')}
+                  {circuitNodeIndex === 2 && (t ? t('landing.sec3Stage3Desc') : 'Resolves code-mixed Telugu/Hindi visceral metaphors ("Gunde lo manta") to WHO ICD-10 & FHIR R4 standard.')}
+                  {circuitNodeIndex === 3 && (t ? t('landing.sec3Stage4Desc') : 'Dispatches signed ABDM summary links and audio instructions directly to the patient mobile phone via standard WhatsApp / SMS webhook.')}
                 </div>
               </div>
 
               <div style={{ display: 'flex', gap: '16px' }}>
                 <div style={{ borderLeft: '2px solid #2C4A52', paddingLeft: '14px' }}>
-                  <div style={{ fontSize: '11px', color: '#94A3B8' }}>Latency</div>
+                  <div style={{ fontSize: '11px', color: '#94A3B8' }}>{t ? t('landing.sec3Latency') : 'Latency'}</div>
                   <div style={{ fontSize: '14px', fontWeight: 800, color: '#34D399' }}>{circuitNodeIndex === 0 ? '12 ms' : circuitNodeIndex === 1 ? '48 ms' : circuitNodeIndex === 2 ? '165 ms' : '195 ms'}</div>
                 </div>
                 <div style={{ borderLeft: '2px solid #2C4A52', paddingLeft: '14px' }}>
-                  <div style={{ fontSize: '11px', color: '#94A3B8' }}>{circuitNodeIndex === 0 ? 'Beamforming' : circuitNodeIndex === 1 ? 'Kalman Filter' : circuitNodeIndex === 2 ? 'Clinical Normalizer' : 'Attending Sign-Off'}</div>
+                  <div style={{ fontSize: '11px', color: '#94A3B8' }}>{circuitNodeIndex === 0 ? 'Beamforming' : circuitNodeIndex === 1 ? 'Kalman Filter' : (t ? t('landing.sec3ClinicalNormalizer') : 'Clinical Normalizer')}</div>
                   <div style={{ fontSize: '14px', fontWeight: 800, color: '#D4AF37' }}>{circuitNodeIndex === 0 ? 'SNR +24 dB' : circuitNodeIndex === 1 ? 'Adaptive VAD Active' : circuitNodeIndex === 2 ? 'WHO ICD-10 Mapped' : '100% DSC Required'}</div>
                 </div>
               </div>
@@ -1482,7 +1482,7 @@ export default function HeroLanding({
                   whiteSpace: 'nowrap'
                 }}
               >
-                <span>Inspect Full HLD Blueprint</span>
+                <span>{t ? t('landing.sec3InspectBlueprint') : 'Inspect Full HLD Blueprint'}</span>
                 <ArrowRight size={14} />
               </button>
             </div>
@@ -1497,10 +1497,10 @@ export default function HeroLanding({
         <div style={{ textAlign: 'left', maxWidth: '780px', margin: '0 0 30px 0' }}>
           
           <h2 style={{ fontSize: '34px', color: '#081C24', marginBottom: '10px' }}>
-            6 Deep-Tech Moats That Define AyuSwar AI
+            {t ? t('landing.sec4Title') : '6 Deep-Tech Moats That Define AyuSwar AI'}
           </h2>
           <p style={{ fontSize: '15px', color: '#5A7184' }}>
-            Click on any moat to inspect the dedicated mathematical architecture, algorithms, and Indic clinical benchmarks.
+            {t ? t('landing.sec4Subtitle') : 'Click on any moat to inspect the dedicated mathematical architecture, algorithms, and Indic clinical benchmarks.'}
           </p>
         </div>
 
@@ -1517,17 +1517,17 @@ export default function HeroLanding({
           <div className="hero-bento-header" style={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between', marginBottom: '16px', flexWrap: 'wrap', gap: '8px' }}>
             <div style={{ display: 'flex', alignItems: 'center', gap: '8px' }}>
               <span style={{ fontSize: '14px', fontWeight: 800, color: '#081C24' }}>
-                Bento Architecture Matrix : Live Clinical Subsystems
+                {t ? t('landing.sec4BentoHeader') : 'Bento Architecture Matrix : Live Clinical Subsystems'}
               </span>
             </div>
             <span style={{ fontSize: '12px', color: activeWorkbenchMoat ? '#065F46' : '#2C4A52', fontWeight: 700, display: 'flex', alignItems: 'center', gap: '6px' }}>
               {activeWorkbenchMoat ? (
                 <>
                   <span style={{ width: 6, height: 6, borderRadius: '50%', background: '#10B981' }} />
-                  Telemetry open below • Click tile again or Close button to hide
+                  {t ? t('landing.sec4TelemetryOpen') : 'Telemetry open below • Click tile again or Close button to hide'}
                 </>
               ) : (
-                'Select any tile to inspect live telemetry below'
+                t ? t('landing.sec4SelectPrompt') : 'Select any tile to inspect live telemetry below'
               )}
             </span>
           </div>
@@ -2521,10 +2521,10 @@ export default function HeroLanding({
           <div style={{ textAlign: 'left', maxWidth: '780px', margin: '0 0 32px 0' }}>
             
             <h2 className="hero-dialect-heading" style={{ fontSize: '34px', color: '#081C24', marginBottom: '8px' }}>
-              Interactive Dialect Atlas & Karaoke Scrubber
+              {t ? t('landing.sec5Title') : 'Interactive Dialect Atlas & Karaoke Scrubber'}
             </h2>
             <p style={{ fontSize: '15px', color: '#5A7184' }}>
-              Watch word-by-word synchronized karaoke audio synthesis in real-time. Designed specifically so illiterate and geriatric patients never take the wrong pill.
+              {t ? t('landing.sec5Subtitle') : 'Watch word-by-word synchronized karaoke audio synthesis in real-time. Designed specifically so illiterate and geriatric patients never take the wrong pill.'}
             </p>
           </div>
 
@@ -2560,11 +2560,11 @@ export default function HeroLanding({
                 <div className="hero-dialect-header" style={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between', marginBottom: '16px', flexWrap: 'wrap', gap: '8px' }}>
                   <div style={{ display: 'flex', alignItems: 'center', gap: '8px' }}>
                     <span style={{ fontSize: '13px', fontWeight: 800, color: '#081C24', textTransform: 'uppercase', letterSpacing: '0.5px' }}>
-                      Select Indic Dialect Stream
+                      {t ? t('landing.sec5SelectStream') : 'Select Indic Dialect Stream'}
                     </span>
                   </div>
                   <span style={{ fontSize: '11px', fontWeight: 800, color: '#065F46', background: '#DCFCE7', padding: '3px 8px', borderRadius: '6px', border: '1px solid #86EFAC' }}>
-                    6 Live Streams • 12 Gnani Models
+                    {t ? t('landing.sec5LiveBadge') : '6 Live Streams • 12 Gnani Models'}
                   </span>
                 </div>
 
@@ -2940,7 +2940,7 @@ export default function HeroLanding({
             <div style={{ display: 'flex', flexWrap: 'wrap', alignItems: 'center', justifyContent: 'space-between', gap: '16px', borderTop: '1px solid #D0DFE2', paddingTop: '18px' }}>
               <div style={{ display: 'flex', alignItems: 'center', gap: '10px' }}>
                 <span style={{ fontSize: '13px', color: '#334E57' }}>
-                  Design Goal: <strong>Aimed at reducing</strong> medication confusion for non-reading rural patients (Demo prototype).
+                  {t ? t('landing.sec5DesignGoal') : 'Design Goal: Aimed at reducing medication confusion for non-reading rural patients (Demo prototype).'}
                 </span>
               </div>
 
@@ -2961,7 +2961,7 @@ export default function HeroLanding({
                   boxShadow: '0 4px 16px rgba(0, 0, 0, 0.16)'
                 }}
               >
-                <span>Open Vernacular Audio-Rx Studio</span>
+                <span>{t ? t('landing.sec5OpenStudio') : 'Open Vernacular Audio-Rx Studio'}</span>
                 <ArrowRight size={15} />
               </button>
             </div>
@@ -2976,10 +2976,10 @@ export default function HeroLanding({
         <div style={{ textAlign: 'center', maxWidth: '840px', margin: '0 auto 28px auto' }}>
           
           <h2 style={{ fontSize: '34px', color: '#081C24', marginBottom: '10px', letterSpacing: '-0.02em', fontWeight: 850 }}>
-            Engineered for Patient Safety: Clinician-in-the-Loop & Open Clinical Standards
+            {t ? t('landing.sec6Title') : 'Engineered for Patient Safety: Clinician-in-the-Loop & Open Clinical Standards'}
           </h2>
           <p style={{ fontSize: '15px', color: '#5A7184', lineHeight: 1.55 }}>
-            Healthcare AI demands uncompromised safety, sovereign data privacy, and peer-reviewed open benchmarks. Explore our live interactive safety sentinels and validated open schema standards below.
+            {t ? t('landing.sec6Subtitle') : 'Healthcare AI demands uncompromised safety, sovereign data privacy, and peer-reviewed open benchmarks. Explore our live interactive safety sentinels and validated open schema standards below.'}
           </p>
         </div>
 
@@ -3019,7 +3019,7 @@ export default function HeroLanding({
                 transition: 'all 0.2s ease'
               }}
             >
-              <span>1. Doctor-in-the-Loop Governance (4 Safeguards)</span>
+              <span>{t ? t('landing.sec6TabGovernance') : '1. Doctor-in-the-Loop Governance (4 Safeguards)'}</span>
             </button>
             <button
               type="button"
@@ -3040,7 +3040,7 @@ export default function HeroLanding({
                 transition: 'all 0.2s ease'
               }}
             >
-              <span>2. Academic Rigor & Open Standards (6 Benchmarks)</span>
+              <span>{t ? t('landing.sec6TabStandards') : '2. Academic Rigor & Open Standards (6 Benchmarks)'}</span>
             </button>
           </div>
         </div>
@@ -3776,15 +3776,17 @@ export default function HeroLanding({
               </span>
             </div>
             <p style={{ fontSize: '13.5px', color: '#E0F2F1', lineHeight: 1.6, maxWidth: '380px', marginBottom: '18px' }}>
-              The Ambient Clinical Voice Operating System for Bharat. Bridging doctor documentation overload and patient illiteracy across every Indian language.
+              {t ? t('footer.tagline') : 'The Ambient Clinical Voice Operating System for Bharat. Bridging doctor documentation overload and patient illiteracy across every Indian language.'}
             </p>
             <div style={{ fontSize: '11px', color: '#FDE047', fontWeight: 750, letterSpacing: '0.4px' }}>
-              Sovereign Indic Clinical Voice Scribe & Triage Architecture.
+              {t ? t('footer.architecture') : 'Sovereign Indic Clinical Voice Scribe & Triage Architecture.'}
             </div>
           </div>
 
           <div>
-            <div style={{ fontSize: '14px', fontWeight: 800, color: '#FDE047', marginBottom: '14px', textTransform: 'uppercase', letterSpacing: '0.5px' }}>Clinical Suites</div>
+            <div style={{ fontSize: '14px', fontWeight: 800, color: '#FDE047', marginBottom: '14px', textTransform: 'uppercase', letterSpacing: '0.5px' }}>
+              {t ? t('footer.suites') : 'Clinical Suites'}
+            </div>
             <div style={{ display: 'flex', flexDirection: 'column', gap: '10px', fontSize: '13px' }}>
               <Link to="/acoustic-lab" style={{ color: '#FFFFFF', textDecoration: 'none', fontWeight: 600, transition: 'color 0.2s ease' }}>
                 Acoustic Biomarker Lab
@@ -3802,7 +3804,9 @@ export default function HeroLanding({
           </div>
 
           <div>
-            <div style={{ fontSize: '14px', fontWeight: 800, color: '#FDE047', marginBottom: '14px', textTransform: 'uppercase', letterSpacing: '0.5px' }}>Standards & Open Data</div>
+            <div style={{ fontSize: '14px', fontWeight: 800, color: '#FDE047', marginBottom: '14px', textTransform: 'uppercase', letterSpacing: '0.5px' }}>
+              {t ? t('footer.standards') : 'Standards & Open Data'}
+            </div>
             <div style={{ display: 'flex', flexDirection: 'column', gap: '10px', fontSize: '13px' }}>
               <Link to="/technology" style={{ color: '#FFFFFF', textDecoration: 'none', fontWeight: 600 }}>
                 ABDM FHIR R4 Architecture
@@ -3820,22 +3824,24 @@ export default function HeroLanding({
           </div>
 
           <div>
-            <div style={{ fontSize: '14px', fontWeight: 800, color: '#FDE047', marginBottom: '14px', textTransform: 'uppercase', letterSpacing: '0.5px' }}>Emergency & Support</div>
+            <div style={{ fontSize: '14px', fontWeight: 800, color: '#FDE047', marginBottom: '14px', textTransform: 'uppercase', letterSpacing: '0.5px' }}>
+              {t ? t('footer.emergency') : 'Emergency & Support'}
+            </div>
             <div style={{ display: 'flex', flexDirection: 'column', gap: '10px', fontSize: '13px' }}>
               <a href="tel:108" style={{ color: '#FCA5A5', textDecoration: 'none', fontWeight: 800, display: 'flex', alignItems: 'center', gap: '4px' }}>
-                108 Ambulance Hotline
+                {t ? t('footer.hotline108') : '108 Ambulance Hotline'}
               </a>
               <a href="tel:112" style={{ color: '#FCA5A5', textDecoration: 'none', fontWeight: 800, display: 'flex', alignItems: 'center', gap: '4px' }}>
-                112 National Emergency
+                {t ? t('footer.emergency112') : '112 National Emergency'}
               </a>
               <Link to="/about" style={{ color: '#FEF08A', textDecoration: 'none', fontWeight: 750 }}>
-                About Creator & Team
+                {t ? t('footer.aboutTeam') : 'About Creator & Team'}
               </Link>
               <a href="https://github.com/Samrudh2006/Ayuswar-Ai" target="_blank" rel="noopener noreferrer" style={{ color: '#FEF08A', textDecoration: 'none', fontWeight: 750 }}>
-                GitHub Open Source Code
+                {t ? t('footer.githubCode') : 'GitHub Open Source Code'}
               </a>
               <span style={{ fontSize: '11px', color: '#CCFBF1', fontWeight: 600 }}>
-                Synthetic Safe Data Prototype
+                {t ? t('footer.safePrototype') : 'Synthetic Safe Data Prototype'}
               </span>
             </div>
           </div>
@@ -3855,7 +3861,7 @@ export default function HeroLanding({
           gap: '12px'
         }}>
           <div>
-            © 2026 AyuSwar AI. Built with precision for Bharat.
+            {t ? t('footer.copyright') : '© 2026 AyuSwar AI. Built with precision for Bharat.'}
           </div>
           <div style={{ display: 'flex', gap: '20px', flexWrap: 'wrap' }}>
             <Link to="/about" style={{ color: '#FFFFFF', fontWeight: 600, textDecoration: 'none' }}>

@@ -1,5 +1,6 @@
 import React, { useState } from 'react';
 import { ArrowRight, ChevronDown, ChevronUp } from 'lucide-react';
+import { useApp } from '../../context/AppContext';
 
 export const HERO_FAQS = [
   {
@@ -54,15 +55,16 @@ export const HERO_FAQS = [
  */
 export default function HeroFaqSection({ onSelectModule }) {
   const [expandedFaqIndex, setExpandedFaqIndex] = useState(null);
+  const { t } = useApp() || {};
 
   return (
     <section style={{ maxWidth: '1380px', margin: '0 auto', padding: '52px 24px' }}>
       <div style={{ textAlign: 'center', marginBottom: '36px' }}>
         <div style={{ fontSize: '12px', fontWeight: 800, color: '#0F4C5C', letterSpacing: '1.2px', textTransform: 'uppercase', marginBottom: '8px' }}>
-          FREQUENTLY ASKED QUESTIONS
+          {t ? t('faq.headerTag') : 'FREQUENTLY ASKED QUESTIONS'}
         </div>
         <h2 style={{ fontSize: '34px', color: '#081C24', letterSpacing: '-0.02em' }}>
-          Everything You Need to Know About AyuSwar AI
+          {t ? t('faq.mainHeading') : 'Everything You Need to Know About AyuSwar AI'}
         </h2>
       </div>
 
@@ -102,13 +104,13 @@ export default function HeroFaqSection({ onSelectModule }) {
           </div>
 
           <div style={{ display: 'inline-flex', alignItems: 'center', gap: '6px', background: 'rgba(0, 0, 0, 0.07)', color: '#0F4C5C', padding: '4px 10px', borderRadius: '8px', fontSize: '11px', fontWeight: 800, marginBottom: '8px' }}>
-            <span>24/7 VIRTUAL CLINICAL SUPPORT</span>
+            <span>{t ? t('faq.supportCardTag') : '24/7 VIRTUAL CLINICAL SUPPORT'}</span>
           </div>
           <h3 style={{ fontSize: '20px', fontWeight: 850, color: '#081C24', margin: '0 0 6px 0' }}>
-            Have Questions? We Have Answers.
+            {t ? t('faq.supportCardTitle') : 'Have Questions? We Have Answers.'}
           </h3>
           <p style={{ fontSize: '13.5px', color: '#334E57', lineHeight: 1.55, marginBottom: '18px' }}>
-            Explore how AyuSwar handles noisy 72 dB OPD halls, strictly adheres to DPDP Act 2023 RAM-only processing, and ensures 100% human doctor sign-off.
+            {t ? t('faq.supportCardDesc') : 'Explore how AyuSwar handles noisy 72 dB OPD halls, strictly adheres to DPDP Act 2023 RAM-only processing, and ensures 100% human doctor sign-off.'}
           </p>
 
           <button
@@ -139,6 +141,8 @@ export default function HeroFaqSection({ onSelectModule }) {
         <div style={{ display: 'flex', flexDirection: 'column', gap: '11px' }}>
           {HERO_FAQS.map((faq, idx) => {
             const isExpanded = expandedFaqIndex === idx;
+            const qText = t ? t(`faq.q${idx + 1}`) : faq.q;
+            const aText = t ? t(`faq.a${idx + 1}`) : faq.a;
             return (
               <div
                 key={idx}
@@ -169,7 +173,7 @@ export default function HeroFaqSection({ onSelectModule }) {
                     color: isExpanded ? '#0F4C5C' : '#0A2540'
                   }}
                 >
-                  <span>{faq.q}</span>
+                  <span>{qText}</span>
                   {isExpanded ? <ChevronUp size={17} color="#0F4C5C" /> : <ChevronDown size={17} color="#334E57" />}
                 </button>
                 {isExpanded && (
@@ -181,7 +185,7 @@ export default function HeroFaqSection({ onSelectModule }) {
                     borderTop: '1px solid #F1F5F9',
                     paddingTop: '12px'
                   }}>
-                    {faq.a}
+                    {aText}
                   </div>
                 )}
               </div>
