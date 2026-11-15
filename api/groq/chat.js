@@ -72,7 +72,7 @@ export default async function handler(req, res) {
     });
   }
 
-  const { prompt, systemInstruction, preferredModel = 'llama-3.3-70b-versatile', maxTokens = 650, messages } = req.body || {};
+  const { prompt, systemInstruction, preferredModel = 'qwen/qwen3.8-27b', maxTokens = 650, messages } = req.body || {};
 
   if (!prompt && (!Array.isArray(messages) || messages.length === 0)) {
     logSafeApiAccess({ route, method: req.method, status: 400, durationMs: Date.now() - startTime });
@@ -95,9 +95,10 @@ export default async function handler(req, res) {
   }
 
   const candidateModels = [
-    preferredModel || 'llama-3.3-70b-versatile',
-    'llama-3.3-70b-versatile',
-    'llama-3.1-8b-instant'
+    preferredModel || 'qwen/qwen3.8-27b',
+    'qwen/qwen3.8-27b',
+    'openai/gpt-oss-20b',
+    'openai/gpt-oss-120b'
   ];
 
   for (const model of [...new Set(candidateModels)]) {
