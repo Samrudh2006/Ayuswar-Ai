@@ -762,7 +762,7 @@ export default function LiveScribeSessionModal({
                 fontWeight: 800,
                 fontSize: '11px'
               }}>
-                ✨ Auto-Detect Dialect Active
+                ● Auto-Detect Dialect Active
               </span>
             </div>
             <ArrowRight size={14} color="#698892" />

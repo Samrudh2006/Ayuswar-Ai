@@ -1263,7 +1263,7 @@ export default function DetailedModuleView({
         },
         {
           pageTitle: 'ABDM Adoption Catalyst for Government Health Missions',
-          subtitle: 'Empowering Ayushman Bharat Digital Mission milestones M1, M2, and M3.',
+          subtitle: 'Fulfilling Ayushman Bharat Digital Mission milestones M1, M2, and M3.',
           content: (
             <div className="space-y-6">
               <div className="p-8 rounded-3xl bg-white border border-slate-200 shadow-sm space-y-4">
@@ -1418,7 +1418,7 @@ export default function DetailedModuleView({
         },
         {
           pageTitle: 'Continuous Telephony Audio Ingestion & Live Waveform Visualizer',
-          subtitle: 'Zero specialized hardware needed — runs seamlessly on standard smartphones.',
+          subtitle: 'Zero specialized hardware needed — runs natively on standard smartphones.',
           content: (
             <div className="space-y-6">
               <div className="p-8 rounded-3xl bg-white border border-slate-200 shadow-sm space-y-4">
@@ -1656,7 +1656,7 @@ export default function DetailedModuleView({
           content: (
             <div className="space-y-6">
               <div className="p-8 rounded-3xl bg-white border border-slate-200 shadow-sm space-y-4">
-                <h3 className="text-xl font-bold text-slate-900">Empowering Citizens with Privacy</h3>
+                <h3 className="text-xl font-bold text-slate-900">Protecting Citizen Privacy by Design</h3>
                 <p className="text-sm text-slate-600 leading-relaxed">
                   Patients can approve, revoke, or restrict access to their health records at any time directly through their linked ABHA mobile application.
                 </p>

@@ -3507,7 +3507,7 @@ export default function PatientPortal({
                           <span style={{ fontSize: '15px', fontWeight: 800, color: '#081C24' }}>{rep.title}</span>
                           {rep.isNew && (
                             <span style={{ fontSize: '10px', background: '#ECFDF5', color: '#065F46', border: '1px solid #A7F3D0', padding: '1px 6px', borderRadius: '6px', fontWeight: 750 }}>
-                              ✨ REVIEWED
+                              ✓ CLINICIAN REVIEWED
                             </span>
                           )}
                         </div>

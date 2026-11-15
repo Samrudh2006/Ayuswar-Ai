@@ -501,7 +501,7 @@ export default function UnifiedAuthView({ defaultUserType = 'doctor' }) {
             maxWidth: '470px',
             margin: 0
           }}>
-            Empowering doctors and rural healthcare teams across India with zero-typing ambient OPD consultation, vernacular audio prescriptions, and instant ABDM interoperability.
+            Equipping doctors and rural healthcare teams across India with zero-typing ambient OPD consultation, vernacular audio prescriptions, and instant ABDM interoperability.
           </p>
         </div>
 

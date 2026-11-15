@@ -15,6 +15,7 @@ import {
   Download, 
   CheckCircle2, 
   Sparkles, 
+  UserCheck, 
   Clock, 
   Camera, 
   Cpu, 
@@ -1203,7 +1204,7 @@ Format your response strictly as JSON with keys: "subjective", "objective", "ass
                   fontWeight: 800,
                   fontSize: '11px'
                 }}>
-                  ✨ Auto-Detect Dialect Active
+                  ● Auto-Detect Dialect Active
                 </span>
               </div>
             </div>
@@ -3143,8 +3144,8 @@ Format your response strictly as JSON with keys: "subjective", "objective", "ass
                 marginTop: 'auto'
               }}
             >
-              <Sparkles size={16} />
-              <span>✨ Start Next OPD Patient in Queue</span>
+              <UserCheck size={16} />
+              <span>Admit Next Patient in Queue</span>
             </button>
           </div>
         </div>

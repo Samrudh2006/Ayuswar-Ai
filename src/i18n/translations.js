@@ -206,7 +206,7 @@ export const TRANSLATIONS = {
     'errors.network': 'Network connection issue. Working offline safely with cached local records.',
     'errors.rateLimit': 'Request rate limit reached. Please wait a moment before trying again.',
     'errors.unauthorized': 'Authentication expired or invalid credentials. Please re-authenticate.',
-    'errors.upstreamService': 'Upstream speech service is unavailable. Seamlessly fell back to local speech engine.',
+    'errors.upstreamService': 'Upstream speech service is unavailable. Fell back directly to local speech engine.',
     'errors.payloadTooLarge': 'File size exceeds maximum permitted limit (10MB).',
     'errors.invalidFormat': 'Unsupported file format. Please upload a valid image or audio recording.',
     'errors.generic': 'An unexpected condition occurred. Local offline workflows remain operational.',
