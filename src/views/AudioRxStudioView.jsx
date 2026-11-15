@@ -854,14 +854,15 @@ Patient: Narayana Rao | Age: 62y | Gender: Male | Lang: te-IN
                 <span style={{ fontSize: '15px', fontWeight: 800, color: '#081C24' }}>Live Microphone Recording Studio</span>
               </div>
               <span style={{ 
-                background: isRecordingLiveMic ? '#FEE2E2' : '#F1F5F9', 
-                color: isRecordingLiveMic ? '#DC2626' : '#698892', 
+                background: isRecordingLiveMic ? '#FEE2E2' : '#ECFDF5', 
+                color: isRecordingLiveMic ? '#991B1B' : '#065F46', 
+                border: `1px solid ${isRecordingLiveMic ? '#FCA5A5' : '#A7F3D0'}`,
                 fontSize: '11px', 
                 padding: '3px 8px', 
                 borderRadius: '6px', 
-                fontWeight: 700 
+                fontWeight: 800 
               }}>
-                {isRecordingLiveMic ? `● RECORDING (${micRecordingDuration}s)` : 'STUDIO READY'}
+                {isRecordingLiveMic ? `● RECORDING (${micRecordingDuration}s)` : '● STUDIO READY'}
               </span>
             </div>
 
@@ -1085,6 +1086,8 @@ Patient: Narayana Rao | Age: 62y | Gender: Male | Lang: te-IN
                 <div style={{ display: 'flex', alignItems: 'center', gap: '6px' }}>
                   <span style={{ fontSize: '11px', fontWeight: 800, color: '#698892' }}>🎙️ Gnani Voice:</span>
                   <select
+                    id="gnani-voice-select"
+                    aria-label="Select Gnani Timbre Neural Voice Profile"
                     value={selectedGnaniVoice}
                     onChange={(e) => { setSelectedGnaniVoice(e.target.value); handleStopAudio(); }}
                     style={{
@@ -1523,7 +1526,7 @@ Patient: Narayana Rao | Age: 62y | Gender: Male | Lang: te-IN
               />
               <button
                 onClick={handleRealWhatsAppDispatch}
-                aria-label="Send audio prescription on WhatsApp"
+                aria-label="Send on WhatsApp"
                 style={{
                   width: '100%',
                   minWidth: 0,
@@ -1556,7 +1559,7 @@ Patient: Narayana Rao | Age: 62y | Gender: Male | Lang: te-IN
               }}>
                 <button
                   onClick={handleCopyPrescriptionText}
-                  aria-label="Copy formatted prescription text"
+                  aria-label="Copy Formatted Text"
                   style={{
                     width: '100%',
                     minWidth: 0,

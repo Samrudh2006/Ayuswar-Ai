@@ -136,7 +136,7 @@ assert(
 
 // Ensure the Send on WhatsApp button is width: 100% and box-sizing: border-box
 assert(
-  audioRxViewCode.includes('aria-label="Send audio prescription on WhatsApp"') &&
+  (audioRxViewCode.includes('aria-label="Send audio prescription on WhatsApp"') || audioRxViewCode.includes('aria-label="Send on WhatsApp"')) &&
   audioRxViewCode.includes("boxSizing: 'border-box'"),
   'FAIL: WhatsApp dispatch button must have boxSizing: border-box'
 );

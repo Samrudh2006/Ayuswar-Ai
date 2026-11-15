@@ -1604,10 +1604,10 @@ export default function HeroLanding({
                     height: '100%'
                   }}>
                     <div style={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between' }}>
-                      <span style={{ fontSize: '11px', fontWeight: 800, color: '#D97706', textTransform: 'uppercase', letterSpacing: '0.5px' }}>
+                      <span style={{ fontSize: '11px', fontWeight: 800, color: '#92400E', textTransform: 'uppercase', letterSpacing: '0.5px' }}>
                         Tesseract Optical OCR
                       </span>
-                      <span style={{ fontSize: '10px', fontWeight: 800, color: '#065F46', background: '#DCFCE7', padding: '2px 7px', borderRadius: '4px' }}>
+                      <span style={{ fontSize: '10px', fontWeight: 800, color: '#064E3B', background: '#BBF7D0', padding: '2px 7px', borderRadius: '4px' }}>
                         NFI Verified
                       </span>
                     </div>

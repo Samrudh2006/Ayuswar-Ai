@@ -1094,11 +1094,13 @@ Format your response strictly as JSON with keys: "subjective", "objective", "ass
           }}>
             <Volume2 size={14} color={gnaniStatus?.available ? '#16a34a' : '#0F4C5C'} />
             <span>
-              {gnaniStatus?.available 
-                ? '🟢 Live Gnani Timbre Voice Engine (Active Server Proxy)' 
-                : (gnaniStatus?.status === 'UNCONFIGURED' 
-                    ? '🎙️ Gnani Voice: UNCONFIGURED (Sample / Web Speech Fallback)' 
-                    : '🎙️ Gnani Voice: OFFLINE (Browser Fallback Active)')}
+              {speechService.activeProvider === 'browser_fallback'
+                ? '🎙️ Browser Web Speech Fallback (Zero Network Dependency)'
+                : (gnaniStatus?.available 
+                    ? '🟢 Live Gnani Timbre Voice Engine (Active Server Proxy)' 
+                    : (gnaniStatus?.status === 'UNCONFIGURED' 
+                        ? '🎙️ Gnani Voice: UNCONFIGURED (Sample / Web Speech Fallback)' 
+                        : '🎙️ Gnani Voice: OFFLINE (Browser Fallback Active)'))}
             </span>
           </div>
 
@@ -2218,8 +2220,8 @@ Format your response strictly as JSON with keys: "subjective", "objective", "ass
                           <span style={{ background: '#FEF3C7', color: '#92400E', padding: '1px 6px', borderRadius: '4px', fontWeight: 800, fontSize: '10px' }}>Hop 2</span>
                           <div>
                             <span style={{ color: '#081C24', fontWeight: 700 }}>Acoustic & Vitals Alignment: </span>
-                            <span style={{ color: '#78350F' }}>BP 138/88 mmHg • HR 88 bpm • Vesicular Breath Sounds</span>
-                            <span style={{ color: '#64748B' }}> (No acute stridor/rales detected)</span>
+                            <span style={{ color: '#78350F' }}>BP {currentEncounter.vitals?.bp || '140/90'} mmHg • HR {currentEncounter.vitals?.heartRate || '82 bpm'} • SpO2 {currentEncounter.vitals?.spo2 || '98%'}</span>
+                            <span style={{ color: '#64748B' }}> (Bilateral vesicular breath sounds aligned)</span>
                           </div>
                         </div>
 
@@ -2228,8 +2230,8 @@ Format your response strictly as JSON with keys: "subjective", "objective", "ass
                           <span style={{ background: '#DCFCE7', color: '#166534', padding: '1px 6px', borderRadius: '4px', fontWeight: 800, fontSize: '10px' }}>Hop 3</span>
                           <div>
                             <span style={{ color: '#081C24', fontWeight: 700 }}>Rule-Elimination Matrix: </span>
-                            <span style={{ color: '#166534', fontWeight: 750 }}>Ruled-In: Primary Palpitations (R00.2) + Stage-1 HTN (I10). </span>
-                            <span style={{ color: '#94A3B8' }}>Ruled-Out: STEMI / Unstable Angina (No ST elevation, normal troponin risk profile).</span>
+                            <span style={{ color: '#166534', fontWeight: 750 }}>Ruled-In: {currentEncounter.diagnosis || 'Palpitations & Hypertension Evaluation'}. </span>
+                            <span style={{ color: '#64748B' }}>Rule-Out Note: Evaluated on recorded symptoms and baseline vitals (No ECG / troponin lab telemetry provided in this OPD encounter).</span>
                           </div>
                         </div>
 
