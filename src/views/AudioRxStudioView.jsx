@@ -1164,11 +1164,11 @@ Patient: Narayana Rao | Age: 62y | Gender: Male | Lang: te-IN
                       style={{
                         display: 'inline-block',
                         marginRight: '6px',
-                        color: isCurrent ? '#00F5D4' : idx < karaokeActiveIndex ? '#FFFFFF' : '#698892',
+                        color: isCurrent ? '#34D399' : idx < karaokeActiveIndex ? '#FFFFFF' : '#698892',
                         fontWeight: isCurrent ? 850 : 600,
-                        transform: isCurrent ? 'scale(1.12)' : 'scale(1)',
+                        transform: isCurrent ? 'scale(1.08)' : 'scale(1)',
                         transition: 'all 140ms ease',
-                        textShadow: isCurrent ? '0 0 12px rgba(0, 245, 212, 0.8)' : 'none'
+                        textShadow: isCurrent ? '0 2px 8px rgba(52, 211, 153, 0.35)' : 'none'
                       }}
                     >
                       {token.text}

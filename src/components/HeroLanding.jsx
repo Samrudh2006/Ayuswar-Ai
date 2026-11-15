@@ -2421,15 +2421,15 @@ export default function HeroLanding({
                     {/* Channel 1: Doctor */}
                     <div>
                       <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', marginBottom: '6px', fontSize: '11px' }}>
-                        <span style={{ color: '#00F5D4', fontWeight: 800, display: 'flex', alignItems: 'center', gap: '6px' }}>
-                          <span style={{ width: '8px', height: '8px', borderRadius: '50%', background: '#00F5D4', boxShadow: '0 0 8px #00F5D4' }} />
+                        <span style={{ color: '#38BDF8', fontWeight: 800, display: 'flex', alignItems: 'center', gap: '6px' }}>
+                          <span style={{ width: '8px', height: '8px', borderRadius: '50%', background: '#38BDF8' }} />
                           CHANNEL 1: ATTENDING PHYSICIAN (DR. PRIYA)
                         </span>
                         <span style={{ color: '#94A3B8', fontFamily: 'monospace' }}>RMS: 72% • Active Turn</span>
                       </div>
                       <div style={{ height: '32px', background: 'rgba(15, 76, 92, 0.4)', borderRadius: '8px', display: 'flex', alignItems: 'center', gap: '3px', padding: '0 8px', overflow: 'hidden' }}>
                         {[22, 45, 60, 85, 92, 70, 50, 65, 88, 95, 80, 55, 40, 60, 75, 90, 85, 60, 45, 30, 20, 15, 12, 10, 8, 8, 8, 8].map((h, i) => (
-                          <div key={i} style={{ flex: 1, height: `${h}%`, background: 'linear-gradient(180deg, #00F5D4 0%, #0F4C5C 100%)', borderRadius: '2px', opacity: 0.9 }} />
+                          <div key={i} style={{ flex: 1, height: `${h}%`, background: 'linear-gradient(180deg, #38BDF8 0%, #0F4C5C 100%)', borderRadius: '2px', opacity: 0.9 }} />
                         ))}
                       </div>
                     </div>
@@ -2438,7 +2438,7 @@ export default function HeroLanding({
                     <div>
                       <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', marginBottom: '6px', fontSize: '11px' }}>
                         <span style={{ color: '#34D399', fontWeight: 800, display: 'flex', alignItems: 'center', gap: '6px' }}>
-                          <span style={{ width: '8px', height: '8px', borderRadius: '50%', background: '#34D399', boxShadow: '0 0 8px #34D399' }} />
+                          <span style={{ width: '8px', height: '8px', borderRadius: '50%', background: '#34D399' }} />
                           CHANNEL 2: PATIENT VERNACULAR (NARAYANA RAO)
                         </span>
                         <span style={{ color: '#94A3B8', fontFamily: 'monospace' }}>RMS: 28% • Indic Phonemes</span>

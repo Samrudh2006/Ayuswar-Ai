@@ -39,11 +39,11 @@ function AyuSwarClinicalLogo({ size = 42 }) {
           <stop offset="100%" stopColor="#006666" />
         </linearGradient>
       </defs>
-      <circle cx="32" cy="32" r="30" fill="url(#asEmblemGrad)" stroke="#00F5D4" strokeWidth="2.5" />
-      <circle cx="32" cy="32" r="26" fill="none" stroke="rgba(0, 245, 212, 0.4)" strokeDasharray="3 2" />
+      <circle cx="32" cy="32" r="30" fill="url(#asEmblemGrad)" stroke="#10B981" strokeWidth="2.5" />
+      <circle cx="32" cy="32" r="26" fill="none" stroke="rgba(16, 185, 129, 0.4)" strokeDasharray="3 2" />
       <path d="M12 32 L20 32 L24 20 L28 44 L32 16 L36 48 L40 24 L44 32 L52 32" stroke="#FFFFFF" strokeWidth="2.5" strokeLinecap="round" strokeLinejoin="round" />
-      <circle cx="32" cy="13" r="2.5" fill="#00F5D4" />
-      <circle cx="32" cy="51" r="2.5" fill="#00F5D4" />
+      <circle cx="32" cy="13" r="2.5" fill="#10B981" />
+      <circle cx="32" cy="51" r="2.5" fill="#10B981" />
     </svg>
   );
 }
@@ -104,15 +104,15 @@ function PitchMovementTrajectory({ pitchTrack, durationSec, meanF0 }) {
     <div style={{ background: '#061626', borderRadius: '12px', padding: '14px 16px', border: '1px solid #1E293B', color: '#F8FAFC' }}>
       <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', marginBottom: '8px', flexWrap: 'wrap', gap: 6 }}>
         <div style={{ display: 'flex', alignItems: 'center', gap: 8 }}>
-          <span style={{ fontSize: '12px', fontWeight: 800, color: '#00F5D4', letterSpacing: '0.04em' }}>
+          <span style={{ fontSize: '12px', fontWeight: 800, color: '#10B981', letterSpacing: '0.04em' }}>
             VOICE PITCH MOVEMENT TRAJECTORY (F0 CONTOUR)
           </span>
-          <span style={{ fontSize: '10px', background: 'rgba(0, 245, 212, 0.15)', color: '#00F5D4', padding: '1px 6px', borderRadius: 4, fontWeight: 700, border: '1px solid rgba(0, 245, 212, 0.3)' }}>
+          <span style={{ fontSize: '10px', background: 'rgba(16, 185, 129, 0.15)', color: '#10B981', padding: '1px 6px', borderRadius: 4, fontWeight: 700, border: '1px solid rgba(16, 185, 129, 0.3)' }}>
             48 kHz YIN
           </span>
         </div>
         <div style={{ fontSize: '11px', color: '#94A3B8', fontFamily: 'monospace' }}>
-          Min: <strong style={{ color: '#F8FAFC' }}>{minF0} Hz</strong> • Max: <strong style={{ color: '#F8FAFC' }}>{maxF0} Hz</strong> • Mean: <strong style={{ color: '#00F5D4' }}>{meanF0} Hz</strong>
+          Min: <strong style={{ color: '#F8FAFC' }}>{minF0} Hz</strong> • Max: <strong style={{ color: '#F8FAFC' }}>{maxF0} Hz</strong> • Mean: <strong style={{ color: '#10B981' }}>{meanF0} Hz</strong>
         </div>
       </div>
 
@@ -120,7 +120,7 @@ function PitchMovementTrajectory({ pitchTrack, durationSec, meanF0 }) {
         <svg viewBox={`0 0 ${svgW} ${svgH}`} style={{ width: '100%', height: 'auto', display: 'block' }}>
           <defs>
             <linearGradient id="pitchAreaGrad" x1="0" y1="0" x2="0" y2="1">
-              <stop offset="0%" stopColor="#00F5D4" stopOpacity="0.4" />
+              <stop offset="0%" stopColor="#10B981" stopOpacity="0.4" />
               <stop offset="100%" stopColor="#0F4C5C" stopOpacity="0.02" />
             </linearGradient>
           </defs>
@@ -155,7 +155,7 @@ function PitchMovementTrajectory({ pitchTrack, durationSec, meanF0 }) {
           <path d={areaD} fill="url(#pitchAreaGrad)" />
 
           {/* Trajectory Polyline */}
-          <polyline fill="none" stroke="#00F5D4" strokeWidth="2.6" strokeLinecap="round" strokeLinejoin="round" points={points} />
+          <polyline fill="none" stroke="#10B981" strokeWidth="2.6" strokeLinecap="round" strokeLinejoin="round" points={points} />
 
           {/* Time axis ticks */}
           {[0, tMax * 0.25, tMax * 0.5, tMax * 0.75, tMax].map((t) => (
@@ -856,11 +856,11 @@ export default function AcousticBiomarkerLabView() {
   <div class="header">
     <div class="brand-wrap">
       <svg width="44" height="44" viewBox="0 0 64 64" fill="none">
-        <circle cx="32" cy="32" r="30" fill="#0F4C5C" stroke="#00F5D4" stroke-width="2.5" />
-        <circle cx="32" cy="32" r="26" fill="none" stroke="rgba(0, 245, 212, 0.4)" stroke-dasharray="3 2" />
+        <circle cx="32" cy="32" r="30" fill="#0F4C5C" stroke="#10B981" stroke-width="2.5" />
+        <circle cx="32" cy="32" r="26" fill="none" stroke="rgba(16, 185, 129, 0.4)" stroke-dasharray="3 2" />
         <path d="M12 32 L20 32 L24 20 L28 44 L32 16 L36 48 L40 24 L44 32 L52 32" stroke="#FFFFFF" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" />
-        <circle cx="32" cy="13" r="2.5" fill="#00F5D4" />
-        <circle cx="32" cy="51" r="2.5" fill="#00F5D4" />
+        <circle cx="32" cy="13" r="2.5" fill="#10B981" />
+        <circle cx="32" cy="51" r="2.5" fill="#10B981" />
       </svg>
       <div>
         <div class="brand">AYUSWAR AI CLINICAL VOICE OS</div>
@@ -1212,7 +1212,7 @@ export default function AcousticBiomarkerLabView() {
         [0.15, 0.32, 0.5, 0.68, 0.85].forEach((ratio, idx) => {
           ctx.beginPath();
           ctx.setLineDash(idx === 2 ? [4, 4] : [2, 6]);
-          ctx.strokeStyle = idx === 2 ? 'rgba(0, 245, 212, 0.25)' : 'rgba(255, 255, 255, 0.06)';
+          ctx.strokeStyle = idx === 2 ? 'rgba(16, 185, 129, 0.25)' : 'rgba(255, 255, 255, 0.06)';
           ctx.moveTo(0, canvas.height * ratio);
           ctx.lineTo(canvas.width, canvas.height * ratio);
           ctx.stroke();
@@ -1237,8 +1237,8 @@ export default function AcousticBiomarkerLabView() {
 
         // High-Precision Cyan Phosphor Trace
         ctx.lineWidth = 2.2;
-        ctx.strokeStyle = '#00F5D4';
-        ctx.shadowColor = '#00F5D4';
+        ctx.strokeStyle = '#10B981';
+        ctx.shadowColor = '#10B981';
         ctx.shadowBlur = 8;
         ctx.beginPath();
 
@@ -1262,7 +1262,7 @@ export default function AcousticBiomarkerLabView() {
         ctx.shadowBlur = 0;
 
         // Calibrated HUD Telemetry
-        ctx.fillStyle = '#00F5D4';
+        ctx.fillStyle = '#10B981';
         ctx.font = '9.5px monospace';
         ctx.fillText(`OSCILLOGRAM (48kHz) • PEAK: ±${peakAmp.toFixed(2)} FS`, 12, 18);
       } else {
@@ -1316,7 +1316,7 @@ export default function AcousticBiomarkerLabView() {
           } else {
             grad.addColorStop(0, '#042F2E');
             grad.addColorStop(0.4, '#0F4C5C');
-            grad.addColorStop(0.8, '#00F5D4');
+            grad.addColorStop(0.8, '#10B981');
             grad.addColorStop(1, '#D4AF37');
           }
 
@@ -1329,7 +1329,7 @@ export default function AcousticBiomarkerLabView() {
 
         ctx.lineTo(canvas.width, canvas.height);
         ctx.closePath();
-        ctx.fillStyle = 'rgba(0, 245, 212, 0.04)';
+        ctx.fillStyle = 'rgba(16, 185, 129, 0.04)';
         ctx.fill();
 
         // Clinical Frequency Calibration Grid
@@ -1559,12 +1559,12 @@ export default function AcousticBiomarkerLabView() {
               backdropFilter: 'blur(4px)',
               padding: '4px 10px',
               borderRadius: '6px',
-              border: '1px solid rgba(0, 245, 212, 0.25)',
+              border: '1px solid rgba(16, 185, 129, 0.25)',
               display: 'flex',
               alignItems: 'center',
               gap: '6px'
             }}>
-              <span style={{ fontSize: '10px', color: '#00F5D4', fontFamily: 'monospace', fontWeight: 700 }}>
+              <span style={{ fontSize: '10px', color: '#10B981', fontFamily: 'monospace', fontWeight: 700 }}>
                 {visualizerMode === 'oscilloscope'
                   ? '⏱️ 46.4ms Frame Oscillogram • Zero-Crossing Calibrated (48 kHz)'
                   : '📊 2048-pt FFT Spectrum • Formant Resonances (F0, F1, F2) & Wheeze Band'}
@@ -1576,10 +1576,10 @@ export default function AcousticBiomarkerLabView() {
           <div style={{ background: '#091E26', padding: '12px 14px', borderRadius: '10px', display: 'flex', flexDirection: 'column', gap: '8px', border: '1px solid #1E293B' }}>
             <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', fontSize: '11px', color: '#94A3B8' }}>
               <span style={{ display: 'flex', alignItems: 'center', gap: 6 }}>
-                <span style={{ width: 8, height: 8, borderRadius: '50%', background: vuLevel > 10 ? '#00F5D4' : '#486770' }} />
+                <span style={{ width: 8, height: 8, borderRadius: '50%', background: vuLevel > 10 ? '#10B981' : '#486770' }} />
                 <span style={{ fontWeight: 700, color: '#D0DFE2' }}>Signal Input Level (VU / RMS):</span>
               </span>
-              <span style={{ fontFamily: 'monospace', color: vuLevel > 60 ? '#F59E0B' : '#00F5D4', fontWeight: 800 }}>
+              <span style={{ fontFamily: 'monospace', color: vuLevel > 60 ? '#F59E0B' : '#10B981', fontWeight: 800 }}>
                 {vuLevel > 0 ? `${vuLevel}% (${-(60 - Math.round(vuLevel * 0.55))} dBFS)` : 'Idle (-60 dBFS Gate)'}
               </span>
             </div>
@@ -1587,7 +1587,7 @@ export default function AcousticBiomarkerLabView() {
               <div style={{
                 width: `${vuLevel}%`,
                 height: '100%',
-                background: vuLevel > 75 ? 'linear-gradient(90deg, #F59E0B, #EF4444)' : 'linear-gradient(90deg, #0F4C5C, #00F5D4)',
+                background: vuLevel > 75 ? 'linear-gradient(90deg, #F59E0B, #EF4444)' : 'linear-gradient(90deg, #0F4C5C, #10B981)',
                 borderRadius: 3,
                 transition: 'width 0.08s ease'
               }} />
@@ -1995,7 +1995,7 @@ export default function AcousticBiomarkerLabView() {
                   position: 'absolute',
                   inset: 0,
                   borderRadius: '50%',
-                  border: '3px solid #00F5D4',
+                  border: '3px solid #10B981',
                   opacity: 0.35,
                   animation: 'ayuswar-spin 1.4s linear infinite'
                 }} />
@@ -2007,7 +2007,7 @@ export default function AcousticBiomarkerLabView() {
                   display: 'flex',
                   alignItems: 'center',
                   justifyContent: 'center',
-                  color: '#00F5D4'
+                  color: '#10B981'
                 }}>
                   <Activity size={28} />
                 </div>
@@ -2023,7 +2023,7 @@ export default function AcousticBiomarkerLabView() {
                   <div style={{
                     width: `${analyzingProgress}%`,
                     height: '100%',
-                    background: 'linear-gradient(90deg, #0F4C5C 0%, #00F5D4 100%)',
+                    background: 'linear-gradient(90deg, #0F4C5C 0%, #10B981 100%)',
                     borderRadius: '4px',
                     transition: 'width 0.35s ease'
                   }} />
@@ -2149,7 +2149,7 @@ export default function AcousticBiomarkerLabView() {
                         <span style={{
                           fontSize: '10px',
                           fontWeight: 800,
-                          background: '#00F5D4',
+                          background: '#10B981',
                           color: '#081C24',
                           padding: '2px 8px',
                           borderRadius: 4,
@@ -2176,8 +2176,8 @@ export default function AcousticBiomarkerLabView() {
                       style={{
                         padding: '8px 16px',
                         borderRadius: 8,
-                        border: '1.5px solid #00F5D4',
-                        background: '#00F5D4',
+                        border: '1.5px solid #10B981',
+                        background: '#10B981',
                         color: '#081C24',
                         fontSize: '12px',
                         fontWeight: 850,
@@ -2185,7 +2185,7 @@ export default function AcousticBiomarkerLabView() {
                         display: 'flex',
                         alignItems: 'center',
                         gap: 6,
-                        boxShadow: '0 2px 10px rgba(0, 245, 212, 0.3)'
+                        boxShadow: '0 2px 10px rgba(16, 185, 129, 0.3)'
                       }}
                       title="Generate and print standardized clinical PDF report"
                     >
@@ -2498,7 +2498,7 @@ export default function AcousticBiomarkerLabView() {
                           <div style={{
                             width: `${match.similarityScore}%`,
                             height: '100%',
-                            background: idx === 0 ? 'linear-gradient(90deg, #0F4C5C 0%, #00F5D4 100%)' : '#94A3B8',
+                            background: idx === 0 ? 'linear-gradient(90deg, #0F4C5C 0%, #10B981 100%)' : '#94A3B8',
                             borderRadius: '4px',
                             transition: 'width 0.4s ease'
                           }} />

@@ -1542,7 +1542,7 @@ export default function FloatingAssistant({
 
               <div style={{
                 background: selectedProvider === 'gnani_evon_30b' ? '#F0FDFA' : (selectedProvider === 'local_offline' ? '#ECFDF5' : '#F0F9FF'),
-                border: selectedProvider === 'gnani_evon_30b' ? '1.5px solid #00F5D4' : (selectedProvider === 'local_offline' ? '1px solid #A7F3D0' : '1px solid #BAE6FD'),
+                border: selectedProvider === 'gnani_evon_30b' ? '1.5px solid #0D9488' : (selectedProvider === 'local_offline' ? '1px solid #A7F3D0' : '1px solid #BAE6FD'),
                 borderRadius: '10px',
                 padding: '10px 14px',
                 fontSize: '12px',

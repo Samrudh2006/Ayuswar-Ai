@@ -783,8 +783,8 @@ Format strictly as JSON with keys "spokenNote" and "whatsappSummary".`;
                     boxShadow: '0 2px 8px rgba(0, 0, 0, 0.16)'
                   }}
                 >
-                  <Sparkles size={14} color="#00F5D4" />
-                  <span>{isGeneratingGroqRx ? 'Summarizing with Groq LLM...' : '⚡ AI Check & Summarize Voice Note with Groq'}</span>
+                  <FileText size={14} color="#34D399" />
+                  <span>{isGeneratingGroqRx ? 'Extracting Clinical Summary...' : 'Synthesize Voice Note into Clinical Summary'}</span>
                 </button>
               </div>
 

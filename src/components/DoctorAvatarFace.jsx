@@ -90,7 +90,7 @@ export default function DoctorAvatarFace({
     };
   }, [isSpeaking]);
 
-  const themeAccent = isEmergency ? '#EF4444' : '#00F5D4';
+  const themeAccent = isEmergency ? '#EF4444' : '#10B981';
 
   // Determine active frame for the 4-frame system
   const activeFrame = blinkState
@@ -192,7 +192,7 @@ export default function DoctorAvatarFace({
             pointerEvents: 'none',
             boxShadow: isEmergency 
               ? 'inset 0 0 35px rgba(220, 38, 38, 0.35)' 
-              : 'inset 0 0 35px rgba(0, 245, 212, 0.25)',
+              : 'inset 0 0 35px rgba(16, 185, 129, 0.20)',
             zIndex: 4,
             animation: 'liveGlowPulse 1.2s infinite ease-in-out'
           }} />
@@ -200,18 +200,8 @@ export default function DoctorAvatarFace({
       </div>
 
       {/* =========================================================================
-          REAL VIDEO TELEPRESENCE FX OVERLAYS (CAMERA LENS, SCANLINES, GRAIN)
+          AUTHENTIC HD TELEPRESENCE OVERLAYS
           ========================================================================= */}
-      {/* 1. Subtle Horizontal TV/WebRTC Scanlines */}
-      <div style={{
-        position: 'absolute',
-        inset: 0,
-        pointerEvents: 'none',
-        backgroundImage: 'linear-gradient(rgba(18, 16, 16, 0) 50%, rgba(0, 0, 0, 0.16) 50%)',
-        backgroundSize: '100% 3px',
-        opacity: 0.3,
-        zIndex: 8
-      }} />
 
       {/* 2. Soft Tele-Clinic Vignette Edge Lighting */}
       <div style={{

@@ -1,29 +1,28 @@
 import React, { useState, useEffect, useRef, useMemo } from 'react';
-import { 
-  X, 
-  Mic, 
-  MicOff, 
-  Play, 
-  Pause, 
-  CheckCircle2, 
-  Sparkles, 
-  Volume2, 
-  ShieldCheck, 
-  Activity, 
-  Pill, 
-  FileText, 
-  Send, 
-  RotateCcw, 
-  Cpu, 
-  Heart, 
+import {
+  X,
+  Mic,
+  MicOff,
+  Play,
+  Pause,
+  CheckCircle2,
+  Sparkles,
+  Volume2,
+  ShieldCheck,
+  Activity,
+  Pill,
+  FileText,
+  Send,
+  RotateCcw,
+  Cpu,
+  Heart,
   AlertTriangle,
   Smartphone,
   ExternalLink,
   Download,
   Layers,
   Globe,
-  ArrowRight,
-  Edit3
+  ArrowRight
 } from 'lucide-react';
 import WhatsAppAudioRxModal from './WhatsAppAudioRxModal';
 import { CLINICAL_ENCOUNTERS } from '../data/clinicalEncounters';
@@ -32,7 +31,6 @@ import { reasonClinicalNoteWithEvon, EVON_MODEL_METADATA } from '../services/gna
 import { speechService } from '../services/indicSpeechService';
 import { resolveIndicVernacular } from '../data/indicVernacularOntology';
 import EvonStatusChip from './EvonStatusChip';
-import { clinicalOfflineStorage } from '../services/clinicalOfflineStorage';
 
 /**
  * LiveScribeSessionModal Component
@@ -81,10 +79,6 @@ export default function LiveScribeSessionModal({
   const [hasGnaniSttTranscribed, setHasGnaniSttTranscribed] = useState(false);
   const [isTranscribingChunk, setIsTranscribingChunk] = useState(false);
   const [lastSttError, setLastSttError] = useState(null);
-  const [editingDialogueIndex, setEditingDialogueIndex] = useState(-1);
-  const [editingDialogueText, setEditingDialogueText] = useState('');
-  const sessionGenerationRef = useRef(0);
-  const abortControllerRef = useRef(null);
 
   const dialogueIntervalRef = useRef(null);
   const micIntervalRef = useRef(null);
@@ -93,30 +87,6 @@ export default function LiveScribeSessionModal({
   const audioStreamRef = useRef(null);
   const chunkIntervalRef = useRef(null);
   const recordedChunksRef = useRef([]);
-
-  // Clean session isolation on patient switch or modal open
-  useEffect(() => {
-    sessionGenerationRef.current++;
-    if (abortControllerRef.current) {
-      try { abortControllerRef.current.abort(); } catch {}
-      abortControllerRef.current = null;
-    }
-    setDialogueList([]);
-    setLiveTranscriptInterim('');
-    setCurrentStep(0);
-    setIsRecording(false);
-    setIsRxSigned(false);
-    setShowWhatsAppModal(false);
-    setEvonReasoning(null);
-    setIsReasoningWithEvon(false);
-    setShowEvonDrawer(false);
-    setHasGnaniSttTranscribed(false);
-    setIsTranscribingChunk(false);
-    setLastSttError(null);
-    setEditingDialogueIndex(-1);
-    setEditingDialogueText('');
-    speechService.stopSpeaking();
-  }, [isOpen, safePatient?.id]);
 
   // Check Gnani operational status on mount
   useEffect(() => {
@@ -246,19 +216,8 @@ export default function LiveScribeSessionModal({
     setIsTranscribingChunk(true);
     setLastSttError(null);
     const targetLang = encFromList?.langCode || (safePatient?.language?.toLowerCase().includes('hindi') ? 'hi-IN' : 'te-IN');
-    const thisGen = sessionGenerationRef.current;
-    
-    if (abortControllerRef.current) {
-      try { abortControllerRef.current.abort(); } catch {}
-    }
-    abortControllerRef.current = new AbortController();
-
     try {
-      const res = await speechService.transcribeAudioWithGnani(blob, targetLang, {
-        signal: abortControllerRef.current.signal,
-        timeoutMs: 8000
-      });
-      if (sessionGenerationRef.current !== thisGen) return;
+      const res = await speechService.transcribeAudioWithGnani(blob, targetLang);
       if (res && res.transcript && res.transcript.trim()) {
         setHasGnaniSttTranscribed(true);
         setDialogueList(prev => [...prev, {
@@ -267,17 +226,14 @@ export default function LiveScribeSessionModal({
           text: res.transcript.trim(),
           isGnaniLive: true
         }]);
-      } else if (res?.fallbackRequired && !res?.aborted) {
+      } else if (res?.fallbackRequired) {
         // Gnani unavailable or key unset, keep fallback active
       }
     } catch (err) {
-      if (sessionGenerationRef.current !== thisGen) return;
       console.warn('Gnani STT chunk error:', err);
-      setLastSttError(err.message || 'STT transcription request timed out or was interrupted.');
+      setLastSttError(err.message);
     } finally {
-      if (sessionGenerationRef.current === thisGen) {
-        setIsTranscribingChunk(false);
-      }
+      setIsTranscribingChunk(false);
     }
   };
 
@@ -297,17 +253,17 @@ export default function LiveScribeSessionModal({
         chunkIntervalRef.current = null;
       }
       if (mediaRecorderRef.current && mediaRecorderRef.current.state !== 'inactive') {
-        try { mediaRecorderRef.current.stop(); } catch(e){}
+        try { mediaRecorderRef.current.stop(); } catch (e) { }
       }
       if (audioStreamRef.current) {
-        audioStreamRef.current.getTracks().forEach(t => { try { t.stop(); t.enabled = false; } catch {} });
+        audioStreamRef.current.getTracks().forEach(t => { try { t.stop(); t.enabled = false; } catch { } });
         audioStreamRef.current = null;
       }
       if (speechRecognizerRef.current) {
         speechRecognizerRef.current.onresult = null;
         speechRecognizerRef.current.onerror = null;
         speechRecognizerRef.current.onend = null;
-        try { speechRecognizerRef.current.abort(); } catch(e){}
+        try { speechRecognizerRef.current.abort(); } catch (e) { }
         speechRecognizerRef.current = null;
       }
       return;
@@ -407,17 +363,17 @@ export default function LiveScribeSessionModal({
         chunkIntervalRef.current = null;
       }
       if (mediaRecorderRef.current && mediaRecorderRef.current.state !== 'inactive') {
-        try { mediaRecorderRef.current.stop(); } catch(e){}
+        try { mediaRecorderRef.current.stop(); } catch (e) { }
       }
       if (audioStreamRef.current) {
-        audioStreamRef.current.getTracks().forEach(t => { try { t.stop(); t.enabled = false; } catch {} });
+        audioStreamRef.current.getTracks().forEach(t => { try { t.stop(); t.enabled = false; } catch { } });
         audioStreamRef.current = null;
       }
       if (speechRecognizerRef.current) {
         speechRecognizerRef.current.onresult = null;
         speechRecognizerRef.current.onerror = null;
         speechRecognizerRef.current.onend = null;
-        try { speechRecognizerRef.current.abort(); } catch(e){}
+        try { speechRecognizerRef.current.abort(); } catch (e) { }
         speechRecognizerRef.current = null;
       }
     };
@@ -455,69 +411,33 @@ export default function LiveScribeSessionModal({
 
   const handleRunEvonReasoning = async () => {
     setIsReasoningWithEvon(true);
-    const thisGen = sessionGenerationRef.current;
-    const transcriptText = dialogueList.map(d => `${d.speaker}: ${d.text}`).join('\n') || 
+    const transcriptText = dialogueList.map(d => `${d.speaker}: ${d.text}`).join('\n') ||
       'నమస్కారం డాక్టర్, 4 రోజుల నుంచి ఛాతీలో బరువుగా ఉంది, మెట్లు ఎక్కితే ఆయాసం వస్తోంది.';
     try {
       const res = await reasonClinicalNoteWithEvon(transcriptText, patientData);
-      if (sessionGenerationRef.current !== thisGen) return;
       setEvonReasoning(res);
       setShowEvonDrawer(true);
     } catch (err) {
-      if (sessionGenerationRef.current !== thisGen) return;
       console.warn('Evon reasoning error:', err);
     } finally {
-      if (sessionGenerationRef.current === thisGen) {
-        setIsReasoningWithEvon(false);
-      }
+      setIsReasoningWithEvon(false);
     }
   };
 
-  const handleSignPrescription = async () => {
+  const handleSignPrescription = () => {
     setIsSynthesizingRx(true);
-    const encounterRecord = {
-      id: safePatient?.id || `ENC-${Date.now()}`,
-      patientName: safePatient?.name || 'Patient',
-      age: safePatient?.age,
-      gender: safePatient?.gender,
-      dialogueList: [...dialogueList],
-      vitals: encounterData?.vitals || {},
-      prescriptions: encounterData?.prescriptions || [],
-      biomarkers: encounterData?.biomarkers || {},
-      notes: dialogueList.map(d => `${d.speaker}: ${d.text}`).join('\n'),
-      evonReasoning: evonReasoning || null,
-      signedAt: new Date().toISOString(),
-      timestamp: Date.now()
-    };
-    try {
-      await clinicalOfflineStorage.saveEncounter(encounterRecord);
-    } catch (e) {
-      console.warn('Failed to save encounter to offline storage:', e);
-    }
     setTimeout(() => {
       setIsSynthesizingRx(false);
       setIsRxSigned(true);
       setShowWhatsAppModal(true);
-      if (onCompleteEncounter) onCompleteEncounter(safePatient, encounterRecord);
+      if (onCompleteEncounter) onCompleteEncounter(safePatient);
     }, 1200);
   };
-
-  // Close on Escape key
-  useEffect(() => {
-    if (!isOpen) return;
-    const handleKeyDown = (e) => {
-      if (e.key === 'Escape' && onClose) {
-        onClose();
-      }
-    };
-    window.addEventListener('keydown', handleKeyDown);
-    return () => window.removeEventListener('keydown', handleKeyDown);
-  }, [isOpen, onClose]);
 
   if (!isOpen) return null;
 
   return (
-    <div role="region" aria-label="Live Scribe Studio Overlay" style={{
+    <div style={{
       position: 'fixed',
       top: 0,
       left: 0,
@@ -532,7 +452,7 @@ export default function LiveScribeSessionModal({
       padding: '20px',
       animation: 'fadeIn 0.2s ease-out'
     }}>
-      <div role="dialog" aria-modal="true" aria-labelledby="livescribe-modal-title" style={{
+      <div style={{
         background: '#ffffff',
         width: '100%',
         maxWidth: '1200px',
@@ -570,7 +490,7 @@ export default function LiveScribeSessionModal({
 
             <div>
               <div style={{ display: 'flex', alignItems: 'center', gap: '10px' }}>
-                <h2 id="livescribe-modal-title" style={{ fontSize: '18px', fontWeight: 800, margin: 0, letterSpacing: '-0.3px', fontFamily: 'var(--font-main)' }}>
+                <h2 style={{ fontSize: '18px', fontWeight: 800, margin: 0, letterSpacing: '-0.3px', fontFamily: 'var(--font-main)' }}>
                   Live Ambient Voice Scribe Studio
                 </h2>
                 <span style={{
@@ -595,7 +515,7 @@ export default function LiveScribeSessionModal({
             {/* Physical Mic vs Simulated Stream Toggle */}
             <div style={{ display: 'flex', background: 'rgba(0,0,0,0.25)', padding: '3px', borderRadius: '10px', border: '1px solid rgba(255,255,255,0.15)' }}>
               <button
-                aria-label="Simulated ambient audio stream" onClick={() => setMicMode('ambient_sim')}
+                onClick={() => setMicMode('ambient_sim')}
                 style={{
                   padding: '5px 12px',
                   borderRadius: '7px',
@@ -611,7 +531,7 @@ export default function LiveScribeSessionModal({
               </button>
 
               <button
-                aria-label="Physical live microphone" onClick={() => setMicMode('physical_mic')}
+                onClick={() => setMicMode('physical_mic')}
                 style={{
                   padding: '5px 12px',
                   borderRadius: '7px',
@@ -642,13 +562,13 @@ export default function LiveScribeSessionModal({
                   gap: '6px',
                   padding: '7px 14px',
                   borderRadius: '10px',
-                  background: 'linear-gradient(135deg, #091E26 0%, #1E293B 100%)',
-                  border: '1px solid #00F5D4',
-                  color: '#00F5D4',
+                  background: '#0F172A',
+                  border: '1px solid #10B981',
+                  color: '#34D399',
                   fontSize: '11.5px',
                   fontWeight: 800,
                   cursor: 'pointer',
-                  boxShadow: '0 0 12px rgba(0,245,212,0.25)'
+                  boxShadow: '0 2px 4px rgba(0, 0, 0, 0.2)'
                 }}
                 title="Run Gnani Evon 30B Sovereign Indic Clinical SOAP reasoning via secure server route"
               >
@@ -659,7 +579,7 @@ export default function LiveScribeSessionModal({
             </div>
 
             <button
-              aria-label={isRecording ? "Pause ambient recording" : "Resume ambient recording"} onClick={() => setIsRecording(!isRecording)}
+              onClick={() => setIsRecording(!isRecording)}
               style={{
                 display: 'flex',
                 alignItems: 'center',
@@ -709,7 +629,6 @@ export default function LiveScribeSessionModal({
 
             <button
               onClick={onClose}
-              aria-label="Close Live Scribe Studio"
               style={{
                 width: '36px',
                 height: '36px',
@@ -802,7 +721,7 @@ export default function LiveScribeSessionModal({
           overflowY: 'auto',
           background: '#FAF8F5'
         }}>
-          
+
           {/* COLUMN 1: Ambient Multi-Speaker Dialogue Stream */}
           <div style={{ padding: '20px', borderRight: '1px solid #D0DFE2', display: 'flex', flexDirection: 'column', gap: '14px' }}>
             <div style={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between', flexWrap: 'wrap', gap: '8px' }}>
@@ -943,9 +862,9 @@ export default function LiveScribeSessionModal({
                   </h3>
                   <p style={{ fontSize: '12px', color: '#698892', maxWidth: '320px', margin: 0, lineHeight: 1.5 }}>
                     {micMode === 'physical_mic'
-                      ? (isRecording 
-                          ? '🎙️ Listening to your microphone... Speak clearly and live doctor-patient turns will appear here in real-time!'
-                          : 'Microphone is ready. Click "Resume" or "Start Recording" and speak into your laptop mic.')
+                      ? (isRecording
+                        ? '🎙️ Listening to your microphone... Speak clearly and live doctor-patient turns will appear here in real-time!'
+                        : 'Microphone is ready. Click "Resume" or "Start Recording" and speak into your laptop mic.')
                       : 'Click "Start Recording" to stream the simulated encounter, or switch to "🎙️ Live Laptop Mic" above to speak live.'}
                   </p>
                   <div style={{ display: 'flex', gap: '8px', marginTop: '6px' }}>
@@ -1033,72 +952,9 @@ export default function LiveScribeSessionModal({
                       </div>
                       <span style={{ fontSize: '9.5px', opacity: 0.7 }}>00:0{idx * 4 + 2}</span>
                     </div>
-                    <div style={{ display: 'flex', alignItems: 'center', justifyContent: 'flex-end', marginTop: '-4px', marginBottom: '4px' }}>
-                      <button
-                        onClick={() => {
-                          setEditingDialogueIndex(idx);
-                          setEditingDialogueText(item.text);
-                        }}
-                        style={{
-                          background: 'transparent',
-                          border: 'none',
-                          color: isDoc ? '#94A3B8' : '#64748B',
-                          cursor: 'pointer',
-                          display: 'flex',
-                          alignItems: 'center',
-                          gap: '3px',
-                          fontSize: '10px',
-                          padding: '2px 4px',
-                          borderRadius: '4px'
-                        }}
-                        title="Edit clinical dialogue turn"
-                      >
-                        <Edit3 size={11} />
-                        <span>Edit</span>
-                      </button>
+                    <div style={{ fontSize: '13px', lineHeight: 1.5, fontWeight: 550 }}>
+                      {item.text}
                     </div>
-
-                    {editingDialogueIndex === idx ? (
-                      <div style={{ display: 'flex', flexDirection: 'column', gap: '6px', marginTop: '4px' }}>
-                        <textarea
-                          value={editingDialogueText}
-                          onChange={(e) => setEditingDialogueText(e.target.value)}
-                          style={{
-                            width: '100%',
-                            padding: '6px 8px',
-                            borderRadius: '6px',
-                            border: '1px solid #38BDF8',
-                            fontSize: '12.5px',
-                            background: isDoc ? '#0D1527' : '#FFFFFF',
-                            color: isDoc ? '#FFFFFF' : '#1E293B',
-                            fontFamily: 'inherit',
-                            resize: 'vertical',
-                            minHeight: '48px'
-                          }}
-                        />
-                        <div style={{ display: 'flex', gap: '6px', justifyContent: 'flex-end' }}>
-                          <button
-                            onClick={() => setEditingDialogueIndex(-1)}
-                            style={{ padding: '3px 8px', fontSize: '11px', borderRadius: '4px', border: '1px solid #64748B', background: 'transparent', color: isDoc ? '#94A3B8' : '#64748B', cursor: 'pointer' }}
-                          >
-                            Cancel
-                          </button>
-                          <button
-                            onClick={() => {
-                              setDialogueList(prev => prev.map((d, i) => i === idx ? { ...d, text: editingDialogueText.trim() } : d));
-                              setEditingDialogueIndex(-1);
-                            }}
-                            style={{ padding: '3px 10px', fontSize: '11px', borderRadius: '4px', border: 'none', background: '#10B981', color: '#FFFFFF', fontWeight: 700, cursor: 'pointer' }}
-                          >
-                            Save Edit
-                          </button>
-                        </div>
-                      </div>
-                    ) : (
-                      <div style={{ fontSize: '13px', lineHeight: 1.5, fontWeight: 550 }}>
-                        {item.text}
-                      </div>
-                    )}
                   </div>
                 );
               })}
@@ -1320,7 +1176,7 @@ export default function LiveScribeSessionModal({
                 <button
                   onClick={() => {
                     const bundle = generateAbdmFhirR4Bundle(
-                      patientData, 
+                      patientData,
                       { doctorName, hprId: 'DEMO-HPR-8921-9942', specialty: 'Pulmonology & Critical Care' },
                       encounterData.diagnosis,
                       encounterData.prescriptions
@@ -1379,9 +1235,9 @@ export default function LiveScribeSessionModal({
             maxWidth: '95vw',
             maxHeight: '90vh',
             background: '#091E26',
-            border: '1.5px solid #00F5D4',
+            border: '1px solid #334155',
             borderRadius: '20px',
-            boxShadow: '0 25px 60px rgba(0, 245, 212, 0.25)',
+            boxShadow: '0 25px 60px rgba(0, 0, 0, 0.45)',
             display: 'flex',
             flexDirection: 'column',
             overflow: 'hidden',
@@ -1401,7 +1257,7 @@ export default function LiveScribeSessionModal({
                   width: '32px',
                   height: '32px',
                   borderRadius: '8px',
-                  background: 'linear-gradient(135deg, #00F5D4 0%, #0F4C5C 100%)',
+                  background: 'linear-gradient(135deg, #10B981 0%, #065F46 100%)',
                   display: 'flex',
                   alignItems: 'center',
                   justifyContent: 'center',
@@ -1412,21 +1268,21 @@ export default function LiveScribeSessionModal({
                 <div>
                   <div style={{ fontSize: '14px', fontWeight: 800, color: '#FFFFFF', display: 'flex', alignItems: 'center', gap: '8px' }}>
                     <span>{evonReasoning.isEvonLive ? 'Gnani Evon (30B-A3B) Clinical Scribe' : '[FALLBACK] Clinical Encounter Template'}</span>
-                    <span style={{ 
-                      fontSize: '9.5px', 
-                      background: evonReasoning.isEvonLive ? 'rgba(16, 185, 129, 0.2)' : 'rgba(245, 158, 11, 0.2)', 
-                      color: evonReasoning.isEvonLive ? '#10B981' : '#FCD34D', 
-                      padding: '2px 8px', 
-                      borderRadius: '6px', 
-                      border: `1px solid ${evonReasoning.isEvonLive ? 'rgba(16, 185, 129, 0.4)' : 'rgba(245, 158, 11, 0.4)'}`, 
-                      fontWeight: 800 
+                    <span style={{
+                      fontSize: '9.5px',
+                      background: evonReasoning.isEvonLive ? 'rgba(16, 185, 129, 0.2)' : 'rgba(245, 158, 11, 0.2)',
+                      color: evonReasoning.isEvonLive ? '#10B981' : '#FCD34D',
+                      padding: '2px 8px',
+                      borderRadius: '6px',
+                      border: `1px solid ${evonReasoning.isEvonLive ? 'rgba(16, 185, 129, 0.4)' : 'rgba(245, 158, 11, 0.4)'}`,
+                      fontWeight: 800
                     }}>
                       {evonReasoning.isEvonLive ? 'LIVE GNANI EVON 30B' : 'Rule-based FALLBACK (Not Evon)'}
                     </span>
                   </div>
                   <div style={{ fontSize: '11px', color: '#94A3B8' }}>
-                    {evonReasoning.isEvonLive 
-                      ? 'Live Indic Clinical Reasoning (via /api/evon/chat)' 
+                    {evonReasoning.isEvonLive
+                      ? 'Live Indic Clinical Reasoning (via /api/evon/chat)'
                       : `Rule-based FALLBACK (Not Evon) — standard clinical encounter template (${evonReasoning.error || 'Evon offline'})`}
                   </div>
                 </div>
@@ -1477,7 +1333,7 @@ export default function LiveScribeSessionModal({
 
               {/* Structured SOAP Notes */}
               <div>
-                <div style={{ fontSize: '11px', fontWeight: 800, color: '#00F5D4', textTransform: 'uppercase', marginBottom: '6px', letterSpacing: '0.5px' }}>
+                <div style={{ fontSize: '11px', fontWeight: 800, color: '#34D399', textTransform: 'uppercase', marginBottom: '6px', letterSpacing: '0.5px' }}>
                   Extracted SOAP Note:
                 </div>
                 <div style={{

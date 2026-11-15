@@ -2196,7 +2196,7 @@ export default function DoctorPortal({
                       display: 'flex',
                       alignItems: 'center',
                       justifyContent: 'center',
-                      color: '#00F5D4',
+                      color: '#10B981',
                       flexShrink: 0
                     }}>
                       <Mic size={22} />
@@ -5472,15 +5472,15 @@ export default function DoctorPortal({
                 <div>
                   <div style={{ display: 'flex', alignItems: 'center', gap: '8px', marginBottom: '8px', flexWrap: 'wrap' }}>
                     <span style={{ 
-                      background: 'rgba(0, 245, 212, 0.15)', 
+                      background: 'rgba(16, 185, 129, 0.15)', 
                       padding: '4px 12px', 
                       borderRadius: '20px', 
                       fontSize: '11px', 
                       fontWeight: 800, 
                       letterSpacing: '0.5px',
                       textTransform: 'uppercase',
-                      color: '#00F5D4',
-                      border: '1px solid rgba(0, 245, 212, 0.35)' 
+                      color: '#10B981',
+                      border: '1px solid rgba(16, 185, 129, 0.35)' 
                     }}>
                       ABDM Healthcare Professional Registry (HPR)
                     </span>

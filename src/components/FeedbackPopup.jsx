@@ -297,13 +297,14 @@ export default function FeedbackPopup({ customThresholdSeconds }) {
         {!isSubmitted ? (
           /* Form State */
           <div className="ayuswar-feedback-body">
-            {/* 3. popup-header.png, ~90px wide, centered */}
+            {/* Official AyuSwar Clinical Emblem */}
             <img
-              src="/illustrations/popup-header.png"
-              alt="AyuSwar Deepam Heartbeat Emblem"
+              src="/assets/ayuswar_emblem_mark.png"
+              alt="AyuSwar Official Emblem"
               className="ayuswar-feedback-header-img"
-              width="86"
-              height="58"
+              width="64"
+              height="64"
+              style={{ width: '64px', height: '64px', objectFit: 'contain' }}
             />
 
             {/* 4. Title */}
@@ -452,13 +453,14 @@ export default function FeedbackPopup({ customThresholdSeconds }) {
         ) : (
           /* Thank-You State */
           <div className="ayuswar-feedback-thankyou-body">
-            {/* popup-thankyou.png, ~120px wide, centered */}
+            {/* Official AyuSwar Clinical Emblem */}
             <img
-              src="/illustrations/popup-thankyou.png"
-              alt="Thank you Diya Lotus Emblem"
+              src="/assets/ayuswar_emblem_mark.png"
+              alt="AyuSwar Verified"
               className="ayuswar-feedback-thankyou-img"
-              width="118"
-              height="118"
+              width="80"
+              height="80"
+              style={{ width: '80px', height: '80px', objectFit: 'contain' }}
             />
 
             {/* Title */}
