@@ -2849,39 +2849,52 @@ h3, .stripe-headline-md {
 .stripe-text-variant { color: #50617A; }
 .stripe-text-muted { color: #64748D; }
 
-/* Accessibility: accent-coloured text inside the hero bento and dialect
-   sections sat below the 4.5:1 contrast minimum on their light card
-   surfaces (emerald 3.44, amber 3.18, sky 2.77, mint 2.53, red 3.76 and
-   friends). Only the text colour moves one shade darker, in the same hue
-   family: fills, backgrounds, gradients and illustrations keep the exact
-   palette. React writes inline colours as rgb(), so the selectors match that
-   form, with a leading space or at the start of the attribute, so a
-   background-color can never be caught by them. */
+/* Accessibility: accent-coloured text inside the hero bento, dialect and governance
+   sections sat below the 4.5:1 contrast minimum on their light card surfaces
+   (emerald 3.44, amber 3.18, sky 2.77, mint 2.53, red 3.76 and friends). Only the
+   text colour moves one shade darker, in the same hue family: fills, backgrounds,
+   gradients and illustrations keep the exact palette. React writes inline colours
+   as rgb(), so the selectors match that form, either at the start of the style
+   attribute or after a space, so a background-color can never be caught. */
 .hero-bento-section [style^="color: rgb(5, 150, 105)"],
 .hero-bento-section [style*=" color: rgb(5, 150, 105)"],
 .hero-dialect-section [style^="color: rgb(5, 150, 105)"],
-.hero-dialect-section [style*=" color: rgb(5, 150, 105)"] { color: #047857 !important; }
+.hero-dialect-section [style*=" color: rgb(5, 150, 105)"],
+.hero-governance-sim-stage [style^="color: rgb(5, 150, 105)"],
+.hero-governance-sim-stage [style*=" color: rgb(5, 150, 105)"] { color: #047857 !important; }
 .hero-bento-section [style^="color: rgb(217, 119, 6)"],
 .hero-bento-section [style*=" color: rgb(217, 119, 6)"],
 .hero-dialect-section [style^="color: rgb(217, 119, 6)"],
-.hero-dialect-section [style*=" color: rgb(217, 119, 6)"] { color: #b45309 !important; }
+.hero-dialect-section [style*=" color: rgb(217, 119, 6)"],
+.hero-governance-sim-stage [style^="color: rgb(217, 119, 6)"],
+.hero-governance-sim-stage [style*=" color: rgb(217, 119, 6)"] { color: #b45309 !important; }
 .hero-bento-section [style^="color: rgb(14, 165, 233)"],
 .hero-bento-section [style*=" color: rgb(14, 165, 233)"],
 .hero-dialect-section [style^="color: rgb(14, 165, 233)"],
-.hero-dialect-section [style*=" color: rgb(14, 165, 233)"] { color: #0369a1 !important; }
+.hero-dialect-section [style*=" color: rgb(14, 165, 233)"],
+.hero-governance-sim-stage [style^="color: rgb(14, 165, 233)"],
+.hero-governance-sim-stage [style*=" color: rgb(14, 165, 233)"] { color: #0369a1 !important; }
 .hero-bento-section [style^="color: rgb(2, 132, 199)"],
 .hero-bento-section [style*=" color: rgb(2, 132, 199)"],
 .hero-dialect-section [style^="color: rgb(2, 132, 199)"],
-.hero-dialect-section [style*=" color: rgb(2, 132, 199)"] { color: #075985 !important; }
+.hero-dialect-section [style*=" color: rgb(2, 132, 199)"],
+.hero-governance-sim-stage [style^="color: rgb(2, 132, 199)"],
+.hero-governance-sim-stage [style*=" color: rgb(2, 132, 199)"] { color: #075985 !important; }
 .hero-bento-section [style^="color: rgb(16, 185, 129)"],
 .hero-bento-section [style*=" color: rgb(16, 185, 129)"],
 .hero-dialect-section [style^="color: rgb(16, 185, 129)"],
-.hero-dialect-section [style*=" color: rgb(16, 185, 129)"] { color: #047857 !important; }
+.hero-dialect-section [style*=" color: rgb(16, 185, 129)"],
+.hero-governance-sim-stage [style^="color: rgb(16, 185, 129)"],
+.hero-governance-sim-stage [style*=" color: rgb(16, 185, 129)"] { color: #047857 !important; }
 .hero-bento-section [style^="color: rgb(220, 38, 38)"],
 .hero-bento-section [style*=" color: rgb(220, 38, 38)"],
 .hero-dialect-section [style^="color: rgb(220, 38, 38)"],
-.hero-dialect-section [style*=" color: rgb(220, 38, 38)"] { color: #b91c1c !important; }
+.hero-dialect-section [style*=" color: rgb(220, 38, 38)"],
+.hero-governance-sim-stage [style^="color: rgb(220, 38, 38)"],
+.hero-governance-sim-stage [style*=" color: rgb(220, 38, 38)"] { color: #b91c1c !important; }
 .hero-bento-section [style^="color: rgb(239, 68, 68)"],
 .hero-bento-section [style*=" color: rgb(239, 68, 68)"],
 .hero-dialect-section [style^="color: rgb(239, 68, 68)"],
-.hero-dialect-section [style*=" color: rgb(239, 68, 68)"] { color: #b91c1c !important; }
+.hero-dialect-section [style*=" color: rgb(239, 68, 68)"],
+.hero-governance-sim-stage [style^="color: rgb(239, 68, 68)"],
+.hero-governance-sim-stage [style*=" color: rgb(239, 68, 68)"] { color: #b91c1c !important; }
