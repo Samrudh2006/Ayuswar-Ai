@@ -1,0 +1,53 @@
+name: Deploy fallback mirror to GitHub Pages
+
+# Vercel is the primary host. This mirror exists so that a Vercel outage or its
+# daily deploy cap cannot take the site down: the same commit is built here and
+# served from GitHub Pages under /Ayuswar-Ai/.
+#
+# The build is the normal one, only with VITE_BASE set so asset URLs, the
+# router basename and the prerendered links carry the mirror path. The /api
+# routes do not exist on Pages; the app falls back to its client-side paths
+# (browser speech, rule-based triage) and says so where it cannot.
+
+on:
+  push:
+    branches: [main, fallback/pages-mirror]
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+concurrency:
+  group: pages-mirror
+  cancel-in-progress: true
+
+jobs:
+  mirror:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: npm
+      - run: npm ci --no-audit --no-fund
+      - run: npm run build
+        env:
+          VITE_BASE: /Ayuswar-Ai/
+      # The prerender step writes a designed 404 page. Routes with a parameter
+      # (/solutions/:moduleId, /rx/:ref) have no prerendered directory, so the
+      # 404 document has to be the app shell for them to resolve; the router's
+      # own wildcard route then shows the in-app not-found page.
+      - run: cp dist/index.html dist/404.html && touch dist/.nojekyll
+      - run: grep -q '/Ayuswar-Ai/assets/' dist/index.html
+      - name: Publish dist to the gh-pages branch
+        env:
+          MIRROR_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: |
+          cd dist
+          git init -q -b gh-pages .
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add -A
+          git commit -q -m "Mirror build of ${GITHUB_SHA}"
+          git push -q --force "https://x-access-token:${MIRROR_TOKEN}@github.com/${GITHUB_REPOSITORY}.git" gh-pages

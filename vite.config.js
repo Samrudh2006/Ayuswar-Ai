@@ -7,7 +7,12 @@ import path from 'node:path'
 export default defineConfig(({ mode }) => {
   const env = loadEnv(mode, process.cwd(), '')
 
+  // Vercel serves this app at the domain root. The GitHub Pages fallback
+  // mirror serves the same build under /Ayuswar-Ai/, so it passes VITE_BASE.
+  const base = process.env.VITE_BASE || env.VITE_BASE || '/'
+
   return {
+    base,
     plugins: [
       react(),
       {
