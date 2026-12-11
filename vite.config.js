@@ -15,6 +15,30 @@ export default defineConfig(({ mode }) => {
     base,
     plugins: [
       react(),
+      // Paths written as "/assets/..." or "/images/..." in the source are
+      // root-absolute, and Vite only rewrites the ones it resolves through
+      // imports. On the GitHub Pages mirror, which serves this build under
+      // /Ayuswar-Ai/, they would point at the root of github.io and 404, so the
+      // hero and section images came up blank. Prefix them with the base, using
+      // the names that actually exist in public/.
+      {
+        name: 'prefix-public-assets-with-base',
+        apply: 'build',
+        transform(code) {
+          if (base === '/') return null
+          const prefix = base.replace(/\/$/, '')
+          const names = fs
+            .readdirSync(path.resolve(process.cwd(), 'public'))
+            .filter((name) => !/^(robots\.txt|humans\.txt|llms.*\.txt|site\.webmanifest|audio-player\.html|pitch\.html)$/.test(name))
+            .map((name) => name.replace(/[.*+?^${}()|[\]\\]/g, '\\$&'))
+          if (names.length === 0) return null
+          const pattern = new RegExp(`(["'\`])/(${names.join('|')})|, /(${names.join('|')})|url\(/(${names.join('|')})\)`, 'g')
+          const next = code.replace(pattern, (m, q, first, later, css) =>
+            q ? `${q}${prefix}/${first}` : later ? `, ${prefix}/${later}` : `url(${prefix}/${css})`,
+          )
+          return next === code ? null : { code: next, map: null }
+        },
+      },
       {
         name: 'gnani-proxy-middleware',
         configureServer(server) {
