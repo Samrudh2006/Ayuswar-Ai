@@ -1,0 +1,48 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 600" width="800" height="600">
+      
+    <rect width="800" height="600" fill="#0A0F1D"/>
+    <!-- Diagnostic Header Bar -->
+    <rect x="0" y="0" width="800" height="56" fill="#0D1527" stroke="#1E293B" stroke-width="1"/>
+    <text x="24" y="34" fill="#38BDF8" font-family="system-ui, sans-serif" font-size="16" font-weight="700">PULMONARY FUNCTION TESTING (SPIROMETRY FLOW-VOLUME LOOP)</text>
+    <text x="500" y="34" fill="#94A3B8" font-family="monospace" font-size="12">MODALITY: PFT-SPIRO | ID: SYN-PFT-2026-14</text>
+    <!-- Watermark Banner -->
+    <rect x="24" y="66" width="752" height="28" rx="4" fill="#1E293B" stroke="#F59E0B" stroke-dasharray="4 4"/>
+    <text x="400" y="85" text-anchor="middle" fill="#FBBF24" font-family="system-ui, sans-serif" font-size="11" font-weight="700" letter-spacing="1.5">⚠ SYNTHETIC CLINICAL SPECIMEN • DEMO ONLY • NO REAL PATIENT DATA</text>
+  
+      <!-- Flow-Volume Graph Window -->
+      <rect x="60" y="120" width="360" height="420" fill="#040711" stroke="#334155" stroke-width="1.5"/>
+      <text x="80" y="145" fill="#38BDF8" font-family="system-ui, sans-serif" font-size="12" font-weight="700">Flow-Volume Loop (L/s vs L)</text>
+      <!-- Axes -->
+      <line x1="80" y1="330" x2="400" y2="330" stroke="#64748B" stroke-width="1.5"/> <!-- Zero Flow Line -->
+      <line x1="120" y1="160" x2="120" y2="500" stroke="#64748B" stroke-width="1.5"/> <!-- Volume Axis -->
+      <!-- Pre-Bronchodilator (Obstructive Scooped Curve) -->
+      <path d="M 120 330 Q 140 180 180 200 Q 230 300 360 330 Q 250 430 120 330 Z" fill="none" stroke="#EF4444" stroke-width="2.5"/>
+      <!-- Post-Bronchodilator (Improved Response) -->
+      <path d="M 120 330 Q 140 160 190 170 Q 250 260 380 330 Q 260 440 120 330 Z" fill="none" stroke="#10B981" stroke-width="2" stroke-dasharray="4 2"/>
+      <text x="210" y="165" fill="#10B981" font-family="monospace" font-size="10">Post-BD (+18%)</text>
+      <text x="200" y="225" fill="#EF4444" font-family="monospace" font-size="10">Pre-BD Scooped</text>
+      <!-- Quantitative Spirometry Metrics Table -->
+      <g fill="#E2E8F0" font-family="monospace" font-size="11">
+        <rect x="440" y="120" width="310" height="420" fill="#0D1527" stroke="#1E293B" stroke-width="1"/>
+        <text x="460" y="145" fill="#38BDF8" font-family="system-ui, sans-serif" font-size="12" font-weight="700">QUANTITATIVE PFT DATA</text>
+        <line x1="450" y1="155" x2="740" y2="155" stroke="#334155"/>
+        <text x="460" y="180">PARAMETER    PRE    POST   %CHG</text>
+        <line x1="450" y1="190" x2="740" y2="190" stroke="#334155"/>
+        <text x="460" y="215">FVC (L)      3.42   3.85   +12%</text>
+        <text x="460" y="245" fill="#EF4444" font-weight="700">FEV1 (L)     1.95   2.38   +22%</text>
+        <text x="460" y="275" fill="#EF4444" font-weight="700">FEV1/FVC     57%    62%    Revers.</text>
+        <text x="460" y="305">PEF (L/s)    4.80   6.10   +27%</text>
+        <text x="460" y="335">FEF 25-75%   1.45   2.10   +45%</text>
+        <line x1="450" y1="355" x2="740" y2="355" stroke="#334155"/>
+        <text x="460" y="380" fill="#10B981" font-weight="700">Reversibility: POSITIVE (&gt;12% &amp; &gt;200mL)</text>
+        <text x="460" y="410" fill="#F59E0B">Impression: Obstructive Airway</text>
+        <text x="460" y="430" fill="#F59E0B">Defect (Bronchial Asthma) with</text>
+        <text x="460" y="450" fill="#F59E0B">Significant Bronchodilator</text>
+        <text x="460" y="470" fill="#F59E0B">Responsiveness.</text>
+      </g>
+      
+    <rect x="0" y="560" width="800" height="40" fill="#0D1527" stroke="#1E293B" stroke-width="1"/>
+    <text x="24" y="584" fill="#64748B" font-family="system-ui, sans-serif" font-size="11">AyuSwar AI Synthetic Test Suite • Standards Compliant DICOM/FHIR Render Engine</text>
+    <text x="776" y="584" text-anchor="end" fill="#10B981" font-family="monospace" font-size="11">VERIFIED SYNTHETIC ARTIFACT</text>
+  
+    </svg>

@@ -1,0 +1,40 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 600" width="800" height="600">
+      
+    <rect width="800" height="600" fill="#0A0F1D"/>
+    <!-- Diagnostic Header Bar -->
+    <rect x="0" y="0" width="800" height="56" fill="#0D1527" stroke="#1E293B" stroke-width="1"/>
+    <text x="24" y="34" fill="#38BDF8" font-family="system-ui, sans-serif" font-size="16" font-weight="700">HIGH RESOLUTION CT CHEST (128-SLICE AXIAL VIEW)</text>
+    <text x="500" y="34" fill="#94A3B8" font-family="monospace" font-size="12">MODALITY: CT-HRCT-128 | ID: SYN-HRCT-2026-02</text>
+    <!-- Watermark Banner -->
+    <rect x="24" y="66" width="752" height="28" rx="4" fill="#1E293B" stroke="#F59E0B" stroke-dasharray="4 4"/>
+    <text x="400" y="85" text-anchor="middle" fill="#FBBF24" font-family="system-ui, sans-serif" font-size="11" font-weight="700" letter-spacing="1.5">⚠ SYNTHETIC CLINICAL SPECIMEN • DEMO ONLY • NO REAL PATIENT DATA</text>
+  
+      <circle cx="400" cy="330" r="210" fill="#070B14" stroke="#334155" stroke-width="3"/>
+      <!-- Axial Ring & Calibration Ticks -->
+      <g stroke="#475569" stroke-width="1" opacity="0.5">
+        <circle cx="400" cy="330" r="170" fill="none" stroke-dasharray="3 6"/>
+        <line x1="400" y1="110" x2="400" y2="550" stroke-dasharray="2 4"/>
+        <line x1="180" y1="330" x2="620" y2="330" stroke-dasharray="2 4"/>
+      </g>
+      <!-- Lung Parenchyma (Axial Slices) -->
+      <path d="M 280 230 C 230 280 240 400 290 430 C 340 440 360 380 360 330 C 360 260 330 210 280 230 Z" fill="#0B132B" stroke="#60A5FA" stroke-width="1.5"/>
+      <path d="M 520 230 C 570 280 560 400 510 430 C 460 440 440 380 440 330 C 440 260 470 210 520 230 Z" fill="#0B132B" stroke="#60A5FA" stroke-width="1.5"/>
+      <!-- Mediastinal Center & Spine -->
+      <ellipse cx="400" cy="320" rx="35" ry="50" fill="#1E293B" stroke="#64748B" stroke-width="1.5"/>
+      <circle cx="400" cy="470" r="22" fill="#334155" stroke="#94A3B8" stroke-width="2"/>
+      <text x="400" y="474" text-anchor="middle" fill="#E2E8F0" font-family="monospace" font-size="10">Vertebra</text>
+      <!-- CT Parameters Overlay -->
+      <g fill="#38BDF8" font-family="monospace" font-size="11">
+        <text x="40" y="140">KV: 120 | mA: 280</text>
+        <text x="40" y="160">Thickness: 1.0 mm</text>
+        <text x="40" y="180">Window: LUNG (W:1500 L:-600)</text>
+        <text x="630" y="140">FOV: 350 mm</text>
+        <text x="630" y="160">Filter: B70f High</text>
+        <text x="630" y="180">Index: -142.50 mm</text>
+      </g>
+      
+    <rect x="0" y="560" width="800" height="40" fill="#0D1527" stroke="#1E293B" stroke-width="1"/>
+    <text x="24" y="584" fill="#64748B" font-family="system-ui, sans-serif" font-size="11">AyuSwar AI Synthetic Test Suite • Standards Compliant DICOM/FHIR Render Engine</text>
+    <text x="776" y="584" text-anchor="end" fill="#10B981" font-family="monospace" font-size="11">VERIFIED SYNTHETIC ARTIFACT</text>
+  
+    </svg>
