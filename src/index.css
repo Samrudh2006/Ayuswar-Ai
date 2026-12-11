@@ -2848,3 +2848,25 @@ h3, .stripe-headline-md {
 .stripe-text-emphasis { color: #000000; }
 .stripe-text-variant { color: #50617A; }
 .stripe-text-muted { color: #64748D; }
+
+/* Accessibility: accent-coloured text inside the hero bento and dialect
+   sections sat below the 4.5:1 contrast minimum on their light card
+   surfaces (emerald 3.44, amber 3.18, sky 2.77, mint 2.53, red 3.76 and
+   friends). Only the text colour moves one shade darker, in the same hue
+   family: fills, backgrounds, gradients and illustrations keep the exact
+   palette. Scoped to those two sections so the rest of the app is
+   untouched. */
+.hero-bento-section [style*="color: #059669" i],
+.hero-dialect-section [style*="color: #059669" i] { color: #047857 !important; }
+.hero-bento-section [style*="color: #d97706" i],
+.hero-dialect-section [style*="color: #d97706" i] { color: #b45309 !important; }
+.hero-bento-section [style*="color: #0ea5e9" i],
+.hero-dialect-section [style*="color: #0ea5e9" i] { color: #0369a1 !important; }
+.hero-bento-section [style*="color: #0284c7" i],
+.hero-dialect-section [style*="color: #0284c7" i] { color: #075985 !important; }
+.hero-bento-section [style*="color: #10b981" i],
+.hero-dialect-section [style*="color: #10b981" i] { color: #047857 !important; }
+.hero-bento-section [style*="color: #dc2626" i],
+.hero-dialect-section [style*="color: #dc2626" i] { color: #b91c1c !important; }
+.hero-bento-section [style*="color: #ef4444" i],
+.hero-dialect-section [style*="color: #ef4444" i] { color: #b91c1c !important; }
