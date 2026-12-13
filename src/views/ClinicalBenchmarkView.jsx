@@ -571,7 +571,7 @@ export default function ClinicalBenchmarkView() {
         <span style={{ color: '#698892', fontSize: '13px' }}>Clinical Impact</span>
         <span style={{ color: '#94A3B8' }}>/</span>
         <span style={{ color: '#081C24', fontSize: '13px', fontWeight: 700 }}>
-          {activeTab === 'clinical' ? 'Real-World Efficacy & Field Studies' : `${TEST_SUITE.length}-Point Software QA Assertions`}
+          {activeTab === 'clinical' ? 'Real-World Efficacy & Field Studies' : `${TEST_CASES.length}-Point Software QA Assertions`}
         </span>
       </div>
 
@@ -619,7 +619,7 @@ export default function ClinicalBenchmarkView() {
             }}
           >
             <ShieldCheck size={15} />
-            <span>Software Contract QA Suite ({TEST_SUITE.length} Test Cases)</span>
+            <span>Software Contract QA Suite ({TEST_CASES.length} Test Cases)</span>
           </button>
 
           <button
@@ -860,7 +860,7 @@ export default function ClinicalBenchmarkView() {
                 }}
               >
                 {isRunningAll ? <RefreshCw size={15} style={{ animation: 'spin 1s linear infinite' }} /> : <Play size={15} />}
-                <span>{isRunningAll ? 'Executing Assertions...' : `Run All ${TEST_SUITE.length} Tests`}</span>
+                <span>{isRunningAll ? 'Executing Assertions...' : `Run All ${TEST_CASES.length} Tests`}</span>
               </button>
 
               <button
@@ -1034,4 +1034,4 @@ export default function ClinicalBenchmarkView() {
       )}
     </div>
   );
-}
+      }

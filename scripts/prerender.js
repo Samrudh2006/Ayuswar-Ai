@@ -6,6 +6,15 @@ const __filename = fileURLToPath(import.meta.url);
 const __dirname = path.dirname(__filename);
 const distDir = path.resolve(__dirname, '../dist');
 
+// The same build is served at the domain root on Vercel and under
+// /Ayuswar-Ai/ by the GitHub Pages mirror. Links written into the prerendered
+// copy have to carry that prefix on the mirror, or they point at the root of
+// github.io. Only the injected markup goes through this: the asset URLs in the
+// template already carry the prefix from Vite.
+const BASE = (process.env.VITE_BASE || '').replace(/\/$/, '');
+const withBase = (markup) =>
+  BASE ? markup.replace(/(href|src)="\/(?!\/)/g, `$1="${BASE}/`) : markup;
+
 if (!fs.existsSync(distDir)) {
   console.error('Error: dist directory does not exist. Run vite build first.');
   process.exit(1);
@@ -724,7 +733,7 @@ for (const [routePath, data] of Object.entries(ROUTE_DATA)) {
     </div>
   `;
 
-  html = html.replace(/<div id="root">[\s\S]*?<\/div>\s*<script type="module"/i, `${rootContent}\n    <script type="module"`);
+  html = html.replace(/<div id="root">[\s\S]*?<\/div>\s*<script type="module"/i, `${withBase(rootContent)}\n    <script type="module"`);
 
   fs.writeFileSync(outFile, html, 'utf8');
   console.log(`✓ Prerendered ${routePath} -> dist/${routeRel}/index.html`);
@@ -753,7 +762,7 @@ for (const privRoute of PRIVATE_ROUTES) {
       </div>
     </div>
   `;
-  html = html.replace(/<div id="root">[\s\S]*?<\/div>\s*<script type="module"/i, `${portalRootContent}\n    <script type="module"`);
+  html = html.replace(/<div id="root">[\s\S]*?<\/div>\s*<script type="module"/i, `${withBase(portalRootContent)}\n    <script type="module"`);
 
   fs.writeFileSync(outFile, html, 'utf8');
   console.log(`✓ Generated private route shell ${privRoute} (noindex) -> dist/${routeRel}/index.html`);
@@ -791,7 +800,7 @@ const notFoundRootContent = `
     </div>
   </div>
 `;
-html404 = html404.replace(/<div id="root">[\s\S]*?<\/div>\s*<script type="module"/i, `${notFoundRootContent}\n    <script type="module"`);
+html404 = html404.replace(/<div id="root">[\s\S]*?<\/div>\s*<script type="module"/i, `${withBase(notFoundRootContent)}\n    <script type="module"`);
 fs.writeFileSync(out404Path, html404, 'utf8');
 console.log('✓ Generated dist/404.html (with real HTTP 404 response payload)');
 
